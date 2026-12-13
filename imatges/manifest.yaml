@@ -1,0 +1,45 @@
+# Registre d'imatges. Es publiquen a public/img totes menys les pendents.
+# Les cal-regenerar s'usen provisionalment fins que arribi la versió nova.
+# estat: pendent | aprovada | aprovada-amb-reserves | cal-regenerar
+- fitxer: mapa-ciutat.jpg
+  us: [mapa]
+  mida: [1344, 756]
+  estat: aprovada-amb-reserves
+  notes: Treure el far modern de la dreta en una propera versió.
+- fitxer: escena-castell-bellver.jpg
+  us: [bellver, cami_bellver]
+  mida: [1152, 864]
+  estat: aprovada
+- fitxer: escena-la-real.jpg
+  us: [la_real, scriptori]
+  mida: [1152, 864]
+  estat: aprovada
+- fitxer: escena-almudaina.jpg
+  us: [almudaina]
+  mida: [1152, 864]
+  estat: aprovada
+- fitxer: escena-la-seu.jpg
+  us: [seu, seu_int]
+  mida: [1152, 864]
+  estat: aprovada-amb-reserves
+  notes: Façana massa acabada per al 1498; falta vista interior.
+- fitxer: escena-barri-mercantil.jpg
+  us: [barri]
+  mida: [1152, 864]
+  estat: aprovada-amb-reserves
+  notes: Una casa d'entramat de fusta i un balcó de ferro.
+- fitxer: escena-barri-artesans.jpg
+  us: [ca_nostra, farga, taller]
+  mida: [1152, 864]
+  estat: cal-regenerar
+  notes: Cases d'entramat de fusta, no mediterrànies.
+- fitxer: escena-mercat.jpg
+  us: [mercat]
+  mida: [1152, 864]
+  estat: cal-regenerar
+  notes: Tomàquets (anacronisme).
+- fitxer: escena-la-llotja.jpg
+  us: [llotja]
+  mida: [1152, 864]
+  estat: cal-regenerar
+  notes: Mostra un mercat de peix; la Llotja era casa de contractació.
