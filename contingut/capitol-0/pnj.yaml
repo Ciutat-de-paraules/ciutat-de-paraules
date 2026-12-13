@@ -1,0 +1,532 @@
+# Personatges del pròleg.
+# natura: classificació PROPOSTA per Claude, pendent de revisió.
+# retrat: falta per a tots; s'afegirà quan arribin els retrats en píxel art (imatges/brut/retrat-<pnj>-*.jpg).
+#
+# dialeg: regles en ordre; s'aplica la primera que es compleix. Cada regla pot tenir:
+#   si:  condició (vegeu contingut/LLEGEIX-ME.md)
+#   fa:  efectes que s'executen abans de dir la frase (els seus missatges surten després)
+#   diu: la frase (sense diu, el personatge calla: «...»)
+#   altrament: llista de frases; se'n tria una a l'atzar
+# temes: «pregunta <pnj> sobre <tema>». La clau és el que escriu el jugador.
+# rep: què passa quan li dones un objecte («dona <objecte> a <pnj>»).
+
+- id: mare
+  nom: Sa mare
+  alies:
+    - mare
+    - mama
+  descripcio: "Ta mare: mans aspres, ulls vius i una cançó sempre a mitges."
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q1
+        estat: 0
+      fa:
+        - dona: fardell
+        - inicia: q1
+      diu: «{g:Fill meu|Filla meva}, vés a dur aquest fardell de llana a N'Aina, la sastressa del
+        mercat. Ho tenia encomanat d'ahir. I no t'aturis a badar amb es mariners, eh?» El mercat
+        és cap al sud, passada la farga.
+    - si:
+        missio: q1
+        estat: 1
+      diu: «Encara aquí? N'Aina t'espera, al mercat. Ves cap a [[s|sud]].»
+    - si:
+        missio: q2
+        estat: 0
+      diu: «En Tomeu, es fuster jove d'aquí devora, avui conta ses rondalles des seu padrí. Ves-hi,
+        que d'escoltar també se n'aprèn.»
+    - si:
+        missio: q3
+        estat: 0
+      diu: «Diuen que als horts, fora sa Porta Pintada, hi ha una pagesa que glosa com un àngel. Tu
+        que tens tanta llengua...»
+    - si:
+        missio: q4
+        estat: 0
+      diu: «Si vols aprendre de lletra de veres, ses monges de Santa Clara ensenyen infants per sa
+        reixa des locutori. És devora La Seu, cap a llevant.»
+    - si:
+        missio: q5
+        estat_menor: 2
+      diu: «Madò Joana, la del moll, no sap escriure i té es fill embarcat. Tu, que ara saps de
+        lletra...»
+    - altrament:
+        - «Si estàs {g:cansat|cansada}, [[dorm]] una mica. Ses paraules no fugen.»
+        - «Ton padrí deia que qui no sap contar no sap viure.»
+        - «Menja qualque cosa, que estàs més prim que un fil.»
+
+- id: tomeu
+  nom: En Tomeu
+  alies:
+    - tomeu
+    - fuster
+  descripcio: Un fuster jove, amb gorra de llana i una post sempre davall el braç. Les rondalles
+    les va aprendre del seu padrí, que era fuster de bigues.
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q2
+        estat: 0
+      fa:
+        - inicia: q2
+        - apren: rondalla
+        - apren: fameliar
+      diu:
+        - "«Seu, seu, que te'n contaré una.» Deixa la garlopa i comença:"
+        - conte: "Això era i no era, bon viatge faci la cadernera... Hi havia un fuster de Ciutat que mai
+            no tenia prou mans per a la feina. Una nit de Sant Joan, un vell li vengué una
+            botelleta amb fameliars dedins. «Destapa-la i faran tota sa feina que vulguis», li
+            digué. El fuster la destapà i en sortiren dotzenes de dimonions vermells cridant:
+            «Feina o menjar! Feina o menjar!» En una hora li feren les portes, les caixes i les
+            bigues de tot un any. Però no s'aturaven mai: «Feina o menjar!» El fuster,
+            desesperat, ja no sabia què manar-los. Aleshores sa dona, que era més llesta que
+            ell, s'arrabassà un cabell arrissat i els digué: «Posau-me aquest cabell ben dret.»
+            Els fameliars s'hi posaren, l'estiraren, el banyaren, el planxaren... i encara hi
+            són. I conte contat, ja és acabat."
+        - «Ara tu. Torna-me-la a contar, amb ses teves paraules, i no te deixis es fameliars.
+          Comença amb una fórmula d'obertura i acaba amb una de tancament.» ([[escriu
+          rondalla]])
+    - si:
+        missio: q2
+        estat: 1
+      diu: «Va, conta-me-la. Que ses rondalles, si no les contes, se moren.» ([[escriu rondalla]])
+    - altrament:
+        - "«Una rondalla és com una cadira: si li falta una cama, coixeja.»"
+        - «Ets {g:un bon rondaller|una bona rondallera}. Ja te'n contaré més, que en sé de
+          gegants i d'encantades.»
+  temes:
+    fameliars:
+      text: "«Es fameliars se diu que es compren sa nit de Sant Joan. Són dimonions: et fan sa feina,
+        però s'han de tenir sempre ocupats, o te fan mal.»"
+      paraula: fameliar
+      natura: fantastica
+    rondalles:
+      text: "«Ses rondalles no són de ningú: passen de boca en boca. Qui les conta les fa seves una
+        estona, i les torna.»"
+    bellver:
+      text: «Es castell de Bellver? Es meu padrí hi va dur bigues. Diu que és rodó perquè es vent no
+        hi trobi cantonades.»
+
+- id: miquel
+  nom: En Miquel
+  alies:
+    - miquel
+    - aprenent de ferrer
+    - ferrer
+  descripcio: Aprenent de ferrer, un any més gran que tu. Té els cabells socarrats i el riure fàcil.
+  natura: versemblant
+  dialeg:
+    - si:
+        - missio: q3
+          estat: 2
+        - missio: qj
+          estat: 0
+      fa:
+        - inicia: qj
+      diu: «Ei! Me diuen que ara gloses. Me fas una glosa per sa farga? Que parli des ferro o des foc,
+        i la cantaré a sa Festa de l'Estendard.» ([[escriu glosa]])
+    - si:
+        missio: qj
+        estat: 1
+      diu: «Encara no tens sa glosa? Que hi surti es ferro o es foc!»
+    - altrament:
+        - «Sa fornal vol carbó i paciència. Com tu amb ses lletres, no?»
+        - «Mestre Jordi diu que es ferro calent parla. Jo només el sent dir 'ai'.»
+        - «Quan sigui mestre, faré es reixats de La Seu. Ja ho veuràs.»
+  temes:
+    ferro:
+      text: «Es ferro s'ha de batre calent. Si s'enfreda, s'esquerda. Com ses paraules, diu mestre
+        Jordi.»
+    festa:
+      text: "«Sa Festa de l'Estendard, es darrer dia de l'any: es recorda s'entrada del rei en Jaume.
+        Tota Ciutat surt al carrer!»"
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Festa de l'Estendard»
+
+- id: aina
+  nom: N'Aina
+  alies:
+    - aina
+    - sastressa
+  descripcio: La sastressa del mercat. Cus amb una agulla que sembla viva i ho sap tot de tothom.
+  nomes_de_dia: true
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q1
+        estat: 1
+      diu: «Ai, {g:al·lot|al·lota}, que me duus sa llana? Dona-me-la, dona.» ([[dona fardell a aina]])
+    - altrament:
+        - «Sa roba diu qui ets abans que obris sa boca. Sa paraula, en canvi, diu qui vols ser.»
+        - «Si vols paper, en Sureda en ven a La Llotja. De Xàtiva, diu, que és es millor.»
+        - «En Tomeu, es fuster, sap rondalles de fameliars que fan posar sa pell de gallina.»
+  temes:
+    paper:
+      text: "«En Sureda, a La Llotja. Però no te deixis enganyar: dos diners es full, no tres.»"
+      natura: versemblant
+    llana:
+      text: «Sense paraires no hi hauria draps, i sense draps no hi hauria Ciutat. Sa llana és s'or
+        d'aquesta illa.»
+      paraula: paraire
+  rep:
+    fardell:
+      - treu: fardell
+      - diu: "{pnj:aina}: «Llana bona, sí senyor. Té, dos diners per tu, i digues a ta mare que la
+          setmana que ve n'hi vull més.» Et mira de cap a peus: «Tu que tens ulls tan
+          curiosos... En Tomeu, es fuster, conta rondalles ses horabaixes.»"
+      - diners: 2
+      - apren: paraire
+      - completa: q1
+      - saber: 50
+
+- id: fornera
+  nom: La fornera
+  alies:
+    - fornera
+  descripcio: Una dona grossa i rialler amb farina fins als colzes. Ven coques a un diner.
+  nomes_de_dia: true
+  natura: versemblant
+  dialeg:
+    - diu: «Coca calenta, un diner! Que no t'agafi sa fam pel camí!» ([[compra coca]])
+
+- id: sureda
+  nom: En Bernat Sureda
+  alies:
+    - sureda
+    - mercader
+    - bernat
+  descripcio: Mercader de llana i paper, amb capell vermell i barba negra. Compta mentalment més
+    aviat que tu respires.
+  natura: versemblant
+  dialeg:
+    - altrament:
+        - "«Paper de Xàtiva, el millor de la Corona: dos diners es full.» ([[compra paper]])"
+        - «Una lletra mal escrita pot costar una nau. Recorda-ho.»
+        - «Saps què és una comanda? Jo pos es diners, tu poses es viatge, i ens partim es guany.
+          Així s'ha fet gran Ciutat.»
+  temes:
+    llotja:
+      text: "«La va bastir mestre Guillem Sagrera. Va costar més del que deien, com totes ses obres.
+        Però mira-la: pareix un bosc de pedra.»"
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Llotja de Palma»
+    comanda:
+      text: "«Comanda: un posa es capital, s'altre fa es viatge. Si sa nau arriba, tots rics. Si
+        no...»"
+      paraula: comanda
+    nòlit:
+      text: «Es nòlit és es preu de dur sa mercaderia per mar. Aquest any ha pujat, per culpa des
+        corsaris.»
+      paraula: nolit
+
+- id: joana
+  nom: Madò Joana
+  alies:
+    - joana
+    - vidua
+    - mado
+  descripcio: Una vídua de mariner, petita i ferma. Sap cançons que ja ningú no canta.
+  natura: versemblant
+  dialeg:
+    - si:
+        - missio: q5
+          estat: 0
+        - missio: q4
+          estat_menor: 2
+      diu: «Mon fill Pere és a una galera que va a Nàpols i jo no sé de lletra... Tu tampoc,
+        {g:al·lot|al·lota}? Diuen que ses monges de Santa Clara n'ensenyen, per sa reixa.»
+    - si:
+        missio: q5
+        estat: 0
+      fa:
+        - inicia: q5
+      diu: «Ai, que me diuen que ja saps escriure! Me faries una carta per mon fill Pere? Digues-li
+        que sa mare està bé, que enyor, i que torni per Sant Joan. Comença com cal, 'Molt amat
+        fill', i acaba amb es lloc i sa data, que així ho fan es notaris.» ([[escriu carta]] —
+        necessites ploma, tinter i paper)
+    - si:
+        - missio: q5
+          estat: 1
+        - te: carta
+      diu: «Ja la tens? Dona-me-la!» ([[dona carta a joana]])
+    - si:
+        missio: q5
+        estat: 1
+      diu: «Sa carta, {g:fill|filla}, sa carta...» ([[escriu carta]])
+    - altrament:
+        - "«Sa nit de Nadal, a La Seu, canta sa Sibil·la. Jo la sé de memòria: Al jorn del
+          Judici, parrà qui haurà fet servici...»"
+        - «Sa mar dona i sa mar pren. Per això li cantam.»
+  temes:
+    sibil·la:
+      text: «Sa nit de Nadal, un infant vestit de sibil·la, amb una espasa a ses mans, canta es
+        senyals del Judici. Al jorn del Judici, parrà qui haurà fet servici... Es sap des de
+        temps de mon besavi i de molt abans.»
+      paraula: sibilla
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Cant de la Sibil·la»
+    pere:
+      text: «Mon Pere és remer a una galera. Té vint anys, i és es meu darrer fill. Son pare també era
+        de sa mar.»
+    madò:
+      text: «Madò, me diuen, perquè som vella i som de poble. Ses senyores són 'sa senyora', jo som
+        'madò'.»
+      paraula: mado
+  rep:
+    carta:
+      - treu: carta
+      - diu: "{pnj:joana} agafa la carta amb les dues mans, com si fos pa beneit. No la sap llegir, però
+          te la fa llegir dues vegades en veu alta, i plora una mica. «Déu t'ho pac. Ara te'n
+          diré una que no se pot escriure: sa de sa Sibil·la. Sa nit de Nadal, ves a La Seu.»"
+      - apren: sibilla
+      - completa: q5
+      - saber: 120
+
+- id: margalida
+  nom: Na Margalida
+  alies:
+    - margalida
+    - pagesa
+  descripcio: Una pagesa jove, filla d'una possessió del pla. Glosa mentre cull cols i no perd mai
+    una rima.
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q3
+        estat: 0
+      fa:
+        - inicia: q3
+        - apren: glosa
+      diu:
+        - "Deixa la panera i et mira amb els ulls rient. Llavors gloseja:"
+        - vers: >-
+            Infant que véns de Ciutat
+
+            i encara no saps glosar,
+
+            escolta bé sa pagesa
+
+            que t'ensenyarà a rimar.
+        - «Ara tu. Quatre versos de set síl·labes, comptant fins a s'última síl·laba forta, i
+          que rimin es segon i es quart. Tu respon-me i ja veurem.» ([[escriu glosa]])
+    - si:
+        missio: q3
+        estat: 1
+      diu: «Esper sa teva glosa! Set síl·labes, i rima es segon amb es quart.» ([[escriu glosa]])
+    - altrament:
+        - "«Sa glosa és com s'aigua de sa sínia: si l'aturas, s'estanca.»"
+        - «Torna quan vulguis, que glosarem tu i jo.»
+  temes:
+    glosa:
+      text: "«Sa glosa mallorquina té quatre versos de set. Compta fins a s'última síl·laba forta:
+        'Ciu-tat' és aguda, 'pa-ge-sa' és plana, i de plana no compta s'última. Quan dues vocals
+        se toquen entre paraules, se poden ajuntar: això és sa sinalefa.»"
+    possessió:
+      text: «Jo som de sa possessió de Son... bé, de per aquí. Mon pare hi és missatge major.»
+      paraula: missatge
+    horabaixa:
+      text: "«Ses horabaixes d'hivern són curtes: sa llum se'n va abans que sa feina.»"
+      paraula: horabaixa
+
+- id: antoni
+  nom: Fra Antoni
+  alies:
+    - antoni
+    - monjo
+    - fra
+  descripcio: Monjo copista de La Real. Té la paciència d'una pedra i la mirada d'un falcó.
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q4
+        estat_menor: 2
+      diu: "«Vols aprendre de lletra? Aquí només entren novicis. Ves a Santa Clara, a Ciutat: Sor
+        Caterina ensenya infants per la reixa del locutori, i té més paciència que jo.»"
+    - altrament:
+        - «Mestre Ramon escrivia en la llengua del poble perquè tothom l'entengués. No ho
+          oblidis.»
+        - «A Miramar, fa uns anys, hi van fer llibres amb lletres de plom. Llibres sense mans.
+          No sé si me n'he d'alegrar.»
+        - "«Ja saps de lletra? Doncs ara aprèn a callar quan escrius: es pensament necessita
+          silenci.»"
+  temes:
+    llull:
+      text: «Mestre Ramon Llull, ciutadà d'aquesta illa. Escriví en llatí, en àrab i en la nostra
+        llengua, perquè volia convèncer tothom. Va fer novel·les, poesia, filosofia... i un Art
+        per trobar la veritat.»
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Ramon Llull»
+    lletres:
+      text: «Vint-i-tantes lletres, i amb elles pots escriure tot el que existeix i tot el que no. És
+        un miracle petit.»
+    impremta:
+      text: «A Miramar, devers Valldemossa, uns homes muntaren una premsa fa tretze anys i hi
+        imprimiren llibres. Ara ja no hi és. Però vendran més premses, i el món canviarà.»
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Nicolau Calafat» (impremta de Miramar)
+
+- id: caterina
+  nom: Sor Caterina
+  alies:
+    - caterina
+    - monja
+    - sor
+  descripcio: Monja clarissa, mestra de novícies. Parla a poc a poc, i quan corregeix una lletra
+    no aixeca mai la veu.
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q4
+        estat: 0
+      fa:
+        - inicia: q4
+      diu:
+        - "«Vols aprendre de lletra? Bé. Primer s'aprèn a mirar, després a copiar, i a la fi a
+          escriure.» Per la reixa, t'allarga una tauleta de cera i et dicta, a poc a poc, el
+          començament d'un llibre de mestre Ramon Llull:"
+        - conte: "{copia:q4}"
+        - «Copia-ho tal com és, lletra per lletra. Qui copia no corregeix l'autor.» ([[copia]])
+    - si:
+        missio: q4
+        estat: 1
+      diu: «La cera no espera. Copia.» ([[copia]])
+    - altrament:
+        - «Mestre Ramon escrivia en la llengua del poble perquè tothom l'entengués. No ho
+          oblidis.»
+        - «Un llibre copiat és una vida salvada del foc.»
+        - «Aquí dins també copiam llibres. Les mans de dona escriuen tan bé com les d'home,
+          encara que ningú no ho digui.»
+  temes:
+    clara:
+      text: «Aquesta casa la fundaren clarisses vengudes de Tarragona, fa més de dos-cents quaranta
+        anys, amb l'ajuda del rei en Jaume. De llavors ençà, no ha parat de pregar ni de
+        copiar.»
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Santa Clara de Palma (convent)»
+    lletres:
+      text: «Vint-i-tantes lletres, i amb elles pots escriure tot el que existeix i tot el que no. És
+        un miracle petit.»
+    llull:
+      text: «Mestre Ramon Llull, ciutadà d'aquesta illa. Escriví en llatí, en àrab i en la nostra
+        llengua, perquè volia convèncer tothom.»
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Ramon Llull»
+
+- id: guillem
+  nom: En Guillem
+  alies:
+    - guillem
+    - aprenent
+  descripcio: "Aprenent del notari: sap de lletra i ho fa saber. Té els dits negres de tinta i un
+    somriure de desafiament."
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: qt
+        estat: 0
+      fa:
+        - inicia: qt
+        - apren: endevinalla
+      diu:
+        - "«Tu? Aprendre de lletra? A veure si endevines això, llavors:"
+        - vers: >-
+            Som blanca i som negra,
+
+            parl i no tenc boca;
+
+            qui no me sap llegir
+
+            de jo no en treu cosa.
+        - Què som?» ([[respon ...|respon <paraula>]])
+    - si:
+        - missio: qt
+          estat: 1
+        - estadistica: eng
+          minim: 6
+      diu: "«Què, ja ho tens? Som blanca i som negra...» (El teu Enginy et diu: pensa en el que fa un
+        notari tot el dia.)"
+    - si:
+        missio: qt
+        estat: 1
+      diu: «Què, ja ho tens? Som blanca i som negra...»
+    - altrament:
+        - «Bé, bé. Potser no ets tan {g:beneit|beneita} com pareixies.»
+        - «Es notari diu que a l'Estudi General de Ciutat s'hi ensenya lul·lisme. Jo hi aniré,
+          un dia.»
+  temes:
+    estudi:
+      text: "«L'Estudi General de Ciutat: el rei Ferran li va donar privilegi fa quinze anys. Hi
+        ensenyen arts, teologia i sa doctrina de Llull.»"
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Estudi General Lul·lià»
+    notari:
+      text: «Es notari escriu ses vendes, es testaments, es casaments... Sense notari, no hi ha res
+        que sigui ver.»
+      paraula: escriva
+
+- id: guarda
+  nom: El guarda
+  alies:
+    - guarda
+    - guardes
+  descripcio: Un soldat amb gorra de ferro i llança.
+  natura: versemblant
+  dialeg:
+    - si:
+        estadistica: cor
+        minim: 6
+      diu: «Bon dia tengueu. Sí, aquí hi viu es lloctinent general. Avui ha rebut un correu del rei,
+        diuen.»
+    - diu: «Fora d'aquí, {g:al·lot|al·lota}. Això és casa del rei.» (Potser amb més Cortesia et
+        parlaria d'una altra manera.)
+
+- id: guaita
+  nom: El guaita
+  alies:
+    - guaita
+    - soldat
+  descripcio: Un soldat vell que vigila la mar des de la murada del castell.
+  natura: versemblant
+  dialeg:
+    - fa:
+        - apren: llebeig
+      diu: "«Des d'aquí veig venir es vaixells abans que ningú. I es vents: tramuntana del nord,
+        gregal, llevant, xaloc, migjorn, llebeig, ponent i mestral. Qui sap es vents sap sa
+        mar.»"
+  temes:
+    vents:
+      text: «Tramuntana, gregal, llevant, xaloc, migjorn, llebeig, ponent, mestral. Aprèn-te-los, que
+        són sa rosa des vents.»
+      paraula: llebeig
+
+- id: canonge
+  nom: Un canonge
+  alies:
+    - canonge
+    - escola
+    - capella
+  descripcio: Un canonge de La Seu, amb sobrepellís blanc i cara de cansament.
+  natura: versemblant
+  dialeg:
+    - si:
+        missio: q6
+        estat: 1
+    - diu: «Silenci, infant, que és casa de Déu. Torna per matines de Nadal.»
+  temes:
+    sibil·la:
+      text: «Es Cant de la Sibil·la el cantam a matines de Nadal des de fa segles. Profetitza sa fi
+        del món i s'arribada del Senyor.»
+      paraula: sibilla
+      natura: historica
+      # VERIFICAR: referència general proposada, no consultada.
+      font: Enciclopèdia Catalana, entrada «Cant de la Sibil·la»
+

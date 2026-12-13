@@ -1,0 +1,6 @@
+{
+  "//": "Motor i mètrica: sense DOM ni Node. Si s'hi fa servir document, window o fs, aquest typecheck falla.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": [] },
+  "include": ["src/motor", "src/metrica", "src/contingut"]
+}

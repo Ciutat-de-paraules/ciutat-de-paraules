@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Texturina:opsz,wght@12..72,500;12..72,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Els rètols els posa src/ui/main.ts des de contingut/comu/interficie.yaml (data-t, data-t-alt, data-t-aria, data-t-title). -->
+<header class="hero"><img src="img/mapa-ciutat.webp" data-t-alt="hero_alt" alt=""><div class="plate"><h1 class="gt" id="titol"></h1><p id="subtitol"></p></div></header>
+
+<main class="wrap">
+<section class="term" data-t-aria="partida">
+<div id="out" role="log" aria-live="polite"></div>
+<form class="inrow" id="f"><label for="cmd" aria-hidden="true">¶</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" data-t-aria="ordre"><button class="go" type="submit" data-t="envia"></button></form>
+<div class="quick" id="quick"></div>
+</section>
+
+<aside class="side" data-t-aria="marge">
+<div class="card"><div class="por" id="por"><img id="pimg" alt=""><div class="nm" id="pnm"></div></div></div>
+<div class="card"><p class="lbl" data-t="mapa"></p><div class="mini" id="mini" data-c="mapa" data-t-title="mapa_obre"><img src="img/mapa-ciutat.webp" data-t-alt="mapa" alt=""><b id="dot"></b></div></div>
+<div class="card"><p class="lbl" data-t="personatge"></p><div id="who" class="who q">—</div></div>
+<div class="card"><p class="lbl" id="place" data-t="lloc"></p><div class="q" id="time"></div><div class="pad" id="pad"></div></div>
+</aside>
+</main>
+
+<div id="mapdlg" class="dlg" hidden role="dialog" aria-modal="true" data-t-aria="mapa">
+<div class="dlgbox"><div class="dlghead"><p class="lbl" data-t="mapa_dialeg"></p><button type="button" id="mapclose" data-t="mapa_tanca"></button></div>
+<div class="bigmap"><img src="img/mapa-ciutat.webp" data-t-alt="mapa_imatge" alt=""><div id="pins"></div></div>
+<div class="legend" id="legend" data-t-aria="mapa_llocs"></div>
+<p class="q ajuda-mapa" data-t="mapa_ajuda"></p></div></div>
+
+<script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>

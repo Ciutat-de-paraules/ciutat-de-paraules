@@ -1,0 +1,43 @@
+# Regles generals: nivells, estadístiques, hores canòniques i graus de qualitat.
+
+# Saber necessari per arribar a cada nivell (el primer és el nivell I) i el títol.
+nivells:
+  - { saber: 0, titol: "{g:Al·lot de carrer|Al·lota de carrer}" }
+  - { saber: 150, titol: "{g:Escoltador de rondalles|Escoltadora de rondalles}" }
+  - { saber: 350, titol: "{g:Aprenent de lletra|Aprenenta de lletra}" }
+  - { saber: 600, titol: Copista }
+  - { saber: 900, titol: "{g:Escrivà|Escrivana}" }
+  - { saber: 1300, titol: "{g:Lletrat|Lletrada}" }
+  - { saber: 1800, titol: "{g:Trobador|Trobadora}" }
+  - { saber: 2400, titol: "{g:Mestre de paraula|Mestra de paraula}" }
+  - { saber: 3100, titol: "{g:Mestre en Gai Saber|Mestra en Gai Saber}" }
+  - { saber: 4000, titol: Veu de l'Illa }
+
+estadistiques:
+  mem: { nom: Memòria, descripcio: "recordar rondalles, refranys i fórmules" }
+  eng: { nom: Enginy, descripcio: "resoldre, argumentar, endevinar" }
+  oid: { nom: Oïda, descripcio: "ritme, rima i so de la llengua" }
+  mir: { nom: Mirada, descripcio: "observar detalls i descriure" }
+  cor: { nom: Cortesia, descripcio: "tracte amb estaments i oficis" }
+
+# Hores canòniques (minut des de mitjanit en què comencen) i el toc de campanes.
+hores:
+  - { minut: 0, nom: Matines, campana: "Mitjanit. Només se sent la mar." }
+  - { minut: 180, nom: Laudes, campana: "Toquen a Laudes. Encara és fosc." }
+  - { minut: 360, nom: Prima, campana: "Les campanes de La Seu toquen a Prima. Ciutat es desperta." }
+  - { minut: 540, nom: Tèrcia, campana: "Les campanes toquen a Tèrcia." }
+  - { minut: 720, nom: Sexta, campana: "Toquen a Sexta: és migdia." }
+  - { minut: 900, nom: Nona, campana: "Toquen a Nona; l'horabaixa comença." }
+  - { minut: 1080, nom: Vespres, campana: "Toquen a Vespres. El cel es tenyeix de color de codony." }
+  - { minut: 1260, nom: Completes, campana: "Toquen a Completes. Les portes de la muralla es tanquen fins a l'alba." }
+
+# De nit (de Completes a Prima) les portes de la muralla són tancades i el mercat és buit.
+nit: { des_de: 1260, fins_a: 360 }
+
+# Graus de qualitat d'una obra (fins_a és exclusiu).
+graus:
+  - { fins_a: 40, nom: Esborrany }
+  - { fins_a: 60, nom: Fluix }
+  - { fins_a: 75, nom: Correcte }
+  - { fins_a: 90, nom: Bo }
+  - { fins_a: 101, nom: Excel·lent }

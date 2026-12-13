@@ -1,0 +1,307 @@
+/* Esquemes del contingut (YAML). Defineixen la forma de cada fitxer; les referències creuades
+   les comprova validar.ts. Sense DOM ni Node: es fa servir al joc, a les proves i als scripts. */
+import { z } from 'zod';
+
+export const Id = z.string().regex(/^[a-z0-9_]+$/, 'identificador: només minúscules, xifres i _');
+export const Natura = z.enum(['historica', 'versemblant', 'fantastica']);
+export const Font = z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]);
+
+/** Text amb marques: [[ordre|etiqueta]], {g:masc|fem}, {pnj:id}, {paraula:id}, {objecte:id}, {variable}, **negreta**, *cursiva*, ~tènue~. */
+export const Text = z.string();
+/** Text que pot contenir blocs: un conte (prosa en requadre) o uns versos. */
+export const TextRic = z.union([
+  Text,
+  z.array(z.union([Text, z.strictObject({ conte: Text }), z.strictObject({ vers: Text })])).min(1)
+]);
+
+const CondicioSimple = z.strictObject({
+  missio: Id.optional(),
+  estat: z.number().int().optional(),
+  estat_menor: z.number().int().optional(),
+  estat_minim: z.number().int().optional(),
+  te: Id.optional(),
+  estadistica: Id.optional(),
+  minim: z.number().optional(),
+  nit: z.boolean().optional(),
+  sala: Id.optional(),
+  missions_completes: z.array(Id).min(1).optional(),
+  qualitat_minima: z.number().optional(),
+  fidelitat_minima: z.number().optional(),
+  text_conte: z.array(z.string().min(1)).min(1).optional()
+}).superRefine((c, ctx) => {
+  if (Object.keys(c).length === 0) ctx.addIssue({ code: 'custom', message: 'condició buida' });
+  const estats = [c.estat, c.estat_menor, c.estat_minim].filter((x) => x !== undefined).length;
+  if (c.missio && estats !== 1) ctx.addIssue({ code: 'custom', message: '«missio» necessita exactament un de: estat, estat_menor, estat_minim' });
+  if (!c.missio && estats) ctx.addIssue({ code: 'custom', message: 'estat sense «missio»' });
+  if ((c.estadistica === undefined) !== (c.minim === undefined)) ctx.addIssue({ code: 'custom', message: '«estadistica» i «minim» van junts' });
+});
+export const Condicio = z.union([CondicioSimple, z.array(CondicioSimple).min(1)]);
+export type Condicio = z.infer<typeof Condicio>;
+export type CondicioSimple = z.infer<typeof CondicioSimple>;
+
+export const Saber = z.union([
+  z.number().int(),
+  z.strictObject({
+    base: z.number(),
+    qualitat: z.number().optional(),
+    talents: z.boolean().optional(),
+    fidelitat: z.strictObject({ sobre: z.number(), factor: z.number() }).optional()
+  })
+]);
+
+const ACCIONS = ['dona', 'treu', 'inicia', 'completa', 'apren', 'saber', 'diners', 'paper', 'diu', 'narra', 'pista', 'guany',
+  'dia_minim', 'minut', 'situa', 'bloc_sala', 'neteja_imatges', 'fi_capitol', 'si'] as const;
+
+export interface Efecte {
+  dona?: string; treu?: string; inicia?: string; completa?: string; apren?: string;
+  saber?: z.infer<typeof Saber>; diners?: number; paper?: number;
+  diu?: z.infer<typeof TextRic>; narra?: z.infer<typeof TextRic>; pista?: z.infer<typeof TextRic>; guany?: z.infer<typeof TextRic>;
+  dia_minim?: number; minut?: number; situa?: string;
+  bloc_sala?: { nom: string; descripcio: z.infer<typeof TextRic> };
+  neteja_imatges?: true;
+  fi_capitol?: z.infer<typeof TextRic>;
+  si?: Condicio; fa?: Efecte[]; altrament?: Efecte[];
+}
+
+export const Efecte: z.ZodType<Efecte> = z.lazy(() => z.strictObject({
+  dona: Id.optional(),
+  treu: Id.optional(),
+  inicia: Id.optional(),
+  completa: Id.optional(),
+  apren: Id.optional(),
+  saber: Saber.optional(),
+  diners: z.number().int().optional(),
+  paper: z.number().int().optional(),
+  diu: TextRic.optional(),
+  narra: TextRic.optional(),
+  pista: TextRic.optional(),
+  guany: TextRic.optional(),
+  dia_minim: z.number().int().optional(),
+  minut: z.number().int().min(0).max(1439).optional(),
+  situa: Id.optional(),
+  bloc_sala: z.strictObject({ nom: Text, descripcio: TextRic }).optional(),
+  neteja_imatges: z.literal(true).optional(),
+  fi_capitol: TextRic.optional(),
+  si: Condicio.optional(),
+  fa: z.array(Efecte).optional(),
+  altrament: z.array(Efecte).optional()
+}).superRefine((e, ctx) => {
+  const n = ACCIONS.filter((k) => (e as Record<string, unknown>)[k] !== undefined).length;
+  if (n !== 1) ctx.addIssue({ code: 'custom', message: `cada efecte fa una sola cosa (n'hi ha ${n}): ${Object.keys(e).join(', ')}` });
+  if (e.si !== undefined && !e.fa) ctx.addIssue({ code: 'custom', message: 'un efecte amb «si» necessita «fa»' });
+  if (e.si === undefined && (e.fa || e.altrament)) ctx.addIssue({ code: 'custom', message: '«fa» i «altrament» només van amb «si»' });
+}));
+
+const Comu = { natura: Natura, font: Font.optional() };
+
+export const Paraula = z.strictObject({ id: Id, text: Text, definicio: Text, ...Comu });
+
+export const Objecte = z.strictObject({
+  id: Id, nom: Text, alies: z.array(z.string().min(1)).min(1), descripcio: Text,
+  menjar: z.strictObject({ anim: z.number().int(), missatge: Text }).optional(),
+  ...Comu
+});
+
+export const Detall = z.strictObject({
+  text: Text, mirada: z.number().int().optional(), paraula: Id.optional(), saber: z.number().int().optional(),
+  natura: Natura.optional(), font: Font.optional()
+});
+
+export const Article = z.strictObject({
+  mots: z.array(z.string().min(1)).min(1),
+  preu: z.number().int().min(0),
+  nomes_de_dia: z.boolean().optional(),
+  fora_de_lloc: Text,
+  sense_diners: Text,
+  fa: z.array(Efecte),
+  rebaixa: z.strictObject({ si: Condicio, preu: z.number().int().min(0), fa: z.array(Efecte) }).optional()
+});
+
+export const DIRECCIONS = ['n', 's', 'e', 'o', 'amunt', 'avall', 'dins', 'fora'] as const;
+export const Direccio = z.enum(DIRECCIONS);
+
+export const Sala = z.strictObject({
+  id: Id, nom: Text,
+  zona: z.enum(['ciutat', 'porta', 'fora']),
+  ...Comu,
+  descripcio: TextRic,
+  descripcio_nit: TextRic.optional(),
+  pnj: z.array(Id).optional(),
+  sortides: z.partialRecord(Direccio, Id),
+  porta_muralla: Direccio.optional(),
+  detalls: z.record(z.string(), Detall).optional(),
+  ven: z.array(Article).optional(),
+  entrada: z.strictObject({ si: Condicio, fa: z.array(Efecte).min(1) }).optional(),
+  escena: z.string().optional(),
+  mapa: z.tuple([z.number(), z.number()]).optional(),
+  destacada: z.boolean().optional(),
+  interior_de: Id.optional()
+});
+
+export const ReglaDialeg = z.union([
+  z.strictObject({ si: Condicio.optional(), fa: z.array(Efecte).optional(), diu: TextRic.optional() }),
+  z.strictObject({ altrament: z.array(TextRic).min(1) })
+]);
+
+export const Tema = z.strictObject({ text: Text, paraula: Id.optional(), natura: Natura.optional(), font: Font.optional() });
+
+export const Pnj = z.strictObject({
+  id: Id, nom: Text, alies: z.array(z.string().min(1)).min(1), descripcio: Text,
+  retrat: z.string().optional(),
+  nomes_de_dia: z.boolean().optional(),
+  ...Comu,
+  dialeg: z.array(ReglaDialeg).optional(),
+  temes: z.record(z.string(), Tema).optional(),
+  rep: z.record(Id, z.array(Efecte).min(1)).optional()
+});
+
+export const Missio = z.strictObject({
+  id: Id, nom: Text, objectiu: Text, ...Comu,
+  escriptura: z.strictObject({
+    genere: Id, sala: Id.optional(), requisit: z.array(z.string().min(1)).optional(),
+    exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1)
+  }).optional(),
+  copia: z.strictObject({
+    sala: Id, text: Text,
+    exigencia: z.strictObject({ base: z.number(), per_mirada: z.number(), mirada_ref: z.number(), minima: z.number() }),
+    exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1)
+  }).optional(),
+  endevinalla: z.strictObject({
+    sala: Id, respostes: z.array(z.string().min(1)).min(1),
+    encert: z.array(Efecte).min(1), error: z.array(Efecte).min(1)
+  }).optional(),
+  inici_automatic: z.strictObject({ si: Condicio, fa: z.array(Efecte).min(1) }).optional()
+});
+
+export const Talent = z.strictObject({
+  id: Id, branca: Id, cami: Text, nom: Text, nivell: z.number().int().min(1), requereix: Id.optional(), descripcio: Text,
+  efectes: z.strictObject({
+    qualitat: z.record(Id, z.number()).optional(),
+    saber: z.record(Id, z.number()).optional(),
+    estadistica: z.record(Id, z.number().int()).optional(),
+    desbloqueja: Id.optional(),
+    rima_assonant_plena: z.array(Id).optional(),
+    cost_vers: z.number().int().optional()
+  }),
+  ...Comu
+});
+
+export const Branca = z.strictObject({ id: Id, titol: Text, avis: Text, s_obre_amb: Id, tancada: Text });
+
+const LlistaMots = z.array(z.string().min(1)).min(1);
+export const Criteri = z.strictObject({
+  nom: Text,
+  punts: z.number(),
+  comenca: LlistaMots.optional(),
+  conte: LlistaMots.optional(),
+  mots: LlistaMots.optional(),
+  patrons: LlistaMots.optional(),
+  paraules_minimes: z.number().int().optional(),
+  parcial: z.strictObject({ paraules: z.number().int(), punts: z.number() }).optional(),
+  nomes_si: Condicio.optional()
+}).superRefine((c, ctx) => {
+  const n = ['comenca', 'conte', 'mots', 'patrons', 'paraules_minimes'].filter((k) => (c as Record<string, unknown>)[k] !== undefined).length;
+  if (n !== 1) ctx.addIssue({ code: 'custom', message: 'cada criteri té una sola prova: comenca, conte, mots, patrons o paraules_minimes' });
+  if (c.parcial && c.paraules_minimes === undefined) ctx.addIssue({ code: 'custom', message: '«parcial» només per a criteris de llargària' });
+});
+
+export const Genere = z.strictObject({
+  id: Id, nom: Text,
+  tipus: z.enum(['vers', 'prosa']),
+  oral: z.boolean(),
+  estadistica: Id.optional(),
+  requereix_talent: Id.optional(),
+  bloquejat: Text.optional(),
+  norma: Text.optional(),
+  versos: z.number().int().optional(),
+  sillabes: z.number().int().optional(),
+  rimes: z.array(z.tuple([z.number().int().min(1), z.number().int().min(1)])).optional(),
+  materia: z.strictObject({ nom: Text, conte: LlistaMots, penalitzacio: z.number() }).optional(),
+  criteris: z.array(Criteri).optional(),
+  ...Comu
+}).superRefine((g, ctx) => {
+  if (g.bloquejat) return;
+  if (!g.estadistica || !g.norma) ctx.addIssue({ code: 'custom', message: 'un gènere jugable necessita «estadistica» i «norma»' });
+  if (g.tipus === 'vers' && (!g.versos || !g.sillabes || !g.rimes)) ctx.addIssue({ code: 'custom', message: 'un gènere de vers necessita versos, sillabes i rimes' });
+  if (g.tipus === 'prosa' && !g.criteris) ctx.addIssue({ code: 'custom', message: 'un gènere de prosa necessita criteris' });
+});
+
+export const Origen = z.strictObject({
+  id: Id, nom: Text, etiqueta: Text, estadistiques: z.record(Id, z.number().int()), obrador: Text, pare: Text, ...Comu
+});
+
+export const Capitol = z.strictObject({
+  id: Id, titol: Text, subtitol: Text,
+  sala_inicial: Id, sala_descans: Id,
+  dia: z.number().int(), minut: z.number().int(), diners: z.number().int(), anim: z.number().int(),
+  estadistiques: z.record(Id, z.number().int()),
+  lletra: Condicio,
+  eines_escriptura: z.array(Id),
+  intro: TextRic,
+  benvinguda: TextRic,
+  pista_inicial: TextRic
+});
+
+export const Regles = z.strictObject({
+  nivells: z.array(z.strictObject({ saber: z.number().int(), titol: Text })).min(1),
+  estadistiques: z.record(Id, z.strictObject({ nom: Text, descripcio: Text })),
+  hores: z.array(z.strictObject({ minut: z.number().int(), nom: Text, campana: Text })).min(1),
+  nit: z.strictObject({ des_de: z.number().int(), fins_a: z.number().int() }),
+  graus: z.array(z.strictObject({ fins_a: z.number(), nom: Text })).min(1)
+});
+
+export const Ordres = z.strictObject({
+  direccions: z.record(Direccio, z.strictObject({ nom: Text, sinonims: z.array(z.string().min(1)).min(1) })),
+  verbs: z.record(Id, z.array(z.string().min(1)).min(1)),
+  anar_preposicions: z.array(z.string().min(1)),
+  lloc_preposicions: z.array(z.string().min(1)),
+  lloc_articles: z.array(z.string().min(1)),
+  detall_articles: z.array(z.string().min(1)),
+  pnj_articles: z.array(z.string().min(1)),
+  pnj_apostrof: z.string(),
+  pregunta_preposicions: z.array(z.string().min(1)),
+  dona_preposicio: z.string().min(1),
+  llegeix_obra: z.string().min(1),
+  /** Prefix (plegat) que cancel·la una composició o una còpia. */
+  cancel_prefix: z.string().min(1),
+  fi_prosa: z.string().min(1),
+  genere_femeni: z.string().min(1),
+  genere_masculi: z.string().min(1),
+  quick: z.array(z.string().min(1))
+});
+
+export const Textos = z.record(z.string(), TextRic);
+
+/** Rètols de la interfície: text pla amb {variables}. */
+export const Interficie = z.record(z.string(), z.string());
+
+export type Paraula = z.infer<typeof Paraula>;
+export type Objecte = z.infer<typeof Objecte>;
+export type Sala = z.infer<typeof Sala>;
+export type Pnj = z.infer<typeof Pnj>;
+export type Missio = z.infer<typeof Missio>;
+export type Talent = z.infer<typeof Talent>;
+export type Branca = z.infer<typeof Branca>;
+export type Genere = z.infer<typeof Genere>;
+export type Criteri = z.infer<typeof Criteri>;
+export type Origen = z.infer<typeof Origen>;
+export type Capitol = z.infer<typeof Capitol>;
+export type Regles = z.infer<typeof Regles>;
+export type Ordres = z.infer<typeof Ordres>;
+export type TextRic = z.infer<typeof TextRic>;
+export type Direccio = z.infer<typeof Direccio>;
+export type Article = z.infer<typeof Article>;
+export type ReglaDialeg = z.infer<typeof ReglaDialeg>;
+
+/** Fitxers de cada capítol i l'esquema de cada entrada. */
+export const FITXERS_CAPITOL = {
+  'sales.yaml': Sala,
+  'pnj.yaml': Pnj,
+  'missions.yaml': Missio,
+  'objectes.yaml': Objecte,
+  'vocabulari.yaml': Paraula,
+  'talents.yaml': Talent,
+  'branques.yaml': Branca,
+  'generes.yaml': Genere,
+  'origens.yaml': Origen
+} as const;

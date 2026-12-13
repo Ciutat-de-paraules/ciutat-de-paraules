@@ -1,0 +1,173 @@
+# Missatges del joc que no són d'un capítol concret: respostes a ordres, errors, fitxes i valoracions.
+# Les claus les fa servir el motor (src/motor/motor.ts); el text es pot canviar lliurement.
+# {variable} = valor que posa el motor. Marques: vegeu contingut/LLEGEIX-ME.md
+
+# --- Ordres que el motor construeix per als enllaços clicables ---
+ordre_parla: parla {pnj}
+ordre_examina: examina {cosa}
+ordre_pregunta: pregunta {pnj} sobre {tema}
+ordre_escriu: escriu {genere}
+
+# --- Eco i errors generals ---
+eco: › {ordre}
+no_entenc: No t'entenc. Escriu [[ajuda]] per veure els comandaments.
+agafa: Aquí no hi ha res que puguis agafar. (Les coses importants te les donaran.)
+ningu_aixi: No hi ha ningú així aquí.
+
+# --- Data i temps ---
+data: dia {dia} de desembre de MCCCCXCVIII
+data_curta: dia {dia} de desembre
+campana: ✠ {text}
+espera: Esperes una hora. Són les {rellotge} ({hora}).
+hora: Són les {rellotge} ({hora}), {data}.
+
+# --- Sales i moviment ---
+nit_carrers: És de nit; els carrers s'il·luminen amb llànties d'oli.
+sala_pnj: "Hi ha: {llista}."
+sala_detalls: "Pots examinar: {llista}."
+sala_sortides: "Sortides: {llista}"
+sortida_item: "[[{dir}|{nom_dir}]] ~({sala})~"
+no_pots_anar: No pots anar cap a {direccio} des d'aquí.
+porta_tancada: "La porta de la muralla és tancada fins a Prima. Un guarda et diu: «A jeure, {g:al·lot|al·lota}!»"
+porta_tancada_fora: Arribes a la porta, però és tancada. Hauràs d'esperar l'alba.
+lloc_desconegut: No sé on és això. Prova amb el nom d'un lloc del [[mapa]].
+ja_hi_ets: Ja hi ets.
+sense_cami: No hi trobes camí.
+cami_tallat: "Has d'aturar-te: les portes de la muralla són tancades fins a Prima."
+camines: "Camines: {cami}."
+mapa_obert: Desplegues el mapa de Ciutat. Ets a **{sala}** ({vistes}/{total} llocs visitats). Clica un lloc del mapa o escriu [[vés a la llotja|vés a <lloc>]].
+res_especial: No hi veus res d'especial.
+manca_mirada: "Ho mires, però no hi veus res que et cridi l'atenció. ~(Amb més Mirada potser hi descobriries qualque cosa: necessites {mirada}.)~"
+
+# --- Personatges ---
+pnj_silenci: «...»
+temes_pista: "Pots preguntar-li sobre: {temes}."
+pregunta_a_qui: A qui? «pregunta <persona> sobre <tema>».
+no_en_se_res: "{pnj}: «D'això no en sé res.»"
+dona_us: «dona <objecte> a <persona>»
+no_dus: No dus això.
+no_ho_vol: "{nom} no ho vol."
+ningu_demana: Ningú no t'ha demanat res.
+
+# --- Objectes, compres i descans ---
+reps: "Reps: {objecte}."
+inventari: "Dus: {objectes}. Diners: {diners}. Fulls de paper: {paper}."
+inventari_res: res
+compra_que: Què vols comprar? (coca al mercat, paper a La Llotja)
+no_menjar: No tens res per menjar.
+dormir_lloc: Només pots dormir a ca vostra.
+becada: Fas una becada a la cambra.
+dorms: Dorms fins a l'alba.
+anim_recuperat: Ànim recuperat ({anim}). Són les {rellotge}, {data}.
+
+# --- Progrés ---
+paraula_nova: "❧ Paraula nova al teu quadern: {paraula} — {definicio}"
+saber_guany: +{n} de saber.
+nivell_nou: "❦ Has pujat a nivell {nivell}: **{titol}**. Tens 1 punt de talent ([[talents]]) i 1 punt d'estadística ([[millora oïda|millora <estadística>]])."
+missio_nova: "¶ Missió nova: **{nom}**. {objectiu}"
+missio_completada: "¶ Missió completada: **{nom}**."
+
+# --- Fitxa, talents, quadern, diari, obres ---
+fitxa_cap: "**{nom}** — {titol} (nivell {nivell})\n{origen}\nSaber: {saber} / {seguent} · Ànim: {anim}/{max_anim} · Diners: {diners} · Paper: {paper}\n\n"
+fitxa_punts: "\nTens {punts} punt(s) per [[millora oïda|millorar]] una estadística (millora memòria | enginy | oïda | mirada | cortesia)."
+talents_cap: "**Talents** — punts disponibles: {punts}\n"
+branca_tancada: "(tancada: {condicio})"
+talent_apres: "● **{nom}** ~[{id}, niv. {nivell}] {descripcio}~"
+talent_disponible: "○ [[aprèn {id}|{nom}]] ~[{id}, niv. {nivell}] {descripcio}~"
+talent_desconegut: No conec aquest talent. Mira [[talents]].
+talent_ja: Ja el tens.
+talent_branca_tancada: La branca de {branca} encara és tancada.
+sense_punts_talent: No tens punts de talent.
+talent_nivell: Necessites nivell {nivell}.
+talent_requereix: Primer necessites «{talent}».
+talent_apres_avis: "❧ Aprens **{nom}** ({cami}): {descripcio}"
+estadistica_quina: Quina? memòria, enginy, oïda, mirada o cortesia.
+sense_punts_estadistica: No tens punts d'estadística.
+estadistica_maxim: Ja és al màxim.
+estadistica_puja: "{estadistica} puja a {valor}."
+quadern: "**Quadern de paraules** ({n}/{total})\n{llista}\n~Si fas servir aquestes paraules quan escrius, la qualitat puja.~"
+quadern_item: "{paraula} — ~{definicio}~"
+quadern_buit: Encara és buit. Escolta, examina i pregunta.
+diari: "**Diari**\n{llista}"
+diari_activa: "• **{nom}**: {objectiu}"
+diari_feta: "✓ **{nom}**"
+diari_buit: Res encara. Parla amb [[parla mare|sa mare]].
+obra_item: "[[llegeix {n}|{n}. {genere}]] — {qualitat}/100 ({grau}), {dia} de desembre"
+obres_cap: Encara no has escrit res.
+obra_inexistent: No existeix aquesta obra.
+
+# --- Escriptura ---
+genere_quin: "Quin gènere? Ara pots escriure: {generes}."
+genere_sense_talent: Encara no domines la {genere}. Necessites el talent «{talent}».
+sense_lletra: Encara no saps de lletra. Abans has d'aprendre a escriure (potser al convent de Santa Clara).
+sense_eines: Necessites ploma i tinter.
+sense_paper: No tens paper. En Sureda en ven a La Llotja.
+massa_cansat: Estàs massa {g:cansat|cansada} per compondre (Ànim {anim}/{max}). Menja o dorm.
+compons: "**Compons una {genere}.** {norma}"
+vers_instruccions: Escriu un vers per línia. {n} versos. ([[cancel·la]] per deixar-ho)
+prosa_instruccions: Escriu el text (pots fer-ho en una o diverses línies). Escriu [[fi]] quan acabis, o [[cancel·la]].
+composicio_cancel: Deixes la composició per a un altre moment.
+no_has_escrit: No has escrit res.
+escriptura_insuficient: Encara no és prou bona per donar-te saber, però escriure sempre ensenya.
+vers_ok: "✓ v.{n}: {sillabes} síl·labes · final «-{rima}»"
+vers_ko: "✗ v.{n}: {sillabes} síl·labes (en volies {objectiu}) · final «-{rima}»"
+rima_consonant: "✓ rima v.{a}–v.{b}: consonant"
+rima_assonant: "≈ rima v.{a}–v.{b}: assonant"
+rima_repetida: "≈ rima v.{a}–v.{b}: paraula repetida"
+rima_cap: "✗ rima v.{a}–v.{b}: no rimen"
+criteri_ok: ✓ {nom}
+criteri_parcial: ≈ {nom}
+criteri_ko: ✗ {nom}
+massa_curta: "✗ Massa curta: la resta de la valoració queda reduïda"
+valoracio_titol: "**Valoració de la {genere}**"
+valoracio_paraules: "❧ Paraules del quadern: {paraules} (+{punts})"
+valoracio_estadistica: "{estadistica} ×{factor}"
+valoracio_talents: " · talents ×{factor}"
+valoracio_qualitat: "**Qualitat: {qualitat}/100 — {grau}**"
+
+# --- Còpia ---
+copia_inici:
+  - "Copia exactament (accents inclosos):"
+  - conte: "{text}"
+copia_res: Aquí no tens res a copiar.
+copia_deixes: Deixes la còpia.
+copia_informe: "**Còpia**\nOriginal: {original}\nLa teva: {teva}\nFidelitat: **{fidelitat}%** (necessària: {necessaria}%, segons la teva Mirada)"
+
+# --- Creació del personatge ---
+com_et_dius: Com et dius?
+ets_allot: Ets [[al·lot]] o [[al·lota]]?
+escriu_allot: Escriu «al·lot» o «al·lota».
+origen_pregunta: "D'on ve la teva família?\n{llista}"
+origen_item: "[[{n}|{n}. {etiqueta}]] ~({estadistiques})~"
+origen_estadistica: +{n} {estadistica}
+tria_origen: Tria 1, 2 o 3.
+
+# --- Partida ---
+desat: Partida desada en aquest navegador.
+carregada: Partida carregada.
+sense_desat: No hi ha cap partida desada.
+
+# --- Ajuda ---
+ajuda: "**Comandaments**\n\
+  **mira (m)** ~descriu on ets~\n\
+  **n / s / e / o / amunt / avall / dins / fora** ~moure's (també «vés nord»)~\n\
+  **vés a <lloc>** ~camina fins a un lloc pel camí més curt~\n\
+  **examina <cosa> (x)** ~mirar un detall; la Mirada en revela més~\n\
+  **parla <persona>** ~conversar~\n\
+  **pregunta <persona> sobre <tema>** ~aprofundir~\n\
+  **dona <objecte> a <persona>** ~~\n\
+  **inventari (i)** ~~\n\
+  **fitxa** ~estadístiques~\n\
+  **talents · aprèn <talent>** ~branques de Prosa i Vers~\n\
+  **millora <estadística>** ~en pujar de nivell~\n\
+  **paraules** ~el teu quadern de vocabulari~\n\
+  **escriu <gènere>** ~glosa, rondalla, carta… ~\n\
+  **copia** ~exercici de copista~\n\
+  **obres · llegeix <núm>** ~el que has escrit~\n\
+  **respon <paraula>** ~endevinalles~\n\
+  **compra <cosa> · menja coca** ~~\n\
+  **dorm · espera** ~a ca vostra recuperes l'Ànim; esperar passa una hora~\n\
+  **missions (diari)** ~~\n\
+  **mapa** ~esquema de Ciutat~\n\
+  **hora** ~~\n\
+  **desa · carrega · reinicia** ~~"

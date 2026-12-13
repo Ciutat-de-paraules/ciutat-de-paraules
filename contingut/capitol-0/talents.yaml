@@ -1,0 +1,214 @@
+# Talents. Es compren amb punts de talent en pujar de nivell, dins una branca oberta (branques.yaml).
+# natura: classificació PROPOSTA per Claude, pendent de revisió.
+# efectes: qualitat (multiplicador per gènere), saber (multiplicador del saber guanyat), estadistica (+n),
+#          desbloqueja (gènere), rima_assonant_plena (gèneres), cost_vers (Ànim que costa escriure vers).
+
+- id: ron1
+  branca: prosa
+  cami: Rondaller
+  nom: Això era i no era
+  nivell: 2
+  descripcio: +15% de qualitat a les rondalles.
+  efectes:
+    qualitat:
+      rondalla: 1.15
+  natura: versemblant
+
+- id: ron2
+  branca: prosa
+  cami: Rondaller
+  nom: Vetlada vora el foc
+  nivell: 3
+  requereix: ron1
+  descripcio: +1 Memòria.
+  efectes:
+    estadistica:
+      mem: 1
+  natura: versemblant
+
+- id: ron3
+  branca: prosa
+  cami: Rondaller
+  nom: Veu del poble
+  nivell: 4
+  requereix: ron2
+  descripcio: Les rondalles donen un 50% més de saber.
+  efectes:
+    saber:
+      rondalla: 1.5
+  natura: versemblant
+
+- id: lul1
+  branca: prosa
+  cami: Doctrinal (lul·lià)
+  nom: L'exemple
+  nivell: 2
+  descripcio: "Desbloqueja el gènere «exemple»: narració breu amb moralitat, a la manera de Llull."
+  efectes:
+    desbloqueja: exemple
+  natura: versemblant
+
+- id: lul2
+  branca: prosa
+  cami: Doctrinal (lul·lià)
+  nom: Art breu
+  nivell: 3
+  requereix: lul1
+  descripcio: +1 Enginy.
+  efectes:
+    estadistica:
+      eng: 1
+  natura: versemblant
+
+- id: lul3
+  branca: prosa
+  cami: Doctrinal (lul·lià)
+  nom: Arbre de ciència
+  nivell: 4
+  requereix: lul2
+  descripcio: +15% de qualitat a tota la prosa.
+  efectes:
+    qualitat:
+      rondalla: 1.15
+      carta: 1.15
+      exemple: 1.15
+  natura: versemblant
+
+- id: can1
+  branca: prosa
+  cami: Cancelleria
+  nom: Lletra clara
+  nivell: 2
+  descripcio: +15% de qualitat a les cartes.
+  efectes:
+    qualitat:
+      carta: 1.15
+  natura: versemblant
+
+- id: can2
+  branca: prosa
+  cami: Cancelleria
+  nom: Dictat de cancelleria
+  nivell: 3
+  requereix: can1
+  descripcio: +1 Cortesia.
+  efectes:
+    estadistica:
+      cor: 1
+  natura: versemblant
+
+- id: can3
+  branca: prosa
+  cami: Cancelleria
+  nom: Crònica
+  nivell: 4
+  requereix: can2
+  descripcio: Desbloquejarà la crònica (capítol I).
+  efectes:
+    desbloqueja: cronica
+  natura: versemblant
+
+- id: glo1
+  branca: vers
+  cami: Glosador
+  nom: Quarteta
+  nivell: 2
+  descripcio: La rima assonant compta com a plena a les gloses.
+  efectes:
+    rima_assonant_plena:
+      - glosa
+  natura: versemblant
+
+- id: glo2
+  branca: vers
+  cami: Glosador
+  nom: Resposta prompta
+  nivell: 3
+  requereix: glo1
+  descripcio: +1 Oïda.
+  efectes:
+    estadistica:
+      oid: 1
+  natura: versemblant
+
+- id: glo3
+  branca: vers
+  cami: Glosador
+  nom: Glosador de possessió
+  nivell: 4
+  requereix: glo2
+  descripcio: Les gloses donen un 50% més de saber.
+  efectes:
+    saber:
+      glosa: 1.5
+  natura: versemblant
+
+- id: tro1
+  branca: vers
+  cami: Trobador
+  nom: Cobla
+  nivell: 2
+  descripcio: "Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encreuades."
+  efectes:
+    desbloqueja: cobla
+  natura: versemblant
+
+- id: tro2
+  branca: vers
+  cami: Trobador
+  nom: Amor de lluny
+  nivell: 3
+  requereix: tro1
+  descripcio: +1 Mirada.
+  efectes:
+    estadistica:
+      mir: 1
+  natura: versemblant
+
+- id: tro3
+  branca: vers
+  cami: Trobador
+  nom: Gai Saber
+  nivell: 4
+  requereix: tro2
+  descripcio: +15% de qualitat a tot el vers.
+  efectes:
+    qualitat:
+      glosa: 1.15
+      cobla: 1.15
+      goig: 1.15
+  natura: versemblant
+
+- id: dev1
+  branca: vers
+  cami: Devot
+  nom: Goigs
+  nivell: 2
+  descripcio: "Desbloqueja els «goigs»: quarteta devota."
+  efectes:
+    desbloqueja: goig
+  natura: versemblant
+
+- id: dev2
+  branca: vers
+  cami: Devot
+  nom: Veu de matines
+  nivell: 3
+  requereix: dev1
+  descripcio: Escriure vers costa 1 d'Ànim menys.
+  efectes:
+    cost_vers: 2
+  natura: versemblant
+
+- id: dev3
+  branca: vers
+  cami: Devot
+  nom: Cobles de Passió
+  nivell: 4
+  requereix: dev2
+  descripcio: Els goigs donen el doble de saber.
+  efectes:
+    saber:
+      goig: 2
+  natura: versemblant
+

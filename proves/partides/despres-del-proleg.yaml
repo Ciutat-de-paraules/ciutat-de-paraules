@@ -1,0 +1,95 @@
+# Continua la partida del pròleg: talents, gèneres desbloquejats, cansament, paper i portes de nit.
+# No és una partida automàtica de capítol: la fa servir la prova diferencial contra el prototip.
+abans: capitol-0.yaml
+llavor: 23
+ordres:
+  - fora
+  - talents
+  - aprèn ron1
+  - aprèn ron1
+  - aprèn ron3
+  - aprèn vetlada vora el foc
+  - aprèn glo1
+  - aprèn tro1
+  - aprèn dev1
+  - talents
+  - millora oïda
+  - millora mirada
+  - fitxa
+  - vés a la porta pintada
+  - n
+  - vés a horts
+  - vés a ca vostra
+  - dorm
+  - escriu cobla
+  - Som de Ciutat i de la mar
+  - i tenc paraules noves
+  - per dir el que no se sap
+  - i fer cançons de les coves
+  - som de Ciutat i de la mar
+  - i tenc paraules dolces
+  - per dir el que no se sap
+  - i fer cançons de les postes
+  - escriu glosa
+  - Infant que véns de Ciutat
+  - i encara no saps glosar,
+  - escolta bé sa pagesa
+  - i encara no saps glosar,
+  - escriu rondalla
+  - Una vegada un gegant de Mallorca va trobar un tresor dins una cova de la mar, i el va dur a Ciutat per comprar pa i vi per a tothom.
+  - fi
+  - escriu rondalla
+  - fi
+  - menja
+  - dorm
+  - vés al mercat
+  - compra coca
+  - dona coca a aina
+  - dona coca a ningú
+  - vés a la llotja
+  - compra paper
+  - escriu carta
+  - Molt amat fill Pere, vostra mare està bé.
+  - fi
+  - escriu carta
+  - Car fill
+  - fi
+  - escriu carta
+  - escriu exemple
+  - escriu goig
+  - escriu glosa
+  - Infant que véns de Ciutat
+  - i encara no saps glosar,
+  - escolta bé sa pagesa
+  - que t'ensenyarà a rimar.
+  - escriu glosa
+  - Infant que véns de Ciutat
+  - i encara no saps glosar,
+  - escolta bé sa pagesa
+  - que t'ensenyarà a rimar.
+  - escriu glosa
+  - Infant que véns de Ciutat
+  - i encara no saps glosar,
+  - escolta bé sa pagesa
+  - que t'ensenyarà a rimar.
+  - escriu glosa
+  - Infant que véns de Ciutat
+  - i encara no saps glosar,
+  - escolta bé sa pagesa
+  - que t'ensenyarà a rimar.
+  - escriu glosa
+  - vés a horts
+  - espera
+  - espera
+  - espera
+  - espera
+  - espera
+  - espera
+  - espera
+  - s
+  - vés a ca vostra
+  - n
+  - n
+  - dins
+  - parla antoni
+  - pregunta antoni sobre impremta

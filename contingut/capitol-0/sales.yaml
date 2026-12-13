@@ -1,0 +1,591 @@
+# Llocs del pròleg (sales).
+# natura: classificació PROPOSTA per Claude, pendent de revisió. Les entrades historica duen «font».
+#
+# sortides: n, s, e, o, amunt, avall, dins, fora → id de sala. L'ordre és el de la pantalla.
+# porta_muralla: la sortida que es tanca de nit (de Completes a Prima).
+# detalls: «examina <clau>». mirada = Mirada mínima per veure'l; paraula i saber es donen la primera vegada.
+# descripcio_nit: substitueix la descripció de nit.
+# ven: articles que es poden comprar aquí («compra <mot>»).
+# entrada: efectes en entrar-hi si es compleix la condició (atura el camí).
+# escena: imatge de imatges/manifest.yaml (sense extensió). Sense escena, el joc mostra un retall del mapa.
+# mapa: posició al mapa de Ciutat (imatges/brut/mapa-ciutat.jpg, 1344 × 756).
+# destacada: el nom sempre visible al mapa. interior_de: es marca al mapa com la sala indicada.
+
+- id: ca_nostra
+  nom: Ca vostra
+  zona: ciutat
+  natura: versemblant
+  descripcio: "Una casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi
+    ha l'obrador: {origen.obrador}. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de
+    fum i les veus del carrer. {origen.pare}"
+  pnj:
+    - mare
+  sortides:
+    n: porta_pintada
+    s: farga
+    e: taller
+  detalls:
+    foc:
+      text: El foc crema baix. Damunt la cendra, una olla de llegums fa xup-xup. Un moix gris
+        dormisqueja a la vora.
+      paraula: moix
+    obrador:
+      text: Les eines de la família, gastades de tant d'ús. Totes tenen nom, i sa mare te'n sap dir la
+        història de cadascuna.
+    finestra:
+      text: Per la finestra veus el campanar de Sant Miquel i, més enllà, una gavina que ve de la mar.
+        Comences a pensar en paraules per dir el color del cel del dematí.
+      mirada: 5
+      paraula: dema
+      saber: 10
+  escena: escena-barri-artesans
+  mapa:
+    - 760
+    - 318
+  destacada: true
+
+- id: taller
+  nom: Taller d'en Tomeu
+  zona: ciutat
+  natura: versemblant
+  descripcio: Un obrador fosc que fa olor de pi i d'ullastre. Encenalls pel terra, un banc de
+    fuster ple de marques, una garlopa i serres penjades a la paret. Les horabaixes, els veïns
+    s'hi aturen a escoltar en Tomeu, que conta les rondalles del seu padrí com ningú del barri.
+  pnj:
+    - tomeu
+  sortides:
+    o: ca_nostra
+  detalls:
+    banc:
+      text: El banc té escrites amb ganivet les inicials de tres generacions de fusters.
+    encenalls:
+      text: Encenalls rinxolats com cabells. En Tomeu diu que són «es cabells de sa fusta».
+    caixa:
+      text: "Una caixa de núvia mig acabada. A la tapa, el mestre hi ha tallat lletres que no sap
+        llegir: les ha copiades d'un retaule. Hi dius «AVE MARIA» en veu baixa, i el mestre et
+        mira sorprès."
+      mirada: 6
+      saber: 15
+  escena: escena-barri-artesans
+  mapa:
+    - 832
+    - 322
+
+- id: farga
+  nom: Carrer de la Farga
+  zona: ciutat
+  natura: versemblant
+  descripcio: El carrer ressona de cops de martell. A la farga de mestre Jordi, la fornal crema i
+    la manxa bufa com un bou cansat. En Miquel, l'aprenent, bat una peça damunt l'enclusa, amb
+    el davantal de cuiro cremat de guspires.
+  pnj:
+    - miquel
+  sortides:
+    n: ca_nostra
+    s: mercat
+  detalls:
+    enclusa:
+      text: Una enclusa de ferro negre, polida per anys de cops.
+      paraula: enclusa
+    fornal:
+      text: El carbó roent de la fornal. Hi fa tanta calor que les galtes et cremen.
+      paraula: fornal
+    ferradures:
+      text: "Penjades al portal hi ha ferradures de mides diferents. Una du una creu gravada: per a la
+        mula d'un canonge, endevines."
+      mirada: 5
+      saber: 10
+  escena: escena-barri-artesans
+  mapa:
+    - 730
+    - 355
+
+- id: mercat
+  # VERIFICAR: preu de la coca (un diner) el 1498.
+  nom: Plaça del Mercat
+  zona: ciutat
+  natura: versemblant
+  descripcio: Parades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de
+    veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.
+  descripcio_nit: La plaça és buida. Només queden les taules de les parades i qualque ca que
+    remena les deixalles.
+  pnj:
+    - aina
+    - fornera
+  sortides:
+    n: farga
+    s: seu
+    o: barri
+  detalls:
+    parades:
+      text: Cebes, cols, naps, taronges agres, gerres d'oli i, a una taula, teles de Flandes que ningú
+        del barri no es pot permetre.
+    gent:
+      text: Si pares l'orella, sents parlar genovès, castellà, àrab i el català de les viles de fora.
+        Hi ha mercaders, menestrals, pagesos i també captius, que treballen per als seus amos.
+        Ciutat és un port, i tots els ports són mescla.
+      mirada: 6
+      saber: 15
+  ven:
+    - mots:
+        - coca
+      preu: 1
+      nomes_de_dia: true
+      fora_de_lloc: Aquí no ven ningú coques.
+      sense_diners: No tens diners.
+      fa:
+        - dona: coca
+  escena: escena-mercat
+  mapa:
+    - 805
+    - 388
+  destacada: true
+
+- id: seu
+  # VERIFICAR: les figures de Sant Pere i Sant Pau del Portal del Mirador atribuïdes a Guillem Sagrera.
+  nom: Davant La Seu
+  zona: ciutat
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «catedral de Mallorca»; sobre el Portal del Mirador i
+    Guillem Sagrera, ídem «Guillem Sagrera»
+  descripcio: "La Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel.
+    Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys
+    que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a
+    dins."
+  sortides:
+    n: mercat
+    o: almudaina
+    e: santa_clara
+    dins: seu_int
+  detalls:
+    portal:
+      text: Al Portal del Mirador hi ha sants de pedra que semblen a punt de parlar. Un picapedrer et
+        diu que les figures de Sant Pere i Sant Pau les va fer mestre Guillem Sagrera, el mateix
+        que va bastir La Llotja.
+      mirada: 6
+      saber: 15
+    bastides:
+      text: Uns picapedrers pugen pedres amb una grua de fusta moguda per una roda. Les obres no
+        s'acaben mai.
+    mar:
+      text: Davall la murada, la badia brilla. Hi ha galeres ancorades i llaüts que tornen de pescar.
+  escena: escena-la-seu
+  mapa:
+    - 975
+    - 470
+  destacada: true
+
+- id: seu_int
+  nom: Dins La Seu
+  zona: ciutat
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «catedral de Mallorca»; Enciclopèdia Catalana, entrada
+    «Cant de la Sibil·la»
+  descripcio: Una nau immensa, amb columnes primes com palmeres de pedra. La llum entra pels
+    vitralls i taca el terra de colors. Al cor, els canonges canten; al costat d'una trona, un
+    escolà prepara ciris. Tot fa olor de cera i d'encens.
+  pnj:
+    - canonge
+  sortides:
+    fora: seu
+  detalls:
+    roseto:
+      text: La gran rosassa de llevant és un ull de vidre de colors. Quan hi toca el sol, la nau
+        s'omple de llum.
+    trona:
+      text: La trona de fusta. Diuen que la nit de Nadal hi puja un infant a cantar la Sibil·la.
+    columnes:
+      text: "Comptes les columnes i et perds. Penses que una església és com un vers: pedres comptades
+        perquè res no caigui."
+      mirada: 5
+      saber: 10
+  entrada:
+    si:
+      missio: q6
+      estat: 1
+    fa:
+      - neteja_imatges: true
+      - bloc_sala:
+          nom: Dins La Seu — Matines de Nadal
+          descripcio: La nau és plena de gent i de fred. Hi ha la teva família, en Tomeu el fuster,
+            N'Aina, en Miquel amb la cara neta per una vegada, Madò Joana amb un mocador nou.
+            Fins i tot en Guillem, que fa veure que no et veu. Sor Caterina no hi és, perquè les
+            clarisses viuen en clausura, però t'ha promès que resaria per tu. Els ciris fan
+            tremolar les ombres a les columnes.
+      - diu:
+          - "Llavors, de la foscor, surt un infant vestit amb una túnica i amb una espasa nua a
+            les mans. Puja a la trona. Silenci. I canta, amb una veu que sembla venir de molt
+            lluny:"
+          - vers: >-
+              Al jorn del Judici
+
+              parrà qui haurà fet servici.
+      - narra: Escoltes cada síl·laba. Comptes, sense voler, els accents. Entens que aquelles paraules
+          han passat de boca en boca durant segles, com les rondalles d'en Tomeu, com les gloses
+          de Na Margalida. I que ara també passen per tu.
+      - situa: seu_int
+      - completa: q6
+      - apren: sibilla
+      - saber: 150
+      - fi_capitol: >-
+          **FI DEL PRÒLEG**
+
+          Has fet {obres} obres. Ets {titol}, nivell {nivell}.
+
+          Capítol I (en disseny): *L'Estudi General* — la Festa de l'Estendard, el lul·lisme i
+          la primera crònica.
+
+          Pots continuar explorant Ciutat.
+  escena: escena-la-seu
+  mapa:
+    - 975
+    - 470
+  interior_de: seu
+
+- id: santa_clara
+  # VERIFICAR: «entre l'Almudaina i el barri de Calatrava» (Santa Clara és a llevant de La Seu i l'Almudaina a ponent) i la parròquia (Santa Eulàlia).
+  nom: Convent de Santa Clara
+  zona: ciutat
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «Santa Clara de Palma (convent)»
+  descripcio: "Un carrer estret de la parròquia de Santa Eulàlia, entre l'Almudaina i el barri de
+    Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges
+    viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro.
+    Pel torn surten dolços i, de vegades, lliçons."
+  pnj:
+    - caterina
+  sortides:
+    o: seu
+  detalls:
+    reixa:
+      text: Una reixa de ferro amb punxes. A l'altra banda, la llum d'un ciri i el fregadís d'un
+        hàbit.
+    torn:
+      text: "Un torn de fusta que gira: per aquí entren les almoines i surten els dolços de les
+        monges, sense que ningú no es vegi la cara."
+      mirada: 5
+      saber: 10
+    retaule:
+      text: Per una porta entreoberta de l'església veus un retaule gran de la Passió, amb or i colors
+        vius. No t'atreveixes a mirar-lo gaire estona.
+      mirada: 6
+      saber: 15
+  mapa:
+    - 1165
+    - 470
+
+- id: almudaina
+  # VERIFICAR: residència del lloctinent general a l'Almudaina el 1498.
+  nom: Portal de l'Almudaina
+  zona: ciutat
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «palau de l'Almudaina»
+  descripcio: El palau reial de l'Almudaina, antic alcàsser dels sarraïns, guarda la mar al costat
+    de La Seu. Hi resideix el lloctinent del rei. Dos guardes vigilen el portal amb llances i
+    cara de pocs amics.
+  pnj:
+    - guarda
+  sortides:
+    n: barri
+    e: seu
+  detalls:
+    torre:
+      text: Damunt una torre hi ha la figura d'un àngel que gira amb el vent. Els mariners el miren
+        per saber d'on bufa.
+      mirada: 6
+      saber: 10
+    guardes:
+      text: Porten els escuts del rei. Un d'ells té un rosari enrotllat al canell.
+  escena: escena-almudaina
+  mapa:
+    - 770
+    - 548
+  destacada: true
+
+- id: barri
+  nom: Barri Mercantil
+  zona: ciutat
+  natura: versemblant
+  descripcio: "Carrers de cases altes amb portals de pedra i escuts, magatzems i botigues de
+    mercaders. A la porta d'una notaria, un al·lot de la teva edat amb els dits tacats de tinta
+    fa veure que no et veu: és en Guillem, l'aprenent del notari."
+  pnj:
+    - guillem
+  sortides:
+    e: mercat
+    o: llotja
+    s: almudaina
+  detalls:
+    notaria:
+      text: Dins la notaria, un home vell dicta i un altre escriu. La ploma grinyola damunt el paper.
+      paraula: escriva
+    magatzem:
+      text: Sacs de blat de Sicília, bales de llana, gerres d'oli. Una etiqueta diu «Alexandria».
+  escena: escena-barri-mercantil
+  mapa:
+    - 525
+    - 445
+
+- id: llotja
+  # VERIFICAR: «acabada fa mig segle per mestre Guillem Sagrera» (Sagrera hi treballà del 1426 al 1447 aprox.).
+  # VERIFICAR: preu del full de paper de Xàtiva (dos diners) el 1498.
+  nom: La Llotja
+  zona: ciutat
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «Llotja de Palma»; Enciclopèdia Catalana, entrada «Guillem
+    Sagrera»
+  descripcio: La llotja dels mercaders, acabada fa mig segle per mestre Guillem Sagrera. Dins, les
+    columnes es retorcen com troncs de palmera i obren voltes altíssimes. Mercaders i corredors
+    hi tanquen tractes en veu baixa. En Bernat Sureda, mercader, té una taula prop d'un
+    finestral.
+  pnj:
+    - sureda
+  sortides:
+    e: barri
+    s: port
+    o: porta_sc
+  detalls:
+    columnes:
+      text: Columnes helicoidals, com cordes de pedra. Fa la impressió que l'edifici respira.
+    angel:
+      text: Sobre el portal, un àngel de pedra amb una filactèria guarda els mercaders. Hi ha lletres
+        llatines que encara no saps llegir.
+      mirada: 6
+      saber: 15
+  ven:
+    - mots:
+        - paper
+        - full
+      preu: 2
+      fora_de_lloc: El paper es ven a La Llotja.
+      sense_diners: No tens prou diners ({preu}).
+      fa:
+        - paper: 1
+        - guany: Compres un full de paper de Xàtiva per 2 diners.
+      rebaixa:
+        si:
+          estadistica: cor
+          minim: 6
+        preu: 1
+        fa:
+          - paper: 1
+          - guany: Compres un full de paper de Xàtiva per 1 diner. (En Sureda t'ha fet bon preu per la teva
+              cortesia.)
+  escena: escena-la-llotja
+  mapa:
+    - 455
+    - 500
+  destacada: true
+
+- id: port
+  nom: El Moll
+  zona: ciutat
+  natura: versemblant
+  descripcio: "Fusta mullada, quitrà, peix i crits. Galeres i naus carreguen llana i oli; els
+    llaüts dels pescadors s'amunteguen a la vora. Asseguda damunt un rotlle de cordes, una dona
+    gran, vestida de negre, mira la mar: Madò Joana."
+  pnj:
+    - joana
+  sortides:
+    n: llotja
+  detalls:
+    llauts:
+      text: Embarcacions de vela llatina, pintades de colors.
+      paraula: llaut
+    galera:
+      text: Una galera amb rems llarguíssims. Diuen que va a Nàpols.
+    torre:
+      text: Lluny, a la boca del port de Portopí, hi ha la torre de senyals. Quan ve una nau, hi fan
+        foc o fum.
+      mirada: 6
+      saber: 10
+  mapa:
+    - 300
+    - 595
+  destacada: true
+
+- id: porta_sc
+  nom: Porta de Santa Caterina
+  zona: porta
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «muralles de Palma»
+  descripcio: La porta de ponent de la muralla. Defora, el camí va cap a Portopí, on la torre de
+    senyals vigila la mar, i cap al turó de Bellver, cobert de pins.
+  sortides:
+    e: llotja
+    o: cami_bellver
+  porta_muralla: o
+  detalls:
+    muralla:
+      text: Pedra de marès menjada per la sal. Els guardes de la porta juguen als daus.
+  mapa:
+    - 300
+    - 425
+
+- id: cami_bellver
+  nom: Camí de Bellver
+  zona: fora
+  natura: versemblant
+  descripcio: Un camí de terra que puja entre pins i romaní. Cada revolt deixa veure més mar. Allà
+    dalt, rodó com una corona, hi ha el castell.
+  sortides:
+    e: porta_sc
+    amunt: bellver
+  detalls:
+    pins:
+      text: Pins blancs torts pel vent. El terra fa olor de resina.
+  escena: escena-castell-bellver
+  mapa:
+    - 235
+    - 320
+
+- id: bellver
+  # VERIFICAR: «ara fa gairebé dos segles» (construcció cap al 1300-1311).
+  nom: Castell de Bellver
+  zona: fora
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «castell de Bellver»
+  descripcio: Un castell rodó, amb el pati circular i la torre de l'homenatge separada per un
+    pont. El va fer bastir el rei Jaume II de Mallorca ara fa gairebé dos segles. Des d'aquí
+    veus tota la badia, Ciutat emmurallada i les muntanyes.
+  pnj:
+    - guaita
+  sortides:
+    avall: cami_bellver
+  detalls:
+    torre:
+      text: La torre de l'homenatge, unida al castell per un pont de pedra. Diuen que s'hi tanquen
+        presos.
+    badia:
+      text: El vent et pega a la cara des del sud-oest. El guaita et diu que aquest és el llebeig.
+      mirada: 5
+      paraula: llebeig
+      saber: 10
+  escena: escena-castell-bellver
+  mapa:
+    - 160
+    - 245
+  destacada: true
+
+- id: porta_pintada
+  # VERIFICAR: tradició que el rei en Jaume entrà per la Porta Pintada (el text ho presenta com a «diuen»).
+  nom: Porta Pintada
+  zona: porta
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «muralles de Palma» (Porta de Santa Margalida o Porta Pintada)
+  descripcio: La porta de Santa Margalida, que tothom anomena Porta Pintada. Per aquí, diuen,
+    entrà el rei en Jaume quan conquerí Ciutat. Defora hi ha horts i, més enllà, el camí de La
+    Real.
+  sortides:
+    s: ca_nostra
+    n: horts
+  porta_muralla: n
+  detalls:
+    porta:
+      text: Les pintures de la porta, esvaïdes pel temps, encara deixen veure escuts i figures.
+  mapa:
+    - 690
+    - 268
+
+- id: horts
+  nom: Horts i possessions
+  zona: fora
+  natura: versemblant
+  descripcio: Horts regats amb sínies, garrovers, oliveres i ametlers nus que floriran pel gener.
+    Una mula fa voltes a una sínia amb els ulls tapats; més enllà, un molí de vent mol el blat.
+    Una pagesa jove cull cols i canta.
+  pnj:
+    - margalida
+  sortides:
+    s: porta_pintada
+    n: cami_real
+  detalls:
+    sinia:
+      text: Els catúfols pugen plens d'aigua i la buiden a una pica. La mula no s'atura mai.
+      paraula: sinia
+    possessio:
+      text: Més enllà, les cases d'una possessió amb torre de defensa. Hi veus missatges que tornen
+        del camp.
+      mirada: 5
+      paraula: possessio
+      saber: 10
+  mapa:
+    - 430
+    - 250
+  destacada: true
+
+- id: cami_real
+  nom: Camí de La Real
+  zona: fora
+  natura: versemblant
+  descripcio: Un camí entre parets seques i garrovers. A un encreuament hi ha una creu de terme de
+    pedra amb sants esculpits.
+  sortides:
+    s: horts
+    n: la_real
+  detalls:
+    creu:
+      text: La creu de terme, gastada pel vent. Hi ha una Mare de Déu a una cara i un Crist a l'altra.
+      paraula: creu
+  mapa:
+    - 715
+    - 225
+
+- id: la_real
+  # VERIFICAR: fundació des de Poblet i estada de Ramon Llull (el text diu «segons es conta»).
+  nom: Monestir de La Real
+  zona: fora
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «la Real (monestir)»
+  descripcio: El monestir cistercenc de Santa Maria de La Real, fundat pels monjos de Poblet poc
+    després de la Conquesta. Murs nus, silenci i un claustre amb un pou. Una porta duu a
+    l'scriptorium.
+  sortides:
+    s: cami_real
+    dins: scriptori
+  detalls:
+    claustre:
+      text: Un monjo jove escombra el claustre. Et diu, baixet, que segons es conta Ramon Llull hi va
+        venir a estudiar després de convertir-se, fa més de dos-cents anys.
+      mirada: 6
+      saber: 15
+  escena: escena-la-real
+  mapa:
+    - 770
+    - 195
+  destacada: true
+
+- id: scriptori
+  nom: Scriptorium de La Real
+  zona: fora
+  natura: versemblant
+  descripcio: Pupitres inclinats, pergamins, olor de cera i de tinta. La llum entra d'esbiaix per
+    finestres estretes. Fra Antoni, amb la tonsura i les mans tacades, copia un llibre lletra a
+    lletra.
+  pnj:
+    - antoni
+  sortides:
+    fora: la_real
+  detalls:
+    pergamins:
+      text: Fulls de pergamí ratllats amb punta seca. Les majúscules són vermelles i blaves.
+    faristol:
+      text: Al faristol hi ha un llibre obert en català, no en llatí. Hi llegeixes, amb esforç, el nom
+        de «Ramon».
+      mirada: 5
+      saber: 10
+  escena: escena-la-real
+  mapa:
+    - 770
+    - 195
+  interior_de: la_real
+

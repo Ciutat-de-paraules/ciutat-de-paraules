@@ -1,0 +1,38 @@
+# Corpus de mètrica: versos amb el recompte esperat (síl·labes fins a l'última tònica, a la catalana).
+# La prova passa si el recompte esperat cau dins el marge que dona la mètrica (amb les sinalefes possibles).
+# S'amplia cada vegada que es troba un error de recompte (fita F3).
+#
+# rima_amb: índex (dins el mateix poema) del vers amb què ha de rimar, i el tipus esperat.
+
+- poema: Glosa de Na Margalida (pnj.yaml, desafiament)
+  versos:
+    - { vers: "Infant que véns de Ciutat", sillabes: 7 }
+    - { vers: "i encara no saps glosar,", sillabes: 7 }
+    - { vers: "escolta bé sa pagesa", sillabes: 7 }
+    - { vers: "que t'ensenyarà a rimar.", sillabes: 7 }
+  rimes: [{ versos: [2, 4], tipus: consonant }]
+
+- poema: Glosa de Na Margalida (missions.yaml, resposta)
+  versos:
+    - { vers: "Ja veig que tens bona oïda", sillabes: 7 }
+    - { vers: "i lligues bé sa cançó;", sillabes: 7 }
+    - { vers: "torna quan vulguis, infant,", sillabes: 7 }
+    - { vers: "que glosarem tu i jo.", sillabes: 7 }
+  rimes: [{ versos: [2, 4], tipus: consonant }]
+
+# Endevinalla popular de versos curts i irregulars.
+# VERIFICAR: escansió esperada (5, 5, 6, 5) amb sinalefa a «blanca i» i «no en».
+- poema: Endevinalla d'en Guillem (pnj.yaml)
+  versos:
+    - { vers: "Som blanca i som negra,", sillabes: 5 }
+    - { vers: "parl i no tenc boca;", sillabes: 5 }
+    - { vers: "qui no me sap llegir", sillabes: 6 }
+    - { vers: "de jo no en treu cosa.", sillabes: 5 }
+  rimes: [{ versos: [2, 4], tipus: assonant }]
+
+# VERIFICAR: escansió esperada (5 i 7, amb sinalefa a «qui haurà»).
+- poema: Cant de la Sibil·la, fragment (sales.yaml, final del pròleg)
+  versos:
+    - { vers: "Al jorn del Judici", sillabes: 5 }
+    - { vers: "parrà qui haurà fet servici.", sillabes: 7 }
+  rimes: [{ versos: [1, 2], tipus: consonant }]

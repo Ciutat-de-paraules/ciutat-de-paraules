@@ -1,0 +1,69 @@
+# Vocabulari de les ordres del jugador. Tot es compara plegat (minúscules, sense accents ni puntuació).
+
+# Direccions: el nom que es mostra i les paraules que les indiquen.
+direccions:
+  n: { nom: nord, sinonims: [n, nord] }
+  s: { nom: sud, sinonims: [s, sud] }
+  e: { nom: est, sinonims: [e, est, llevant] }
+  o: { nom: oest, sinonims: [o, oest, ponent] }
+  amunt: { nom: amunt, sinonims: [amunt, puja] }
+  avall: { nom: avall, sinonims: [avall, baixa] }
+  dins: { nom: dins, sinonims: [dins, entra] }
+  fora: { nom: fora, sinonims: [fora, surt] }
+
+# Verbs: la primera paraula de l'ordre. Les claus les fa servir el motor.
+verbs:
+  anar: [ves, anar, camina, vas]
+  mirar: [mira, m, l, mirar, look]
+  examinar: [examina, x, ex, mira, examinar, observa, llegeix]
+  parlar: [parla, parlar, saluda, xerra]
+  preguntar: [pregunta, demana]
+  donar: [dona, dona-li, dona li]
+  inventari: [inventari, i, inv]
+  fitxa: [fitxa, estat, stats, estadistiques, personatge]
+  talents: [talents, talent]
+  aprendre: [aprèn, aprendre]
+  millorar: [millora]
+  paraules: [paraules, vocabulari, quadern]
+  escriure: [escriu, escriure, compon]
+  copiar: [copia, copiar]
+  obres: [obres, escrits]
+  llegir: [llegeix]
+  respondre: [respon, resposta]
+  comprar: [compra]
+  menjar: [menja]
+  esperar: [espera, esperar]
+  dormir: [dorm, dormir, descansa]
+  missions: [missions, diari, quests, mision]
+  mapa: [mapa]
+  hora: [hora, temps]
+  ajuda: [ajuda, '?', help]
+  agafar: [agafa]
+  desar: [desa]
+  carregar: [carrega]
+  reiniciar: [reinicia]
+
+# «vés a la llotja»: després del verb d'anar, una d'aquestes paraules vol dir «anar fins a un lloc».
+anar_preposicions: [a, al, cap, fins]
+# Es treuen del principi del nom d'un lloc (l'ordre importa).
+lloc_preposicions: [a, al, a la, a les, cap a, fins a]
+lloc_articles: [el, la, les, els, es, sa, "l'"]
+# Es treuen del principi d'un detall o d'un personatge.
+detall_articles: [el, la, les, els, es, sa, ses, "l'"]
+pnj_articles: [amb, a, en, na, sa, el, la, es]
+pnj_apostrof: "n'"
+# «pregunta <persona> sobre <tema>»
+pregunta_preposicions: [sobre, de, per]
+# «dona <objecte> a <persona>»
+dona_preposicio: a
+# «llegeix 2» o «llegeix obra 2» llegeix una obra pròpia (expressió regular).
+llegeix_obra: '^(obra )?\d+$'
+# Una línia que comença així cancel·la la composició o la còpia.
+cancel_prefix: cancel
+# Paraula que acaba un text en prosa.
+fi_prosa: fi
+# Respostes a «Ets al·lot o al·lota?» (expressions regulars sobre el text plegat).
+genere_femeni: "lota|nina|noia|f$|^a$"
+genere_masculi: "lot|nin|noi|m$|^o$"
+# Botons d'accés ràpid sota el foli.
+quick: [mira, mapa, fitxa, talents, paraules, missions, obres, ajuda]

@@ -1,0 +1,27 @@
+# Famílies d'origen del personatge. L'ordre és el de la tria (1, 2, 3).
+# «obrador» i «pare» completen la descripció de Ca vostra ({origen.obrador}, {origen.pare}).
+# natura: classificació PROPOSTA per Claude, pendent de revisió.
+
+- id: paraires
+  nom: paraires
+  etiqueta: "{g:Fill|Filla} de paraires"
+  estadistiques: { oid: 2, mir: 1 }
+  obrador: velló de llana esperant les pintes de cardar, i el teler vell de la padrina
+  pare: Ton pare és a l'obrador del carrer, cardant llana per a un mercader.
+  natura: versemblant
+
+- id: mariners
+  nom: mariners
+  etiqueta: "{g:Fill|Filla} de mariners del moll"
+  estadistiques: { cor: 2, mem: 1 }
+  obrador: xarxes per adobar, un rem esquerdat i una alfàbia de sal
+  pare: Ton pare és a la mar, a un llaüt que pesca devers Portopí.
+  natura: versemblant
+
+- id: hortolans
+  nom: hortolans
+  etiqueta: "{g:Fill|Filla} d'hortolans del raval"
+  estadistiques: { mir: 2, mem: 1 }
+  obrador: paneres de cols i naps, i aixades recolzades a la paret
+  pare: Ton pare és a l'hort, fora la Porta Pintada.
+  natura: versemblant

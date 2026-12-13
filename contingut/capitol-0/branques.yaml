@@ -1,0 +1,13 @@
+# Branques de talents. Cada una s'obre en completar una missió (s_obre_amb) i ho anuncia amb «avis».
+
+- id: prosa
+  titol: PROSA
+  avis: "❧ S'obre la branca de talents de la **Prosa**."
+  s_obre_amb: q2
+  tancada: completa «La rondalla del fuster»
+
+- id: vers
+  titol: VERS
+  avis: "❧ S'obre la branca de talents del **Vers**."
+  s_obre_amb: q3
+  tancada: completa «La glosadora dels horts»

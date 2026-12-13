@@ -1,0 +1,37 @@
+# Rètols de la interfície (fora del foli): marge, mapa, camp d'ordres.
+# Les claus les fa servir src/ui (llista a src/ui/claus.ts); «npm run validar» comprova que hi siguin.
+# {variable} es substitueix pel valor que posa la interfície.
+
+hero_alt: Vista de la Ciutat de Mallorca emmurallada, amb el port, La Seu, l'Almudaina, la Llotja, el torrent de sa Riera, el Castell de Bellver i el monestir de La Real
+partida: Partida
+marge: Notes al marge
+ordre: Ordre
+envia: Envia
+placeholder_ordre: Escriu una ordre… (ajuda)
+placeholder_escriu: Escriu un vers o una línia… («fi» per acabar la prosa)
+placeholder_copia: Copia el fragment exactament…
+
+ciutat: Ciutat
+compones: Compones…
+retrat_de: Retrat de {nom}
+
+mapa: Mapa de Ciutat
+mapa_obre: Obre el mapa
+mapa_dialeg: Mapa de Ciutat · MCCCCXCVIII
+mapa_imatge: Mapa de la Ciutat de Mallorca
+mapa_tanca: Tanca
+mapa_llocs: Llocs
+mapa_ajuda: Clica un lloc per anar-hi pel camí més curt. En cursiva, els llocs que encara no has visitat.
+ordre_anar: vés a {lloc}
+
+personatge: Personatge
+crea_personatge: Crea el teu personatge al foli.
+lloc: Lloc
+nivell: nivell {nivell}
+saber: Saber
+anim: Ànim
+diners_paper: Diners {diners} · Paper {paper}
+paraules: "{n} paraules"
+punts: "Punts per gastar: {talent} de talent · {estadistica} d'estadística"
+
+contingut_erroni: "El contingut del joc té errors (npm run validar):"

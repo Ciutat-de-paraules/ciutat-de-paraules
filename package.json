@@ -1,0 +1,26 @@
+{
+  "name": "ciutat-de-paraules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MUD narratiu en català ambientat a la Ciutat de Mallorca (desembre de 1498).",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validar && tsc -p tsconfig.json && vite build",
+    "validar": "node scripts/validar.ts",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.motor.json && vitest run",
+    "partida": "node scripts/partida.ts",
+    "imatges": "node scripts/importar-imatges.ts",
+    "captures": "node scripts/captures.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

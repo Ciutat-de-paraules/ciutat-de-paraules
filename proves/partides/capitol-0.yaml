@@ -1,0 +1,71 @@
+# Partida automàtica del pròleg sencer: les vuit missions, de principi a fi.
+# «npm run partida» la juga i comprova el resultat. També la fa servir la prova diferencial contra el prototip.
+capitol: capitol-0
+llavor: 7
+ordres:
+  - Aina
+  - al·lota
+  - 1
+  # q1 · Un encàrrec de ca nostra
+  - parla mare
+  - s
+  - s
+  - dona fardell a aina
+  - compra coca
+  # q2 · La rondalla del fuster
+  - vés a ca vostra
+  - e
+  - parla tomeu
+  - escriu rondalla
+  - Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+  - Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
+  - El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
+  - Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
+  - fi
+  # q3 · La glosadora dels horts
+  - vés a horts
+  - parla margalida
+  - pregunta margalida sobre glosa
+  - escriu glosa
+  - Ja veig que tens bona oïda
+  - i lligues bé sa cançó;
+  - torna quan vulguis, infant,
+  - que glosarem tu i jo.
+  # qj · Una glosa per a la farga
+  - vés a la farga
+  - parla miquel
+  - menja
+  - escriu glosa
+  - Ja veig que tens bona oïda
+  - i lligues bé sa cançó;
+  - el ferro bat el ferrer,
+  - que glosarem tu i jo.
+  # qt · L'endevinalla d'en Guillem
+  - vés al barri mercantil
+  - parla guillem
+  - respon un llibre
+  # q4 · Lletres de Santa Clara
+  - vés a santa clara
+  - parla caterina
+  - copia
+  - En tristícia e en llanguiment estava un home en estranya terra.
+  # q5 · Carta per a la mar
+  - vés al moll
+  - parla joana
+  - escriu carta
+  - Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
+  - Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
+  - Déu vos guard, fill meu. Vostra mare.
+  - Escrita a Ciutat de Mallorca, a XXI de desembre.
+  - fi
+  - dona carta a joana
+  # q6 · La nit de la Sibil·la (sa mare et du a ca vostra la nit de Nadal)
+  - vés a la seu
+  - entra
+  - missions
+  - fitxa
+  - obres
+# Estat que ha de tenir la partida en acabar.
+final:
+  missions: { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 2, qj: 2, qt: 2 }
+  sala: seu_int

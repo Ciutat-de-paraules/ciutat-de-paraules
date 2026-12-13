@@ -1,0 +1,116 @@
+# Contingut del joc
+
+Tot el text del joc viu aquí, en fitxers YAML. Per canviar un text, una dada històrica o una font,
+editeu el YAML i executeu `npm run validar`: comprova la forma de cada fitxer i que totes les
+referències existeixin (sales, personatges, objectes, paraules, missions, imatges).
+
+```
+comu/          compartit per tots els capítols
+  textos.yaml      missatges del sistema (el motor els demana per clau)
+  interficie.yaml  rètols de fora del foli (marge, mapa, camp d'ordres)
+  ordres.yaml      vocabulari de les ordres del jugador
+  regles.yaml      nivells, estadístiques, hores i campanes, nit, graus
+capitol-0/     el pròleg
+  capitol.yaml     dades d'inici i textos d'obertura
+  sales.yaml       llocs
+  pnj.yaml         personatges
+  missions.yaml    missions
+  objectes.yaml    objectes
+  vocabulari.yaml  paraules del quadern
+  talents.yaml     talents
+  branques.yaml    branques de talents (Vers / Prosa)
+  generes.yaml     gèneres literaris i criteris de valoració
+  origens.yaml     famílies d'origen del personatge
+```
+
+## Rigor: `natura` i `font`
+
+Cada sala, personatge, missió i paraula, i cada tema de conversa que ho necessiti, declara `natura`:
+
+| natura        | vol dir                                                   | `font`      |
+|---------------|-----------------------------------------------------------|-------------|
+| `historica`   | fet documentat                                            | obligatòria |
+| `versemblant` | invenció creïble per a la Ciutat de 1498                  | opcional    |
+| `fantastica`  | folklore: fameliars, gegants, dimonis…                    | opcional    |
+
+Una invenció no es presenta mai com a fet històric. Els dubtes es marquen amb un comentari
+`# VERIFICAR: …` just damunt la dada.
+
+## Marques dins els textos
+
+| marca                     | resultat                                                                 |
+|---------------------------|--------------------------------------------------------------------------|
+| `[[ordre]]`               | enllaç que executa l'ordre en clicar-lo                                  |
+| `[[ordre\|etiqueta]]`     | enllaç amb un text diferent de l'ordre                                   |
+| `{g:masculí\|femení}`     | variant segons el gènere del jugador (obligatori si el text en depèn)    |
+| `{pnj:id}`                | nom del personatge, destacat                                             |
+| `{paraula:id}`            | paraula del vocabulari, amb la definició en passar-hi per damunt         |
+| `{objecte:id}`            | nom de l'objecte, destacat                                               |
+| `{cap:C}`                 | caplletra                                                                |
+| `{copia:q4}`              | el text a copiar de la missió indicada                                   |
+| `{origen.obrador}`, `{origen.pare}` | dades de la família d'origen (origens.yaml)                    |
+| `{nom}`, `{data_curta}`…  | variables que posa el motor (el validador diu quines es permeten)        |
+| `**negreta**`             | negreta                                                                  |
+| `*cursiva*`               | cursiva                                                                  |
+| `~tènue~`                 | text en color apagat                                                     |
+| salt de línia             | salt de línia                                                            |
+
+Un **text ric** pot ser un text o una llista de trossos. Els trossos poden ser text, `{ conte: … }`
+(prosa en requadre) o `{ vers: … }` (versos, un per línia).
+
+Compte amb el YAML: si un text conté `: ` o comença per `{`, `[`, `*` o `«`, poseu-lo entre cometes,
+o feu servir un bloc `|-`.
+
+## Condicions (`si`)
+
+Una condició és un objecte o una llista d'objectes (s'han de complir tots).
+
+| clau                                 | es compleix si…                                            |
+|--------------------------------------|------------------------------------------------------------|
+| `missio` + `estat`                   | la missió és exactament en aquest estat (0 no començada, 1 en curs, 2 acabada) |
+| `missio` + `estat_menor`             | l'estat és menor                                           |
+| `missio` + `estat_minim`             | l'estat és igual o més gran                                |
+| `te: objecte`                        | el jugador du l'objecte                                    |
+| `estadistica` + `minim`              | l'estadística arriba al mínim                              |
+| `nit: true` / `nit: false`           | és de nit / de dia (vegeu regles.yaml)                     |
+| `sala: id`                           | el jugador és a la sala                                    |
+| `missions_completes: [ids]`          | totes aquestes missions estan acabades                     |
+| `qualitat_minima`                    | (en valorar una obra) la qualitat hi arriba                |
+| `fidelitat_minima`                   | (en una còpia) la fidelitat hi arriba                      |
+| `text_conte: [mots]`                 | (en valorar una obra) el text conté algun d'aquests mots   |
+
+## Efectes (`fa`)
+
+Una llista d'efectes. Cada efecte fa una sola cosa.
+
+| efecte                       | fa                                                                    |
+|------------------------------|-----------------------------------------------------------------------|
+| `dona: objecte`              | dona l'objecte al jugador                                             |
+| `treu: objecte`              | li pren l'objecte                                                     |
+| `inicia: missio`             | comença la missió                                                     |
+| `completa: missio`           | l'acaba                                                               |
+| `apren: paraula`             | afegeix la paraula al quadern                                         |
+| `saber: n`                   | dona saber; també `{ base, qualitat, talents, fidelitat: { sobre, factor } }` |
+| `diners: n`, `paper: n`      | suma (o resta, si és negatiu)                                         |
+| `diu: text`                  | el personatge parla                                                   |
+| `narra: text`                | el narrador hi afegeix un text                                        |
+| `pista: text`                | consell al jugador (☞)                                                |
+| `guany: text`                | línia de guany (en petit)                                             |
+| `dia_minim: n`, `minut: n`   | avança el calendari i l'hora                                          |
+| `situa: sala`                | porta el jugador a la sala sense camí                                 |
+| `bloc_sala: { nom, descripcio }` | mostra un lloc com si s'hi entràs                                 |
+| `neteja_imatges: true`       | treu l'escena i el retrat del marge                                   |
+| `fi_capitol: text`           | tanca el capítol amb aquest text                                      |
+| `si: condició` + `fa` (+ `altrament`) | efectes condicionals                                         |
+
+## Diàlegs
+
+El `dialeg` d'un personatge és una llista de regles. En parlar-hi, s'aplica la primera regla que
+compleix la condició `si`: executa `fa` i diu `diu`. L'última regla pot ser `altrament`: una llista
+de rèpliques que es diuen a l'atzar.
+
+## Imatges
+
+`escena` (sales) i `retrat` (personatges) són noms de imatges/manifest.yaml, sense extensió.
+Una imatge en estat `pendent` no es pot fer servir. Després de canviar el manifest o les imatges,
+`npm run imatges` regenera public/img.

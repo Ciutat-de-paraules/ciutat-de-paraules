@@ -1,0 +1,142 @@
+# Missions del pròleg. L'ordre és el del diari.
+# Estats: 0 = no començada, 1 = en curs, 2 = feta.
+# natura: classificació PROPOSTA per Claude, pendent de revisió.
+#
+# Regles de missió (opcionals):
+#   escriptura: quan s'acaba una composició del gènere indicat (i a la sala, si n'hi ha) amb la missió en curs.
+#               «exit» s'executa si la qualitat és 55 o més i el text conté algun mot de «requisit»; si no, «fracas».
+#   copia:      exercici de còpia a una sala.
+#   endevinalla: ordre «respon <paraula>» a una sala.
+#   inici_automatic: s'executa quan es compleix la condició després de qualsevol canvi de missió.
+# Efectes: vegeu contingut/LLEGEIX-ME.md
+
+- id: q1
+  nom: Un encàrrec de ca nostra
+  objectiu: Du el fardell de llana a N'Aina, al mercat (dona fardell a aina).
+  natura: versemblant
+
+- id: q2
+  nom: La rondalla del fuster
+  objectiu: Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
+  natura: fantastica
+  escriptura:
+    genere: rondalla
+    sala: taller
+    requisit: [fameliar]
+    exit:
+      - si: { qualitat_minima: 75 }
+        fa: [diu: "{pnj:tomeu}: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»"]
+        altrament: [diu: "{pnj:tomeu}: «Bé, bé. Coixeja un poc, però camina. Ara ja és teva també.»"]
+      - completa: q2
+      - saber: { base: 80, qualitat: 0.5, talents: true }
+    fracas:
+      - si: { text_conte: [fameliar] }
+        fa: [diu: "{pnj:tomeu}: «Li falta qualque cosa. Mira què t'ha dit sa valoració i torna-hi.»"]
+        altrament: [diu: "{pnj:tomeu}: «I es fameliars? Sense fameliars no és sa meva rondalla!»"]
+      - saber: 10
+
+- id: q3
+  nom: La glosadora dels horts
+  objectiu: Respon el desafiament de Na Margalida amb una glosa, als horts (escriu glosa).
+  natura: versemblant
+  escriptura:
+    genere: glosa
+    sala: horts
+    exit:
+      - diu:
+          - "{pnj:margalida} riu i respon:"
+          - vers: |-
+              Ja veig que tens bona oïda
+              i lligues bé sa cançó;
+              torna quan vulguis, infant,
+              que glosarem tu i jo.
+      - completa: q3
+      - saber: { base: 80, qualitat: 0.5, talents: true }
+    fracas:
+      - diu: "{pnj:margalida}: «Hi ha versos que fan tentines. Compta-los amb es dits i torna-hi.»"
+      - saber: 10
+
+- id: q4
+  nom: Lletres de Santa Clara
+  objectiu: Copia el fragment que et dicta Sor Caterina, al locutori de Santa Clara (copia).
+  natura: versemblant
+  copia:
+    sala: santa_clara
+    # Començament del Llibre de meravelles de Ramon Llull.
+    # VERIFICAR: grafia exacta de l'edició de referència («home» o «hom», «tristícia» o «trestícia»).
+    text: En tristícia e en llanguiment estava un home en estranya terra.
+    # Fidelitat necessària: base − (Mirada − mirada_ref) × per_mirada, i mai menys de «minima».
+    exigencia: { base: 0.92, per_mirada: 0.03, mirada_ref: 4, minima: 0.7 }
+    exit:
+      - si: { fidelitat_minima: 98 }
+        fa: [diu: "{pnj:caterina} ho mira molt de prop a través de la reixa i assenteix. «Ni una lletra fora de lloc. Tens mans de copista. Té: una ploma, un tinter i dos fulls. A partir d'ara, ja saps de lletra. Fes-ne bon ús.»"]
+        altrament: [diu: "{pnj:caterina} ho mira molt de prop a través de la reixa i assenteix. «Hi ha qualque errada, però l'ull ja hi és. Té: una ploma, un tinter i dos fulls. A partir d'ara, ja saps de lletra. Fes-ne bon ús.»"]
+      - dona: ploma
+      - dona: tinter
+      - paper: 2
+      - guany: Reps 2 fulls de paper.
+      - completa: q4
+      - saber: { base: 100, fidelitat: { sobre: 80, factor: 2 } }
+    fracas:
+      - diu: "{pnj:caterina}: «Massa errades. Mira-ho bé: cada lletra és un món.» ([[copia]] per tornar-hi)"
+
+- id: q5
+  nom: Carta per a la mar
+  objectiu: Escriu una carta de Madò Joana per al seu fill Pere (escriu carta) i dona-li-la, al moll.
+  natura: versemblant
+  escriptura:
+    genere: carta
+    exit:
+      - dona: carta
+      - narra: Plegues la carta i la segelles amb una gota de cera. Ara l'has de [[dona carta a joana|donar a Madò Joana]].
+      - saber: { base: 0, qualitat: 0.5 }
+    fracas:
+      - narra: "Rellegeixes la carta i no t'agrada: no és prou digna per a un fill que és a la mar. Hauràs de tornar-hi (has gastat un full)."
+
+- id: q6
+  nom: La nit de la Sibil·la
+  objectiu: "Ves a La Seu i entra-hi: és la nit de Nadal."
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «Cant de la Sibil·la»
+  inici_automatic:
+    si: [{ missions_completes: [q2, q3, q4, q5] }, { missio: q6, estat: 0 }]
+    fa:
+      - diu: "Han passat uns dies. Sa mare t'avisa: «Aquest vespre és sa nit de Nadal. Anirem a matines a La Seu; diuen que enguany canta la Sibil·la un infant de veu d'àngel.»"
+      - dia_minim: 24
+      - minut: 1290
+      - situa: ca_nostra
+      - pista: "(Ets a ca vostra. La Seu és al sud: farga, mercat i La Seu.)"
+      - inicia: q6
+  # El final del pròleg és a l'entrada de la sala «seu_int» (sales.yaml).
+
+- id: qj
+  nom: Una glosa per a la farga
+  objectiu: Fes una glosa per a en Miquel que parli del ferro o del foc, a la farga (escriu glosa).
+  natura: versemblant
+  escriptura:
+    genere: glosa
+    sala: farga
+    requisit: [ferro, foc, enclusa, fornal, martell, farga]
+    exit:
+      - diu: "{pnj:miquel}: «Ha! Aquesta la cantaré a sa Festa! Té, un diner, que no tenc res més.»"
+      - diners: 1
+      - completa: qj
+      - saber: { base: 60, qualitat: 0.5, talents: true }
+    fracas:
+      - diu: "{pnj:miquel}: «Ha de sonar bé, i que hi surti es ferro o es foc!»"
+
+- id: qt
+  nom: L'endevinalla d'en Guillem
+  objectiu: Respon l'endevinalla d'en Guillem al Barri Mercantil (respon <paraula>).
+  natura: versemblant
+  endevinalla:
+    sala: barri
+    respostes: [carta, lletra, escriptura, escrit, paper, llibre, full]
+    encert:
+      - diu: "{pnj:guillem} arruga el nas. «Hm. Sí, sa lletra escrita. Qualcú t'ho ha dit.» Però et dona una tauleta de cera vella: «Per practicar. No la perdis.»"
+      - dona: tauleta
+      - completa: qt
+      - saber: 40
+    error:
+      - diu: "{pnj:guillem} riu: «No! Pensa-hi més.»"

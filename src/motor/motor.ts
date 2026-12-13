@@ -1,0 +1,900 @@
+/* Motor de regles. Port de referencia/prototip/game.js amb el text tret a contingut/.
+   No depèn del DOM: rep ordres en text i torna línies de sortida (src/motor/sortida.ts). */
+import type { Contingut } from '../contingut/carrega.ts';
+import type { Condicio, CondicioSimple, Criteri, Efecte, Genere, ReglaDialeg, Sala, TextRic } from '../contingut/esquemes.ts';
+import { analitzaVers, encaixa, rimen, treuAccents } from '../metrica/metrica.ts';
+import type { ClauText } from './claus.ts';
+import type { Estat, Mode } from './estat.ts';
+import { el, enllac, type Linia, type Node, textPla, uneix } from './sortida.ts';
+import { renderRic, type Context } from './text.ts';
+
+export interface Magatzem { llegeix(): string | null; escriu(dades: string): void; esborra(): void }
+
+/** El que el motor demana a l'entorn (interfície o proves). Tot és opcional. */
+export interface Entorn {
+  /** Il·lustració del lloc: id de sala, 'escriptori' quan es compon, o null. */
+  escena?(id: string | null): void;
+  /** Retrat del personatge amb qui es parla (id de PNJ) o null per tornar a l'escena. */
+  retrat?(id: string | null, nom: string | null): void;
+  obreMapa?(): void;
+  magatzem?: Magatzem;
+  aleatori?: () => number;
+}
+
+export interface Vista {
+  estat: Estat;
+  sales: { id: string; nom: string; vista: boolean; mapa?: [number, number]; destacada: boolean; interior_de?: string }[];
+  sala: string;
+  nomSala: string;
+  sortides: { dir: string; nomDir: string; nomSala: string }[];
+  hora: string;
+  rellotge: string;
+  data: string;
+  titol: string;
+  nivellRoma: string;
+  maxAnim: number;
+  seguent: number;
+  anterior: number;
+  estadistiques: Record<string, string>;
+  mode: Mode['t'] | null;
+  missio: string | null;
+  totalParaules: number;
+}
+
+type Vars = Record<string, Node[] | string | number>;
+interface CtxCond { qualitat?: number; fidelitat?: number; text?: string }
+
+/** Plega un text per comparar-lo: minúscules, sense accents ni puntuació. */
+export function plega(s: string): string {
+  return treuAccents(String(s).toLowerCase()).replace(/·/g, '').replace(/[^a-zç0-9 ']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+export function romana(n: number): string {
+  let r = '';
+  const t: [number, string][] = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  t.forEach((p) => { while (n >= p[0]) { r += p[1]; n -= p[0]; } });
+  return r;
+}
+
+const escapaRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const alternativa = (l: string[]) => '(' + l.map(escapaRe).join('|') + ')';
+
+export class Motor {
+  private S: Estat | null = null;
+  private sortida: Linia[] = [];
+  private readonly C: Contingut;
+  private readonly E: Entorn;
+  private readonly rnd: () => number;
+  /** Sinònims de les ordres, ja plegats. */
+  private readonly verbs: Record<string, string[]>;
+  private readonly dirs: Record<string, string>;
+  private readonly re: Record<string, RegExp>;
+
+  constructor(contingut: Contingut, entorn: Entorn = {}) {
+    this.C = contingut;
+    this.E = entorn;
+    this.rnd = entorn.aleatori ?? Math.random;
+    const O = contingut.ordres;
+    this.verbs = {};
+    for (const [k, l] of Object.entries(O.verbs)) this.verbs[k] = l.map((x) => (x.includes(' ') ? x : plega(x))).filter(Boolean);
+    this.dirs = {};
+    for (const [d, def] of Object.entries(O.direccions)) for (const s of def.sinonims) this.dirs[plega(s)] = d;
+    this.re = {
+      anarPrep: new RegExp('^' + alternativa(O.anar_preposicions) + '$'),
+      llocPrep: new RegExp('^' + alternativa(O.lloc_preposicions) + ' '),
+      llocArt: new RegExp('^' + alternativa(O.lloc_articles) + ' ?'),
+      detallArt: new RegExp('^' + alternativa(O.detall_articles) + ' ?'),
+      pnjArt: new RegExp('^' + alternativa(O.pnj_articles) + ' '),
+      pnjApos: new RegExp('^' + escapaRe(O.pnj_apostrof)),
+      pregunta: new RegExp('^(.*?)\\s*' + alternativa(O.pregunta_preposicions) + '\\s+(.+)$'),
+      dona: new RegExp('^(.+?)\\s+' + escapaRe(O.dona_preposicio) + '\\s+(.+)$'),
+      llegeixObra: new RegExp(O.llegeix_obra),
+      cancel: new RegExp('^' + escapaRe(plega(O.cancel_prefix))),
+      femeni: new RegExp(O.genere_femeni),
+      masculi: new RegExp(O.genere_masculi)
+    };
+  }
+
+  /* ---------- API ---------- */
+
+  /** Comença: carrega la partida desada o en crea una de nova. Torna les línies inicials. */
+  inicia(): Linia[] {
+    this.sortida = [];
+    if (this.carrega() && this.S!.nom) {
+      this.titol(this.R(this.C.capitol.benvinguda, { nom: this.S!.nom }));
+      this.mira();
+    } else this.partidaNova();
+    return this.buida();
+  }
+
+  /** Executa una ordre del jugador i torna el que s'escriu al foli. */
+  ordre(cru: string): Linia[] {
+    this.sortida = [];
+    this.cmd(cru);
+    return this.buida();
+  }
+
+  estat(): Estat | null { return this.S; }
+
+  vista(): Vista | null {
+    const S = this.S;
+    if (!S) return null;
+    const R = this.sala();
+    return {
+      estat: S,
+      sales: Object.values(this.C.sales).map((r) => ({ id: r.id, nom: r.nom, vista: !!S.vistes[r.id], mapa: r.mapa, destacada: !!r.destacada, interior_de: r.interior_de })),
+      sala: S.sala,
+      nomSala: R.nom,
+      sortides: Object.entries(R.sortides).map(([d, to]) => ({ dir: d, nomDir: this.C.ordres.direccions[d as keyof typeof R.sortides]!.nom, nomSala: this.C.sales[to!].nom })),
+      hora: this.hora(),
+      rellotge: this.rellotge(),
+      data: this.textPla('data', { dia: romana(S.dia) }),
+      titol: S.nivell ? this.titolNivell(S.nivell) : '',
+      nivellRoma: romana(S.nivell || 1),
+      maxAnim: this.maxAnim(),
+      seguent: S.nivell < this.C.regles.nivells.length ? this.C.regles.nivells[S.nivell].saber : S.saber,
+      anterior: this.C.regles.nivells[S.nivell - 1]?.saber ?? 0,
+      estadistiques: Object.fromEntries(Object.entries(this.C.regles.estadistiques).map(([k, v]) => [k, v.nom])),
+      mode: S.mode ? S.mode.t : null,
+      missio: Object.values(this.C.missions).find((m) => this.qs(m.id) === 1)?.nom ?? null,
+      totalParaules: Object.keys(this.C.vocabulari).length
+    };
+  }
+
+  /** Text pla d'una clau de textos.yaml (per a la interfície). */
+  textPla(clau: ClauText, vars: Vars = {}): string {
+    return textPla(this.T(clau, vars));
+  }
+
+  /* ---------- sortida i text ---------- */
+
+  private buida(): Linia[] { const r = this.sortida; this.sortida = []; return r; }
+  private diu(f: Node[], classe = ''): void { this.sortida.push({ classe, f }); }
+  private titol(sub: Node[]): void {
+    this.diu([el('div', 'title', this.C.capitol.titol), el('div', 'sub', ...sub)], 'intro');
+  }
+
+  private g(m: string, f: string): string { return this.S && this.S.genere === 'f' ? f : m; }
+
+  private ctx(vars: Vars = {}): Context {
+    return {
+      g: (m, f) => this.g(m, f),
+      variable: (nom, arg) => {
+        if (arg !== undefined) {
+          if (nom === 'pnj') return this.C.pnj[arg] ? [el('b', 'np', this.C.pnj[arg].nom)] : undefined;
+          if (nom === 'paraula') return this.C.vocabulari[arg] ? [this.w(arg)] : undefined;
+          if (nom === 'objecte') return this.C.objectes[arg] ? [this.it(arg)] : undefined;
+          if (nom === 'cap') return [el('span', 'cap', arg)];
+          if (nom === 'copia') return this.C.missions[arg]?.copia ? [this.C.missions[arg].copia!.text] : undefined;
+          return undefined;
+        }
+        if (nom in vars) { const v = vars[nom]; return Array.isArray(v) ? v : [String(v)]; }
+        if (nom.startsWith('origen.') && this.S) {
+          const o = this.C.origens[this.S.origen] as unknown as Record<string, string>;
+          const v = o[nom.slice(7)];
+          return v === undefined ? undefined : [v];
+        }
+        return undefined;
+      }
+    };
+  }
+
+  /** Text de textos.yaml amb les variables donades. */
+  private T(clau: ClauText, vars: Vars = {}): Node[] {
+    const t = this.C.textos[clau];
+    if (t === undefined) throw new Error(`falta el text «${clau}» a contingut/comu/textos.yaml`);
+    return renderRic(t, this.ctx(vars));
+  }
+  /** Text del contingut (sales, PNJ, missions…). */
+  private R(t: TextRic, vars: Vars = {}): Node[] { return renderRic(t, this.ctx(vars)); }
+
+  private w(id: string): Node {
+    const P = this.C.vocabulari[id];
+    return { k: 'paraula', titol: P ? P.definicio : '', f: [P ? P.text : id] };
+  }
+  private it(id: string): Node { return el('span', 'it', this.C.objectes[id].nom); }
+  private np(id: string): Node { return el('b', 'np', this.C.pnj[id].nom); }
+  private pick<T>(a: T[]): T { return a[Math.floor(this.rnd() * a.length)]; }
+
+  /* ---------- vocabulari i objectes ---------- */
+
+  private apren(id: string): void {
+    const S = this.S!;
+    if (!this.C.vocabulari[id] || S.paraules[id]) return;
+    S.paraules[id] = 1;
+    this.diu(this.T('paraula_nova', { paraula: [this.w(id)], definicio: this.C.vocabulari[id].definicio }), 'gain');
+    this.guanyaSaber(5, true);
+  }
+  private te(id: string): boolean { return this.S!.inventari.indexOf(id) >= 0; }
+  private dona(id: string): void { this.S!.inventari.push(id); this.diu(this.T('reps', { objecte: [this.it(id)] }), 'gain'); }
+  private treu(id: string): void { const i = this.S!.inventari.indexOf(id); if (i >= 0) this.S!.inventari.splice(i, 1); }
+
+  /* ---------- talents i nivells ---------- */
+
+  private tal(k: string): boolean { return !!this.S!.talents[k]; }
+  private titolNivell(l: number): string {
+    return this.textDe(this.C.regles.nivells[l - 1].titol);
+  }
+  private textDe(t: string): string { return this.R(t).map((n) => (typeof n === 'string' ? n : '')).join(''); }
+  private maxAnim(): number { return 10 + 2 * (this.S!.nivell - 1); }
+  private guanyaSaber(n: number, silenci = false): void {
+    const S = this.S!, LV = this.C.regles.nivells;
+    S.saber += n;
+    if (!silenci) this.diu(this.T('saber_guany', { n }), 'gain');
+    while (S.nivell < LV.length && S.saber >= LV[S.nivell].saber) {
+      S.nivell++; S.puntsTalent++; S.puntsEstad++; S.anim = this.maxAnim();
+      this.diu(this.T('nivell_nou', { nivell: romana(S.nivell), titol: this.titolNivell(S.nivell) }), 'lvl');
+    }
+  }
+
+  /* ---------- temps ---------- */
+
+  private hora(): string {
+    let h = this.C.regles.hores[0].nom;
+    this.C.regles.hores.forEach((x) => { if (this.S!.minut >= x.minut) h = x.nom; });
+    return h;
+  }
+  private nit(): boolean { const n = this.C.regles.nit; return this.S!.minut >= n.des_de || this.S!.minut < n.fins_a; }
+  private rellotge(): string {
+    const h = Math.floor(this.S!.minut / 60), m = this.S!.minut % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  private data(): Node[] { return this.T('data', { dia: romana(this.S!.dia) }); }
+  private passa(m: number): void {
+    const S = this.S!, abans = this.hora();
+    S.minut += m;
+    if (S.minut >= 1440) { S.minut -= 1440; S.dia++; }
+    const despres = this.hora();
+    if (despres !== abans) {
+      const h = this.C.regles.hores.find((x) => x.nom === despres);
+      if (h) this.diu(this.T('campana', { text: h.campana }), 'bell');
+    }
+  }
+
+  /* ---------- condicions i efectes ---------- */
+
+  private qs(k: string): number { return this.S!.missions[k] || 0; }
+
+  private compleix(c: Condicio | undefined, x: CtxCond = {}): boolean {
+    if (!c) return true;
+    const llista = Array.isArray(c) ? c : [c];
+    return llista.every((s) => this.compleixSimple(s, x));
+  }
+  private compleixSimple(c: CondicioSimple, x: CtxCond): boolean {
+    const S = this.S!;
+    if (c.missio !== undefined) {
+      const q = this.qs(c.missio);
+      if (c.estat !== undefined && q !== c.estat) return false;
+      if (c.estat_menor !== undefined && !(q < c.estat_menor)) return false;
+      if (c.estat_minim !== undefined && !(q >= c.estat_minim)) return false;
+    }
+    if (c.te !== undefined && !this.te(c.te)) return false;
+    if (c.estadistica !== undefined && !(S.estad[c.estadistica] >= c.minim!)) return false;
+    if (c.nit !== undefined && this.nit() !== c.nit) return false;
+    if (c.sala !== undefined && S.sala !== c.sala) return false;
+    if (c.missions_completes && !c.missions_completes.every((m) => this.qs(m) === 2)) return false;
+    if (c.qualitat_minima !== undefined && !((x.qualitat ?? 0) >= c.qualitat_minima)) return false;
+    if (c.fidelitat_minima !== undefined && !((x.fidelitat ?? 0) >= c.fidelitat_minima)) return false;
+    if (c.text_conte && !c.text_conte.some((m) => (x.text ?? '').indexOf(plega(m)) >= 0)) return false;
+    return true;
+  }
+
+  private executa(efs: Efecte[], x: CtxCond = {}, multSaber = 1): void {
+    const S = this.S!;
+    for (const e of efs) {
+      if (e.si !== undefined) { this.executa(this.compleix(e.si, x) ? e.fa! : e.altrament ?? [], x, multSaber); continue; }
+      if (e.dona !== undefined) this.dona(e.dona);
+      else if (e.treu !== undefined) this.treu(e.treu);
+      else if (e.inicia !== undefined) this.posaMissio(e.inicia, 1);
+      else if (e.completa !== undefined) this.posaMissio(e.completa, 2);
+      else if (e.apren !== undefined) this.apren(e.apren);
+      else if (e.saber !== undefined) {
+        const s = e.saber;
+        if (typeof s === 'number') this.guanyaSaber(s);
+        else {
+          let n = s.base + (s.qualitat ?? 0) * (x.qualitat ?? 0);
+          if (s.fidelitat) n += Math.max(0, (x.fidelitat ?? 0) - s.fidelitat.sobre) * s.fidelitat.factor;
+          this.guanyaSaber(Math.round(n * (s.talents ? multSaber : 1)));
+        }
+      }
+      else if (e.diners !== undefined) S.diners += e.diners;
+      else if (e.paper !== undefined) S.paper += e.paper;
+      else if (e.diu !== undefined) this.diu(this.R(e.diu), 'npc');
+      else if (e.narra !== undefined) this.diu(this.R(e.narra), 'sys');
+      else if (e.pista !== undefined) this.diu(this.R(e.pista), 'hint');
+      else if (e.guany !== undefined) this.diu(this.R(e.guany), 'gain');
+      else if (e.dia_minim !== undefined) S.dia = Math.max(S.dia, e.dia_minim);
+      else if (e.minut !== undefined) S.minut = e.minut;
+      else if (e.situa !== undefined) { S.sala = e.situa; S.vistes[e.situa] = 1; }
+      else if (e.bloc_sala !== undefined) this.diu([el('div', 'rname', ...this.R(e.bloc_sala.nom)), el('div', 'rdesc', ...this.R(e.bloc_sala.descripcio))], 'room');
+      else if (e.neteja_imatges) { this.E.escena?.(null); this.E.retrat?.(null, null); }
+      else if (e.fi_capitol !== undefined) {
+        this.diu([el('div', 'end', ...this.R(e.fi_capitol, { obres: S.obres.length, titol: this.titolNivell(S.nivell), nivell: romana(S.nivell) }))], 'lvl');
+      }
+    }
+  }
+
+  private posaMissio(k: string, v: number): void {
+    const S = this.S!, M = this.C.missions[k];
+    S.missions[k] = v;
+    if (v === 1) this.diu(this.T('missio_nova', { nom: M.nom, objectiu: this.R(M.objectiu) }), 'quest');
+    if (v === 2) this.diu(this.T('missio_completada', { nom: M.nom }), 'quest');
+    for (const b of Object.values(this.C.branques)) {
+      if (b.s_obre_amb === k && v === 2 && !S.branques[b.id]) { S.branques[b.id] = true; this.diu(this.R(b.avis), 'lvl'); }
+    }
+    for (const m of Object.values(this.C.missions)) {
+      if (m.inici_automatic && this.compleix(m.inici_automatic.si)) this.executa(m.inici_automatic.fa);
+    }
+  }
+
+  /* ---------- diàlegs ---------- */
+
+  private parla(id: string): void {
+    const n = this.C.pnj[id];
+    this.E.retrat?.(id, n.nom);
+    const fora = this.sortida;
+    this.sortida = [];
+    let linia: Node[] | null;
+    try { linia = this.liniaDialeg(id); } finally { const dins = this.sortida; this.sortida = fora; this.pendents = dins; }
+    this.diu([this.np(id), ': ', ...(linia ?? this.T('pnj_silenci'))], 'npc');
+    this.sortida.push(...this.pendents); this.pendents = [];
+    if (n.temes) {
+      const temes = Object.keys(n.temes).map((k) => [enllac(this.textPla('ordre_pregunta', { pnj: n.alies[0], tema: k }), k)]);
+      this.diu(this.T('temes_pista', { temes: uneix(temes, ', ') }), 'hint');
+    }
+    this.passa(5);
+  }
+  private pendents: Linia[] = [];
+
+  private liniaDialeg(id: string): Node[] | null {
+    const regles: ReglaDialeg[] = this.C.pnj[id].dialeg ?? [];
+    for (const r of regles) {
+      if ('altrament' in r) return this.R(this.pick(r.altrament));
+      if (!this.compleix(r.si)) continue;
+      if (r.fa) this.executa(r.fa);
+      return r.diu === undefined ? null : this.R(r.diu);
+    }
+    return null;
+  }
+
+  /* ---------- escriptura ---------- */
+
+  private generesDisponibles(): string[] {
+    return Object.values(this.C.generes).filter((G) => !G.requereix_talent || this.tal(G.requereix_talent)).filter((G) => !G.bloquejat).map((G) => G.id);
+  }
+
+  private comencaEscriure(gnom: string): void {
+    const S = this.S!, G = this.C.generes[gnom];
+    if (!G) {
+      const ll = this.generesDisponibles().map((k) => [enllac(this.textPla('ordre_escriu', { genere: k }), k)]);
+      this.diu(this.T('genere_quin', { generes: uneix(ll, ', ') }), 'err'); return;
+    }
+    if (G.requereix_talent && !this.tal(G.requereix_talent)) { this.diu(this.T('genere_sense_talent', { genere: G.nom, talent: this.C.talents[G.requereix_talent].nom }), 'err'); return; }
+    if (G.bloquejat) { this.diu(this.R(G.bloquejat), 'err'); return; }
+    if (!G.oral) {
+      if (!this.compleix(this.C.capitol.lletra)) { this.diu(this.T('sense_lletra'), 'err'); return; }
+      if (!this.C.capitol.eines_escriptura.every((e) => this.te(e))) { this.diu(this.T('sense_eines'), 'err'); return; }
+      if (S.paper < 1) { this.diu(this.T('sense_paper'), 'err'); return; }
+    }
+    let cost = 3;
+    if (G.tipus === 'vers') for (const k of Object.keys(S.talents)) { const c = this.C.talents[k].efectes.cost_vers; if (c !== undefined) cost = c; }
+    if (S.anim < cost) { this.diu(this.T('massa_cansat', { anim: S.anim, max: this.maxAnim() }), 'err'); return; }
+    S.mode = { t: 'escriu', genere: gnom, linies: [], cost };
+    this.E.escena?.('escriptori');
+    this.diu(this.T('compons', { genere: G.nom, norma: this.R(G.norma!) }), 'sys');
+    if (G.tipus === 'vers') this.diu(this.T('vers_instruccions', { n: G.versos! }), 'hint');
+    else this.diu(this.T('prosa_instruccions'), 'hint');
+  }
+
+  private escriuLinia(txt: string): void {
+    const M = this.S!.mode as Extract<Mode, { t: 'escriu' }>, G = this.C.generes[M.genere];
+    if (this.re.cancel.test(plega(txt))) { this.S!.mode = null; this.E.escena?.(this.S!.sala); this.diu(this.T('composicio_cancel'), 'sys'); return; }
+    if (G.tipus === 'vers') {
+      M.linies.push(txt);
+      this.diu([el('span', 'vl', M.linies.length + '. ' + txt)], 'echo');
+      if (M.linies.length >= G.versos!) this.acabaEscriure();
+    } else {
+      if (plega(txt) === plega(this.C.ordres.fi_prosa)) { this.acabaEscriure(); return; }
+      M.linies.push(txt);
+      this.diu([el('span', 'vl', txt)], 'echo');
+    }
+  }
+
+  private multEstad(st: string): number { return 0.8 + this.S!.estad[st] * 0.04; }
+  private multTalent(g: string): number { let m = 1; for (const k in this.S!.talents) { const q = this.C.talents[k].efectes.qualitat; if (q && q[g]) m *= q[g]; } return m; }
+  private multSaber(g: string): number { let m = 1; for (const k in this.S!.talents) { const q = this.C.talents[k].efectes.saber; if (q && q[g]) m *= q[g]; } return m; }
+  private grau(q: number): string { const G = this.C.regles.graus; return (G.find((x) => q < x.fins_a) ?? G[G.length - 1]).nom; }
+
+  private vocabulariUsat(text: string): string[] {
+    const f = ' ' + plega(text) + ' ', usat: string[] = [];
+    Object.keys(this.S!.paraules).forEach((id) => {
+      this.C.vocabulari[id].text.split('/').map((x) => plega(x)).forEach((forma) => {
+        if (forma && f.indexOf(' ' + forma) >= 0 && usat.indexOf(id) < 0) usat.push(id);
+      });
+    });
+    return usat;
+  }
+
+  private valoraVers(G: Genere, linies: string[]): { score: number; rep: Node[][] } {
+    const rep: Node[][] = [], A = linies.map(analitzaVers);
+    let okL = 0;
+    A.forEach((a, i) => {
+      const ok = encaixa(a, G.sillabes!);
+      if (ok) okL++;
+      const cnt = a.min === a.max ? String(a.max) : a.min + '–' + a.max;
+      rep.push(this.T(ok ? 'vers_ok' : 'vers_ko', { n: i + 1, sillabes: cnt, objectiu: G.sillabes!, rima: a.rhyme }));
+    });
+    let rs = 0;
+    for (const [p0, p1] of G.rimes!) {
+      let r = rimen(A[p0 - 1], A[p1 - 1]);
+      if (r === 0.6 && Object.keys(this.S!.talents).some((k) => this.C.talents[k].efectes.rima_assonant_plena?.includes(G.id))) r = 1;
+      rs += r;
+      rep.push(this.T(r >= 1 ? 'rima_consonant' : r === 0.6 ? 'rima_assonant' : r === 0.4 ? 'rima_repetida' : 'rima_cap', { a: p0, b: p1 }));
+    }
+    return { score: 45 * okL / G.versos! + 45 * rs / G.rimes!.length + 10, rep };
+  }
+
+  private te1(f: string, mots: string[]): boolean {
+    return mots.some((x) => (' ' + f + ' ').indexOf(' ' + x + ' ') >= 0 || (x.indexOf(' ') > 0 && f.indexOf(x) >= 0));
+  }
+
+  private valoraProsa(G: Genere, text: string): { score: number; rep: Node[][] } {
+    const f = plega(text), nw = f.split(' ').filter(Boolean).length;
+    const checks: { c: Criteri; ok: boolean; parcial: number }[] = [];
+    for (const c of G.criteris!) {
+      let ok = false, parcial = 0;
+      if (c.comenca) ok = new RegExp('^' + alternativa(c.comenca)).test(f);
+      else if (c.conte) ok = new RegExp(alternativa(c.conte)).test(f);
+      else if (c.mots) ok = this.te1(f, c.mots);
+      else if (c.patrons) ok = c.patrons.some((p) => new RegExp(p).test(f));
+      else if (c.paraules_minimes !== undefined) { ok = nw >= c.paraules_minimes; parcial = c.parcial && nw >= c.parcial.paraules ? c.parcial.punts : 0; }
+      if (c.nomes_si && !this.compleix(c.nomes_si)) ok = true;
+      checks.push({ c, ok, parcial });
+    }
+    let score = 0;
+    const rep: Node[][] = [];
+    for (const k of checks) {
+      const pts = k.ok ? k.c.punts : k.parcial;
+      score += pts;
+      rep.push(this.T(k.ok ? 'criteri_ok' : pts ? 'criteri_parcial' : 'criteri_ko', { nom: this.R(k.c.nom, { paraules: nw }) }));
+    }
+    const llarg = checks.find((k) => k.c.paraules_minimes !== undefined);
+    if (llarg && !llarg.ok && !llarg.parcial) { score *= 0.6; rep.push(this.T('massa_curta')); }
+    return { score, rep };
+  }
+
+  private acabaEscriure(): void {
+    const S = this.S!, M = S.mode as Extract<Mode, { t: 'escriu' }>, G = this.C.generes[M.genere];
+    const text = M.linies.join(G.tipus === 'vers' ? '\n' : ' ');
+    S.mode = null; this.E.escena?.(S.sala);
+    if (!text.trim()) { this.diu(this.T('no_has_escrit'), 'sys'); return; }
+    const R = G.tipus === 'vers' ? this.valoraVers(G, M.linies) : this.valoraProsa(G, text);
+    if (G.materia) {
+      const dv = new RegExp(alternativa(G.materia.conte)).test(plega(text));
+      R.rep.push(this.T(dv ? 'criteri_ok' : 'criteri_ko', { nom: G.materia.nom }));
+      if (!dv) R.score *= G.materia.penalitzacio;
+    }
+    const voc = this.vocabulariUsat(text), vb = Math.min(15, voc.length * 5);
+    const st = G.estadistica!;
+    const score = Math.round(Math.min(100, (R.score + vb) * this.multEstad(st) * this.multTalent(G.id)));
+    S.anim -= M.cost; this.passa(G.tipus === 'vers' ? 30 : 60);
+    if (!G.oral) S.paper--;
+    const informe: Node[] = [...this.T('valoracio_titol', { genere: G.nom }), { k: 'br' }, ...uneix(R.rep, [{ k: 'br' }])];
+    if (voc.length) informe.push({ k: 'br' }, ...this.T('valoracio_paraules', { paraules: uneix(voc.map((v) => [this.w(v)]), ', '), punts: vb }));
+    informe.push({ k: 'br' }, ...this.T('valoracio_estadistica', { estadistica: this.C.regles.estadistiques[st].nom, factor: this.multEstad(st).toFixed(2) }));
+    if (this.multTalent(G.id) > 1) informe.push(...this.T('valoracio_talents', { factor: this.multTalent(G.id).toFixed(2) }));
+    informe.push({ k: 'br' }, ...this.T('valoracio_qualitat', { qualitat: score, grau: this.grau(score) }));
+    this.diu([el('div', 'report', ...informe)], 'report');
+    S.obres.push({ genere: G.id, text, qualitat: score, dia: S.dia });
+    const aprova = score >= 55, xpm = this.multSaber(G.id), pl = plega(text);
+    for (const m of Object.values(this.C.missions)) {
+      const E = m.escriptura;
+      if (!E || E.genere !== G.id || this.qs(m.id) !== 1 || (E.sala && S.sala !== E.sala)) continue;
+      const x: CtxCond = { qualitat: score, text: pl };
+      const requisit = !E.requisit || E.requisit.some((r) => pl.indexOf(plega(r)) >= 0);
+      this.executa(aprova && requisit ? E.exit : E.fracas, x, xpm);
+      return;
+    }
+    if (aprova) this.guanyaSaber(Math.round(score / 10 * xpm)); else this.diu(this.T('escriptura_insuficient'), 'hint');
+  }
+
+  /* ---------- còpia ---------- */
+
+  private missioCopia() {
+    return Object.values(this.C.missions).find((m) => m.copia && m.copia.sala === this.S!.sala && this.qs(m.id) >= 1);
+  }
+
+  private copia(txt: string): void {
+    const S = this.S!;
+    S.mode = null;
+    const M = Object.values(this.C.missions).find((m) => m.copia && this.qs(m.id) >= 1) ?? Object.values(this.C.missions).find((m) => m.copia)!;
+    const K = M.copia!;
+    const a = K.text.toLowerCase(), b = txt.trim().toLowerCase();
+    const sim = 1 - levenshtein(a, b) / Math.max(a.length, b.length);
+    const need = Math.max(K.exigencia.minima, K.exigencia.base - (S.estad.mir - K.exigencia.mirada_ref) * K.exigencia.per_mirada);
+    const pct = Math.round(sim * 100);
+    this.passa(30); S.anim = Math.max(0, S.anim - 2);
+    this.diu([el('div', 'report', ...this.T('copia_informe', { original: K.text, teva: txt, fidelitat: pct, necessaria: Math.round(need * 100) }))], 'report');
+    this.executa(sim >= need ? K.exit : K.fracas, { fidelitat: pct });
+  }
+
+  /* ---------- mapa i sales ---------- */
+
+  private sala(id = this.S!.sala): Sala { return this.C.sales[id]; }
+
+  private mapa(): void {
+    this.E.obreMapa?.();
+    const vistes = Object.keys(this.S!.vistes).length;
+    this.diu(this.T('mapa_obert', { sala: this.sala().nom, vistes, total: Object.keys(this.C.sales).length }), 'sys');
+  }
+
+  private presents(): string[] {
+    return (this.sala().pnj ?? []).filter((id) => !this.C.pnj[id].nomes_de_dia || !this.nit());
+  }
+
+  private mira(): void {
+    const S = this.S!, R = this.sala();
+    S.vistes[S.sala] = 1;
+    this.E.escena?.(S.sala);
+    const desc = this.R(this.nit() && R.descripcio_nit ? R.descripcio_nit : R.descripcio);
+    if (this.nit() && R.zona !== 'fora') desc.push(' ', el('i', undefined, ...this.T('nit_carrers')));
+    const h: Node[] = [el('div', 'rname', R.nom), el('div', 'rdesc', ...desc)];
+    const pnj = this.presents();
+    if (pnj.length) h.push(el('div', 'rnpc', ...this.T('sala_pnj', { llista: uneix(pnj.map((id) => [enllac(this.textPla('ordre_parla', { pnj: this.C.pnj[id].alies[0] }), this.C.pnj[id].nom)]), ', ') })));
+    const dets = Object.keys(R.detalls ?? {});
+    if (dets.length) h.push(el('div', 'rdet', ...this.T('sala_detalls', { llista: uneix(dets.map((k) => [enllac(this.textPla('ordre_examina', { cosa: k }), k)]), ', ') })));
+    const sort = Object.entries(R.sortides).map(([d, to]) => this.T('sortida_item', { dir: d, nom_dir: this.C.ordres.direccions[d as keyof typeof R.sortides]!.nom, sala: this.C.sales[to!].nom }));
+    h.push(el('div', 'rexit', ...this.T('sala_sortides', { llista: uneix(sort, ' · ') })));
+    this.diu(h, 'room');
+  }
+
+  /** Torna false si una porta tancada atura el camí, 'fi' si l'entrada dispara un esdeveniment. */
+  private mou(d: string, silenci = false): boolean | 'fi' | undefined {
+    const S = this.S!, R = this.sala(), to = R.sortides[d as keyof typeof R.sortides];
+    if (!to) { this.diu(this.T('no_pots_anar', { direccio: this.C.ordres.direccions[d as keyof typeof R.sortides]?.nom ?? d }), 'err'); return undefined; }
+    if (R.porta_muralla === d && this.nit()) { if (silenci) return false; this.diu(this.T('porta_tancada'), 'err'); return undefined; }
+    if (this.C.sales[to].porta_muralla && R.zona === 'fora' && this.nit()) { if (silenci) return false; this.diu(this.T('porta_tancada_fora'), 'err'); return undefined; }
+    const ent = this.C.sales[to].entrada;
+    if (ent && this.compleix(ent.si)) { S.sala = to; this.passa(5); this.executa(ent.fa); return 'fi'; }
+    S.sala = to; S.vistes[to] = 1; this.passa(R.zona === 'fora' || this.C.sales[to].zona === 'fora' ? 20 : 10);
+    this.E.retrat?.(null, null);
+    if (!silenci) this.mira();
+    return true;
+  }
+
+  private trobaSala(q: string): string | null {
+    const f = plega(q).replace(this.re.llocPrep, '').replace(this.re.llocArt, '');
+    if (!f) return null;
+    const ids = Object.keys(this.C.sales);
+    return ids.filter((id) => id === f.replace(/ /g, '_'))[0]
+      || ids.filter((id) => plega(this.C.sales[id].nom) === f)[0]
+      || ids.filter((id) => plega(this.C.sales[id].nom).indexOf(f) >= 0)[0] || null;
+  }
+
+  private viatja(q: string): void {
+    const S = this.S!, desti = this.trobaSala(q);
+    if (!desti) { this.diu(this.T('lloc_desconegut'), 'err'); return; }
+    if (desti === S.sala) { this.diu(this.T('ja_hi_ets'), 'err'); return; }
+    const prev: Record<string, [string, string] | null> = { [S.sala]: null };
+    const cua = [S.sala];
+    while (cua.length) {
+      const c = cua.shift()!;
+      if (c === desti) break;
+      for (const [d, n] of Object.entries(this.C.sales[c].sortides)) if (!(n! in prev)) { prev[n!] = [c, d]; cua.push(n!); }
+    }
+    if (!(desti in prev)) { this.diu(this.T('sense_cami'), 'err'); return; }
+    const passos: string[] = [];
+    let n2 = desti;
+    while (prev[n2]) { passos.unshift(prev[n2]![1]); n2 = prev[n2]![0]; }
+    const noms: string[] = [];
+    for (const p of passos) {
+      const r = this.mou(p, true);
+      if (r === 'fi') return;
+      if (!r) { this.diu(this.T('cami_tallat'), 'err'); break; }
+      noms.push(this.sala().nom);
+    }
+    if (noms.length) this.diu(this.T('camines', { cami: noms.join(' → ') }), 'sys');
+    this.mira();
+  }
+
+  /* ---------- fitxes ---------- */
+
+  private origenEtiqueta(): Node[] { return this.R(this.C.origens[this.S!.origen].etiqueta); }
+
+  private fitxa(): void {
+    const S = this.S!, LV = this.C.regles.nivells;
+    const nx = S.nivell < LV.length ? LV[S.nivell].saber : S.saber;
+    const h: Node[] = this.T('fitxa_cap', { nom: S.nom, titol: this.titolNivell(S.nivell), nivell: romana(S.nivell), origen: this.origenEtiqueta(), saber: S.saber, seguent: nx, anim: S.anim, max_anim: this.maxAnim(), diners: S.diners, paper: S.paper });
+    for (const [k, E] of Object.entries(this.C.regles.estadistiques)) {
+      const v = S.estad[k];
+      h.push(el('b', undefined, E.nom), ' ' + v + ' ', el('span', 'bar', '■'.repeat(v), el('span', 'dim', '□'.repeat(Math.max(0, 10 - v)))), ' ', el('span', 'dim', E.descripcio), { k: 'br' });
+    }
+    if (S.puntsEstad) h.push(...this.T('fitxa_punts', { punts: S.puntsEstad }));
+    this.diu([el('div', 'sheet', ...h)], 'sys');
+  }
+
+  private llistaTalents(): void {
+    const S = this.S!;
+    const h: Node[] = this.T('talents_cap', { punts: S.puntsTalent });
+    for (const B of Object.values(this.C.branques)) {
+      h.push({ k: 'br' }, el('b', undefined, B.titol));
+      if (!S.branques[B.id]) h.push(' ', el('span', 'dim', ...this.T('branca_tancada', { condicio: B.tancada })));
+      h.push({ k: 'br' });
+      const camins: Record<string, string[]> = {};
+      Object.values(this.C.talents).forEach((T) => { if (T.branca === B.id) (camins[T.cami] = camins[T.cami] || []).push(T.id); });
+      for (const [p, ks] of Object.entries(camins)) {
+        h.push('\u00a0\u00a0', el('i', undefined, p), ': ');
+        h.push(...uneix(ks.map((k) => {
+          const T = this.C.talents[k];
+          return this.T(this.tal(k) ? 'talent_apres' : 'talent_disponible', { id: k, nom: T.nom, nivell: romana(T.nivell), descripcio: T.descripcio });
+        }), [{ k: 'br' }, '\u00a0\u00a0\u00a0\u00a0']), { k: 'br' });
+      }
+    }
+    this.diu([el('div', 'sheet', ...h)], 'sys');
+  }
+
+  private aprenTalent(k0: string): void {
+    const S = this.S!, k = plega(k0).replace(/ /g, '');
+    const clau = Object.keys(this.C.talents).filter((x) => x === k || plega(this.C.talents[x].nom).replace(/ /g, '') === k)[0];
+    if (!clau) { this.diu(this.T('talent_desconegut'), 'err'); return; }
+    const T = this.C.talents[clau];
+    if (this.tal(clau)) { this.diu(this.T('talent_ja'), 'err'); return; }
+    if (!S.branques[T.branca]) { this.diu(this.T('talent_branca_tancada', { branca: T.branca }), 'err'); return; }
+    if (S.puntsTalent < 1) { this.diu(this.T('sense_punts_talent'), 'err'); return; }
+    if (S.nivell < T.nivell) { this.diu(this.T('talent_nivell', { nivell: T.nivell }), 'err'); return; }
+    if (T.requereix && !this.tal(T.requereix)) { this.diu(this.T('talent_requereix', { talent: this.C.talents[T.requereix].nom }), 'err'); return; }
+    S.talents[clau] = 1; S.puntsTalent--;
+    for (const [st, n] of Object.entries(T.efectes.estadistica ?? {})) S.estad[st] += n;
+    this.diu(this.T('talent_apres_avis', { nom: T.nom, cami: T.cami, descripcio: T.descripcio }), 'lvl');
+  }
+
+  private millora(s: string): void {
+    const S = this.S!, f = plega(s);
+    const clau = Object.keys(this.C.regles.estadistiques).filter((k) => plega(this.C.regles.estadistiques[k].nom) === f || k === f)[0];
+    if (!clau) { this.diu(this.T('estadistica_quina'), 'err'); return; }
+    if (S.puntsEstad < 1) { this.diu(this.T('sense_punts_estadistica'), 'err'); return; }
+    if (S.estad[clau] >= 10) { this.diu(this.T('estadistica_maxim'), 'err'); return; }
+    S.estad[clau]++; S.puntsEstad--;
+    this.diu(this.T('estadistica_puja', { estadistica: this.C.regles.estadistiques[clau].nom, valor: S.estad[clau] }), 'gain');
+  }
+
+  /* ---------- analitzador d'ordres ---------- */
+
+  private es(v: string, verb: string): boolean { return this.verbs[verb]?.includes(v) ?? false; }
+
+  private cmd(cru: string): void {
+    const txt = String(cru || '').trim();
+    const S = this.S;
+    if (!S) return;
+    if (S.mode && S.mode.t === 'crea') { this.crea(txt); return; }
+    if (!txt) return;
+    if (S.mode && S.mode.t === 'escriu') { this.escriuLinia(txt); this.desaAuto(); return; }
+    if (S.mode && S.mode.t === 'copia') {
+      if (this.re.cancel.test(plega(txt))) { S.mode = null; this.diu(this.T('copia_deixes'), 'sys'); } else this.copia(txt);
+      this.desaAuto(); return;
+    }
+    this.diu([el('span', 'you', ...this.T('eco', { ordre: txt }))], 'echo');
+    const f = plega(txt), parts = f.split(' ');
+    let v = parts[0], rest = parts.slice(1).join(' ');
+    if (this.es(v, 'anar') && this.re.anarPrep.test(parts[1] || '') && parts.length > 2) { this.viatja(parts.slice(1).join(' ')); this.desaAuto(); return; }
+    if (this.es(v, 'anar')) { v = parts[1] || ''; rest = ''; }
+    if (this.dirs[v] && !rest) this.mou(this.dirs[v]);
+    else if (this.es(v, 'mirar') && !rest) this.mira();
+    else if (this.es(v, 'examinar') && rest && !(this.es(v, 'llegir') && this.re.llegeixObra.test(rest))) this.examina(rest);
+    else if (this.es(v, 'parlar')) {
+      let id = this.trobaPnj(rest || '');
+      if (!rest) { const aqui = this.presents(); id = aqui.length === 1 ? aqui[0] : undefined; }
+      if (id) this.parla(id); else this.diu(this.T('ningu_aixi'), 'err');
+    }
+    else if (this.es(v, 'preguntar')) this.pregunta(rest);
+    else if (this.es(v, 'donar')) this.donaA(rest);
+    else if (this.es(v, 'inventari')) this.diu(this.T('inventari', { objectes: S.inventari.length ? uneix(S.inventari.map((i) => [this.it(i)]), ', ') : this.T('inventari_res'), diners: S.diners, paper: S.paper }), 'sys');
+    else if (this.es(v, 'fitxa')) this.fitxa();
+    else if (this.es(v, 'talents')) this.llistaTalents();
+    else if (this.es(v, 'aprendre')) this.aprenTalent(rest);
+    else if (this.es(v, 'millorar')) this.millora(rest);
+    else if (this.es(v, 'paraules')) {
+      const ll = Object.keys(S.paraules).map((k) => this.T('quadern_item', { paraula: [this.w(k)], definicio: this.C.vocabulari[k].definicio }));
+      this.diu([el('div', 'sheet', ...this.T('quadern', { n: Object.keys(S.paraules).length, total: Object.keys(this.C.vocabulari).length, llista: ll.length ? uneix(ll, [{ k: 'br' }]) : this.T('quadern_buit') }))], 'sys');
+    }
+    else if (this.es(v, 'escriure')) this.comencaEscriure(rest);
+    else if (this.es(v, 'copiar')) {
+      const M = this.missioCopia();
+      if (M) { S.mode = { t: 'copia' }; this.diu(this.T('copia_inici', { text: M.copia!.text }), 'sys'); }
+      else this.diu(this.T('copia_res'), 'err');
+    }
+    else if (this.es(v, 'obres')) {
+      this.diu(S.obres.length
+        ? uneix(S.obres.map((o, i) => this.T('obra_item', { n: i + 1, genere: this.C.generes[o.genere].nom, qualitat: o.qualitat, grau: this.grau(o.qualitat), dia: o.dia })), [{ k: 'br' }])
+        : this.T('obres_cap'), 'sys');
+    }
+    else if (this.es(v, 'llegir')) {
+      const o = S.obres[parseInt(rest.replace(/\D/g, ''), 10) - 1];
+      if (o) this.diu([el('div', this.C.generes[o.genere].tipus === 'vers' ? 'verse' : 'tale', ...uneix(o.text.split('\n').map((l) => [l]), [{ k: 'br' }]))], 'sys');
+      else this.diu(this.T('obra_inexistent'), 'err');
+    }
+    else if (this.es(v, 'respondre')) this.respon(rest);
+    else if (this.es(v, 'comprar')) this.compra(rest);
+    else if (this.es(v, 'menjar')) {
+      const id = Object.keys(this.C.objectes).find((k) => this.C.objectes[k].menjar && this.te(k));
+      if (id) { const M = this.C.objectes[id].menjar!; this.treu(id); S.anim = Math.min(this.maxAnim(), S.anim + M.anim); this.diu(this.R(M.missatge), 'gain'); }
+      else this.diu(this.T('no_menjar'), 'err');
+    }
+    else if (this.es(v, 'esperar')) { this.passa(60); this.diu(this.T('espera', { rellotge: this.rellotge(), hora: this.hora() }), 'sys'); }
+    else if (this.es(v, 'dormir')) this.dorm();
+    else if (this.es(v, 'missions')) this.diari();
+    else if (this.es(v, 'mapa')) this.mapa();
+    else if (this.es(v, 'hora')) this.diu(this.T('hora', { rellotge: this.rellotge(), hora: this.hora(), data: this.data() }), 'sys');
+    else if (this.es(v, 'ajuda')) this.diu([el('div', 'sheet', ...this.T('ajuda'))], 'sys');
+    else if (this.es(v, 'agafar')) this.diu(this.T('agafa'), 'err');
+    else if (this.es(v, 'desar')) { this.desa(); this.diu(this.T('desat'), 'sys'); }
+    else if (this.es(v, 'carregar')) { if (this.carrega()) { this.diu(this.T('carregada'), 'sys'); this.mira(); } else this.diu(this.T('sense_desat'), 'err'); }
+    else if (this.es(v, 'reiniciar')) { this.esborraDesat(); this.partidaNova(); }
+    else this.diu(this.T('no_entenc'), 'err');
+    this.desaAuto();
+  }
+
+  private examina(q: string): void {
+    const S = this.S!, R = this.sala(), f = plega(q).replace(this.re.detallArt, '');
+    const nid = this.trobaPnj(f);
+    if (nid) { this.diu(this.R(this.C.pnj[nid].descripcio), 'sys'); this.E.retrat?.(nid, this.C.pnj[nid].nom); return; }
+    const iid = this.trobaObjecte(f, S.inventari);
+    if (iid) { this.diu(this.R(this.C.objectes[iid].descripcio), 'sys'); return; }
+    const clau = Object.keys(R.detalls ?? {}).filter((k) => plega(k) === f || f.indexOf(plega(k)) >= 0 || plega(k).indexOf(f) === 0)[0];
+    if (!clau) { this.diu(this.T('res_especial'), 'err'); return; }
+    const D = R.detalls![clau];
+    if (D.mirada && S.estad.mir < D.mirada) { this.diu(this.T('manca_mirada', { mirada: D.mirada }), 'sys'); return; }
+    this.diu(this.R(D.text), 'sys'); this.passa(2);
+    const tag = S.sala + ':' + clau;
+    if (!S.trobats[tag]) { S.trobats[tag] = 1; if (D.paraula) this.apren(D.paraula); if (D.saber) this.guanyaSaber(D.saber); }
+  }
+
+  private trobaPnj(q: string): string | undefined {
+    const aqui = this.presents();
+    q = plega(q).replace(this.re.pnjArt, '').replace(this.re.pnjApos, '');
+    return aqui.filter((id) => this.C.pnj[id].alies.some((a) => plega(a) === q || plega(a).indexOf(q) === 0) || plega(this.C.pnj[id].nom).indexOf(q) >= 0)[0];
+  }
+
+  private trobaObjecte(q: string, llista: string[]): string | undefined {
+    q = plega(q);
+    return llista.filter((id) => this.C.objectes[id].alies.some((a) => q.indexOf(a) >= 0))[0];
+  }
+
+  private pregunta(rest: string): void {
+    const m = rest.match(this.re.pregunta);
+    let qui: string, tema: string;
+    if (m) { qui = m[1]; tema = m[3]; } else { tema = rest; qui = ''; }
+    const id = qui ? this.trobaPnj(qui) : (this.sala().pnj ?? []).filter((x) => this.C.pnj[x].temes)[0];
+    if (!id) { this.diu(this.T('pregunta_a_qui'), 'err'); return; }
+    const P = this.C.pnj[id], T = P.temes ?? {};
+    const k = Object.keys(T).filter((x) => plega(tema).indexOf(plega(x)) >= 0 || plega(x).indexOf(plega(tema)) === 0)[0];
+    this.E.retrat?.(id, P.nom);
+    if (!k) { this.diu(this.T('no_en_se_res', { pnj: [this.np(id)] }), 'npc'); return; }
+    this.diu([this.np(id), ': ', ...this.R(T[k].text)], 'npc'); this.passa(5);
+    if (T[k].paraula) this.apren(T[k].paraula!);
+  }
+
+  private donaA(rest: string): void {
+    const m = rest.match(this.re.dona);
+    if (!m) { this.diu(this.T('dona_us'), 'err'); return; }
+    const iid = this.trobaObjecte(m[1], this.S!.inventari), id = this.trobaPnj(m[2]);
+    if (!iid) { this.diu(this.T('no_dus'), 'err'); return; }
+    if (!id) { this.diu(this.T('ningu_aixi'), 'err'); return; }
+    const P = this.C.pnj[id];
+    this.E.retrat?.(id, P.nom);
+    const efs = P.rep?.[iid];
+    if (efs) { this.executa(efs); return; }
+    this.diu(this.T('no_ho_vol', { nom: P.nom }), 'err');
+  }
+
+  private respon(a: string): void {
+    const M = Object.values(this.C.missions).find((m) => m.endevinalla && m.endevinalla.sala === this.S!.sala && this.qs(m.id) === 1);
+    if (!M) { this.diu(this.T('ningu_demana'), 'err'); return; }
+    const E = M.endevinalla!, f = plega(a);
+    this.executa(new RegExp(alternativa(E.respostes.map(plega))).test(f) ? E.encert : E.error);
+  }
+
+  private compra(q: string): void {
+    const S = this.S!, f = plega(q);
+    for (const R of Object.values(this.C.sales)) for (const A of R.ven ?? []) {
+      if (!new RegExp(alternativa(A.mots.map(plega))).test(f)) continue;
+      if (S.sala !== R.id || (A.nomes_de_dia && this.nit())) { this.diu(this.R(A.fora_de_lloc), 'err'); return; }
+      const reb = A.rebaixa && this.compleix(A.rebaixa.si) ? A.rebaixa : null;
+      const preu = reb ? reb.preu : A.preu;
+      if (S.diners < preu) { this.diu(this.R(A.sense_diners, { preu }), 'err'); return; }
+      S.diners -= preu;
+      this.executa(reb ? reb.fa : A.fa);
+      return;
+    }
+    this.diu(this.T('compra_que'), 'err');
+  }
+
+  private dorm(): void {
+    const S = this.S!;
+    if (S.sala !== this.C.capitol.sala_descans) { this.diu(this.T('dormir_lloc'), 'err'); return; }
+    const dia = S.minut >= 360 && S.minut < 1080;
+    if (dia) this.diu(this.T('becada'), 'sys'); else { S.dia++; this.diu(this.T('dorms'), 'sys'); }
+    S.minut = dia ? S.minut + 120 : 390; S.anim = this.maxAnim();
+    this.diu(this.T('anim_recuperat', { anim: S.anim, rellotge: this.rellotge(), data: this.data() }), 'gain');
+  }
+
+  private diari(): void {
+    const act = Object.values(this.C.missions).filter((m) => this.qs(m.id) > 0);
+    const ll = act.map((m) => this.T(this.qs(m.id) === 2 ? 'diari_feta' : 'diari_activa', { nom: m.nom, objectiu: this.R(m.objectiu) }));
+    this.diu([el('div', 'sheet', ...this.T('diari', { llista: ll.length ? uneix(ll, [{ k: 'br' }]) : this.T('diari_buit') }))], 'sys');
+  }
+
+  /* ---------- creació del personatge ---------- */
+
+  private crea(txt: string): void {
+    const S = this.S!, M = S.mode as Extract<Mode, { t: 'crea' }>;
+    if (M.pas === 0) {
+      const nm = txt.trim().replace(/[<>]/g, '').slice(0, 24);
+      if (!nm) { this.diu(this.T('com_et_dius'), 'sys'); return; }
+      S.nom = nm.charAt(0).toUpperCase() + nm.slice(1); M.pas = 1;
+      this.diu([el('span', 'you', ...this.T('eco', { ordre: S.nom }))], 'echo');
+      this.diu(this.T('ets_allot'), 'sys'); return;
+    }
+    if (M.pas === 1) {
+      const f = plega(txt);
+      if (this.re.femeni.test(f)) S.genere = 'f'; else if (this.re.masculi.test(f)) S.genere = 'm'; else { this.diu(this.T('escriu_allot'), 'sys'); return; }
+      M.pas = 2;
+      this.diu([el('span', 'you', ...this.T('eco', { ordre: txt }))], 'echo');
+      const ll = Object.values(this.C.origens).map((O, i) => this.T('origen_item', {
+        n: i + 1, etiqueta: this.R(O.etiqueta),
+        estadistiques: uneix(Object.entries(O.estadistiques).map(([s, n]) => this.T('origen_estadistica', { n, estadistica: this.C.regles.estadistiques[s].nom })), ', ')
+      }));
+      this.diu(this.T('origen_pregunta', { llista: uneix(ll, [{ k: 'br' }]) }), 'sys'); return;
+    }
+    const claus = Object.keys(this.C.origens), n = parseInt(txt, 10);
+    const k = claus[n - 1] || claus.filter((x) => plega(txt).indexOf(x.slice(0, 5)) >= 0)[0];
+    if (!k) { this.diu(this.T('tria_origen'), 'sys'); return; }
+    S.origen = k;
+    for (const [s, v] of Object.entries(this.C.origens[k].estadistiques)) S.estad[s] += v;
+    S.mode = null;
+    this.diu([el('div', 'intro', ...this.R(this.C.capitol.intro, { data_curta: this.T('data_curta', { dia: romana(S.dia) }), nom: S.nom, origen: this.C.origens[k].nom }))], 'intro');
+    this.diu(this.R(this.C.capitol.pista_inicial), 'hint');
+    this.mira(); this.desaAuto();
+  }
+
+  /* ---------- partida i desat ---------- */
+
+  private estatNou(): Estat {
+    const K = this.C.capitol;
+    return {
+      v: 1, nom: '', genere: 'm', origen: Object.keys(this.C.origens)[0], sala: K.sala_inicial, estad: { ...K.estadistiques },
+      saber: 0, nivell: 1, puntsTalent: 0, puntsEstad: 0, talents: {}, branques: Object.fromEntries(Object.keys(this.C.branques).map((b) => [b, false])),
+      anim: K.anim, inventari: [], diners: K.diners, paper: 0, paraules: {}, missions: {}, dia: K.dia, minut: K.minut,
+      vistes: {}, trobats: {}, obres: [], mode: { t: 'crea', pas: 0 }
+    };
+  }
+
+  private partidaNova(): void {
+    this.S = this.estatNou(); this.E.retrat?.(null, null); this.E.escena?.(null);
+    this.titol(this.R(this.C.capitol.subtitol));
+    this.diu(this.T('com_et_dius'), 'sys');
+  }
+
+  private desaAuto(): void { if (this.S && !(this.S.mode && this.S.mode.t === 'crea')) this.desa(); }
+  private desa(): void { try { this.E.magatzem?.escriu(JSON.stringify(this.S)); } catch { /* sense desat */ } }
+  private carrega(): boolean {
+    try {
+      const d = this.E.magatzem?.llegeix();
+      if (!d) return false;
+      const o = JSON.parse(d) as Estat;
+      if (!o || o.v !== 1) return false;
+      this.S = o;
+      if (this.S.mode && this.S.mode.t !== 'crea') this.S.mode = null;
+      return true;
+    } catch { return false; }
+  }
+  private esborraDesat(): void { try { this.E.magatzem?.esborra(); } catch { /* res */ } }
+}
+
+export function levenshtein(a: string, b: string): number {
+  const m = a.length, n = b.length, d: number[][] = [];
+  for (let i = 0; i <= m; i++) d[i] = [i];
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[m][n];
+}

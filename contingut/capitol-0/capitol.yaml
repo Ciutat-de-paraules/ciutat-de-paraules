@@ -1,0 +1,31 @@
+# Capítol 0 · Pròleg. Dades d'inici de partida i textos d'obertura.
+# Marques del text: vegeu contingut/LLEGEIX-ME.md
+id: capitol_0
+titol: Ciutat de Paraules
+subtitol: Pròleg · Ciutat de Mallorca, desembre de MCCCCXCVIII · prototip
+
+sala_inicial: ca_nostra
+# On es pot dormir per recuperar l'Ànim.
+sala_descans: ca_nostra
+
+# Dia de desembre i hora (minuts des de mitjanit: 420 = les 7 del matí).
+dia: 21
+minut: 420
+diners: 1
+anim: 10
+estadistiques: { mem: 4, eng: 4, oid: 4, mir: 4, cor: 4 }
+
+# Quan el personatge «sap de lletra» (pot escriure gèneres no orals).
+lletra: { missio: q4, estat_minim: 2 }
+eines_escriptura: [ploma, tinter]
+
+# El 21 de desembre de 1498 i els aniversaris es calculen des de 1229 (Conquesta) i 1483 (privilegi de l'Estudi General).
+# VERIFICAR: «fa quinze [anys] que el rei Ferran donà privilegi a l'Estudi General» (1483).
+intro: |-
+  {cap:C}iutat de Mallorca, {data_curta} de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+
+  Tens onze anys. Et dius **{nom}** i ets {g:fill|filla} de {origen}. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
+
+benvinguda: Benvingut/da de nou, {nom}.
+
+pista_inicial: Escriu [[ajuda]] per veure els comandaments. Comença parlant amb [[parla mare|sa mare]]. Pots clicar les paraules subratllades.

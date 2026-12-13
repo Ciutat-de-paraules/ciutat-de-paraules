@@ -1,0 +1,145 @@
+# Gèneres d'escriptura i com es valoren.
+# natura: classificació PROPOSTA per Claude, pendent de revisió.
+#
+# Vers: «versos» i «sillabes» (fins a l'última tònica); «rimes» són parelles de versos (1 = primer vers).
+# Prosa: cada criteri té punts i una sola prova sobre el text plegat (minúscules, sense accents ni puntuació):
+#   comenca: el text comença amb alguna d'aquestes fórmules
+#   conte:   el text conté alguna d'aquestes seqüències
+#   mots:    el text conté algun d'aquests mots sencers
+#   patrons: expressions regulars (per a casos complexos)
+#   paraules_minimes (+ parcial): llargària. Si no s'arriba al mínim ni al parcial, tota la nota es multiplica per 0,6.
+#   nomes_si: el criteri només compta quan es compleix la condició; si no, es dona per bo.
+# «oral: false» vol dir que cal saber de lletra, ploma, tinter i un full de paper.
+
+- id: glosa
+  nom: glosa
+  tipus: vers
+  oral: true
+  versos: 4
+  sillabes: 7
+  rimes: [[2, 4]]
+  estadistica: oid
+  norma: "Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t."
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «glosa»
+
+- id: cobla
+  nom: cobla
+  tipus: vers
+  oral: true
+  versos: 8
+  sillabes: 8
+  rimes: [[1, 3], [2, 4], [5, 7], [6, 8]]
+  estadistica: oid
+  requereix_talent: tro1
+  norma: 8 versos de 8 síl·labes amb rimes encreuades (1-3, 2-4, 5-7, 6-8).
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «cobla (literatura)»
+
+- id: goig
+  nom: goig
+  tipus: vers
+  oral: false
+  versos: 4
+  sillabes: 7
+  rimes: [[2, 4]]
+  estadistica: oid
+  requereix_talent: dev1
+  norma: Quarteta devota de 7 síl·labes que rima el 2n i el 4t, i que esmenta la Mare de Déu, un sant o el Senyor.
+  materia:
+    nom: Matèria devota
+    conte: [mare de deu, verge, maria, sant, santa, senyor, jesus, deu]
+    penalitzacio: 0.6
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «goigs»
+
+- id: rondalla
+  nom: rondalla
+  tipus: prosa
+  oral: true
+  estadistica: mem
+  norma: Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
+  criteris:
+    - nom: Fórmula d'obertura
+      comenca: [aixo era i no era, una vegada, hi havia una vegada, diuen que, temps era temps, era una vegada]
+      punts: 20
+    - nom: Fórmula de tancament
+      conte: [conte contat, ja es acabat, ja s'es acabat, si no es ver, i aqui s'acaba]
+      punts: 20
+    - nom: Motiu de meravella
+      mots: [dimoni, dimonis, dimonions, fameliar, fameliars, follet, gegant, gegants, rei, reina, princesa, fada, fades, drac, bruixa, encantada, encantades, bubota, tresor, sant, mare de deu, botelleta, cabell]
+      punts: 20
+    - nom: Situada a l'illa
+      mots: [ciutat, mallorca, bellver, seu, llotja, real, almudaina, soller, lluc, inca, manacor, pollenca, alcudia, valldemossa, randa, possessio, portopi, moll, mar]
+      punts: 15
+    - nom: Llargària ({paraules}/60 paraules)
+      paraules_minimes: 60
+      punts: 25
+      parcial: { paraules: 30, punts: 12 }
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «rondalla»
+
+- id: carta
+  nom: carta
+  tipus: prosa
+  oral: false
+  estadistica: cor
+  norma: Salutació («Molt amat fill»), cos de més de 40 paraules, comiat («Vostra mare», «Déu vos guard») i datació («Escrita a Ciutat de Mallorca, a ... de desembre»).
+  criteris:
+    - nom: Salutació
+      patrons: ['^(molt |mon |mos |car |estimat|amat|honrat|benvolgut)', '^.{0,30}(amat|estimat|car) fill']
+      punts: 20
+    - nom: Destinatari (Pere)
+      patrons: ['\bpere\b']
+      punts: 10
+      nomes_si: { missio: q5, estat: 1 }
+    - nom: Cos ({paraules}/40 paraules)
+      paraules_minimes: 40
+      punts: 25
+      parcial: { paraules: 20, punts: 12 }
+    - nom: Comiat
+      conte: [vostra mare, vostre, vostra, deu vos guard, deu vos tenga, que deu, a deu siau]
+      punts: 20
+    - nom: Lloc i data
+      conte: [ciutat de mallorca, de desembre, '1498', any de la nativitat, a mallorca]
+      punts: 25
+  natura: versemblant
+
+- id: exemple
+  nom: exemple
+  tipus: prosa
+  oral: false
+  estadistica: eng
+  requereix_talent: lul1
+  norma: Narració breu («Un home...»), amb una moralitat explícita («E per açò...», «Així...») sobre la veritat, la virtut o Déu. Mínim 50 paraules.
+  criteris:
+    - nom: Inici narratiu
+      comenca: [un home, una dona, un ermita, un rei, una vegada, un cavaller, un pages, un mercader]
+      punts: 20
+    - nom: Moralitat
+      conte: [e per aco, per aco, per co, aixi, significa]
+      punts: 30
+    - nom: Matèria doctrinal
+      conte: [deu, veritat, virtut, caritat, saviesa, humilitat, ciencia]
+      punts: 20
+    - nom: Llargària ({paraules}/50 paraules)
+      paraules_minimes: 50
+      punts: 30
+      parcial: { paraules: 25, punts: 15 }
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada (els exemples de Ramon Llull, p. ex. al Llibre de meravelles).
+  font: Enciclopèdia Catalana, entrada «exemple (literatura)»
+
+- id: cronica
+  nom: crònica
+  tipus: prosa
+  oral: false
+  requereix_talent: can3
+  bloquejat: La crònica arribarà amb el Capítol I.
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada.
+  font: Enciclopèdia Catalana, entrada «crònica»

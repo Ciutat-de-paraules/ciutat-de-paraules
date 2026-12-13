@@ -1,0 +1,52 @@
+# Objectes que pot dur el jugador. alies: mots que els identifiquen a les ordres.
+# natura: classificació PROPOSTA per Claude, pendent de revisió.
+# menjar: es pot menjar (ordre «menja») i recupera Ànim.
+
+- id: fardell
+  nom: fardell de llana
+  alies:
+    - fardell
+    - llana
+  descripcio: Llana rentada i pentinada, lligada amb un cordill. Fa olor d'ovella i de sabó.
+  natura: versemblant
+
+- id: ploma
+  nom: ploma d'oca
+  alies:
+    - ploma
+  descripcio: Una ploma tallada a punta, com les de les monges copistes.
+  natura: versemblant
+
+- id: tinter
+  nom: tinter de banya
+  alies:
+    - tinter
+    - tinta
+  descripcio: Un tinter fet d'una banya, ple de tinta de gal·les.
+  natura: versemblant
+
+- id: carta
+  nom: carta per a en Pere
+  alies:
+    - carta
+  descripcio: La carta que has escrit per a Madò Joana. La tinta ja és seca.
+  natura: versemblant
+
+- id: coca
+  nom: coca
+  alies:
+    - coca
+  descripcio: Una coca de pa, encara tèbia.
+  menjar:
+    anim: 4
+    missatge: Menges la coca. Ànim +4.
+  natura: versemblant
+
+- id: tauleta
+  nom: tauleta de cera
+  alies:
+    - tauleta
+    - cera
+  descripcio: Dues tauletes de fusta amb cera, per fer lletres amb un estil i esborrar-les.
+  natura: versemblant
+
