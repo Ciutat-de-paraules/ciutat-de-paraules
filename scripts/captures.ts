@@ -1,5 +1,5 @@
 /* npm run captures — obre el joc amb Chromium, en fa uns quants passos i desa captures a proves/captures/
-   (escriptori i mòbil de 390 px). Falla si hi ha errors a la consola, imatges que no carreguen
+   (escriptori i mòbil de 390 px, tema clar i fosc). Falla si hi ha errors a la consola, imatges que no carreguen
    o desbordament horitzontal. Chromium: $CHROMIUM o /usr/bin/chromium. */
 import { mkdirSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -9,6 +9,7 @@ import { ARREL } from './llegeix-contingut.ts';
 
 const DIR = join(ARREL, 'proves/captures');
 const MIDES = { escriptori: { width: 1366, height: 900 }, mobil: { width: 390, height: 844 } };
+const TEMES = { clar: 'light', fosc: 'dark' } as const;
 
 /** Passos: ordres a escriure (o una acció) i nom de la captura. */
 const PASSOS: { nom: string; ordres?: string[]; fes?: (p: Page) => Promise<void>; pagina?: boolean }[] = [
@@ -32,8 +33,9 @@ const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM ?
 const problemes: string[] = [];
 
 try {
-  for (const [mida, viewport] of Object.entries(MIDES)) {
-    const ctx = await navegador.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  for (const [nomMida, viewport] of Object.entries(MIDES)) for (const [tema, colorScheme] of Object.entries(TEMES)) {
+    const mida = `${nomMida}-${tema}`;
+    const ctx = await navegador.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme });
     const p = await ctx.newPage();
     p.on('console', (m) => { if (m.type() === 'error') problemes.push(`${mida}: consola: ${m.text()} ${m.location().url}`); });
     p.on('pageerror', (e) => problemes.push(`${mida}: ${e.message}`));
@@ -51,7 +53,7 @@ try {
       const desborda = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       if (desborda) problemes.push(`${mida} ${pas.nom}: desbordament horitzontal`);
       const fitxer = join(DIR, `${mida}-${pas.nom}.png`);
-      await p.screenshot({ path: fitxer, fullPage: !!pas.pagina || mida === 'mobil' });
+      await p.screenshot({ path: fitxer, fullPage: !!pas.pagina || nomMida === 'mobil' });
       console.log(`  ✓ ${relative(ARREL, fitxer)}`);
     }
     await ctx.close();

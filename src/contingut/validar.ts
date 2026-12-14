@@ -7,7 +7,7 @@ import { analitza, variablesDe } from '../motor/text.ts';
 export interface EntradaManifest { fitxer: string; us?: string[]; estat: string; mida?: [number, number]; notes?: string }
 
 /** Variables que el motor dona als textos del contingut (fora de textos.yaml). */
-const VARIABLES_CONTINGUT = new Set(['origen.obrador', 'origen.pare', 'data_curta', 'nom', 'origen', 'obres', 'titol', 'nivell', 'paraules', 'preu']);
+const VARIABLES_CONTINGUT = new Set(['origen.obrador', 'origen.pare', 'origen.de', 'data_curta', 'nom', 'origen', 'obres', 'titol', 'nivell', 'paraules', 'preu']);
 const MIDA_MAPA: [number, number] = [1344, 756];
 
 export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): ErrorContingut[] {

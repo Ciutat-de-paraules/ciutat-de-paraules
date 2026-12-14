@@ -52,7 +52,7 @@
     fuster ple de marques, una garlopa i serres penjades a la paret. Les horabaixes, els veïns
     s'hi aturen a escoltar en Tomeu, que conta les rondalles del seu padrí com ningú del barri.
   pnj:
-    - tomeu
+    - llorenc
   sortides:
     o: ca_nostra
   detalls:
@@ -110,7 +110,7 @@
   descripcio_nit: La plaça és buida. Només queden les taules de les parades i qualque ca que
     remena les deixalles.
   pnj:
-    - aina
+    - francina
     - fornera
   sortides:
     n: farga
@@ -163,6 +163,9 @@
       text: Al Portal del Mirador hi ha sants de pedra que semblen a punt de parlar. Un picapedrer et
         diu que les figures de Sant Pere i Sant Pau les va fer mestre Guillem Sagrera, el mateix
         que va bastir La Llotja.
+      # PROPOSTA (natura). VERIFICAR: figures de Sant Pere i Sant Pau del Portal del Mirador atribuïdes a Sagrera (cànon §11).
+      natura: historica
+      font: Enciclopèdia Catalana, entrada «Guillem Sagrera»
       mirada: 6
       saber: 15
     bastides:
@@ -180,9 +183,11 @@
   nom: Dins La Seu
   zona: ciutat
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «catedral de Mallorca»; Enciclopèdia Catalana, entrada
-    «Cant de la Sibil·la»
+  font:
+    # VERIFICAR: referència general proposada, no consultada (la catedral).
+    - Enciclopèdia Catalana, entrada «catedral de Mallorca»
+    - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
+    - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
   descripcio: Una nau immensa, amb columnes primes com palmeres de pedra. La llum entra pels
     vitralls i taca el terra de colors. Al cor, els canonges canten; al costat d'una trona, un
     escolà prepara ciris. Tot fa olor de cera i d'encens.
@@ -218,6 +223,7 @@
           - "Llavors, de la foscor, surt un infant vestit amb una túnica i amb una espasa nua a
             les mans. Puja a la trona. Silenci. I canta, amb una veu que sembla venir de molt
             lluny:"
+          # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
           - vers: >-
               Al jorn del Judici
 
@@ -245,12 +251,14 @@
   interior_de: seu
 
 - id: santa_clara
-  # VERIFICAR: «entre l'Almudaina i el barri de Calatrava» (Santa Clara és a llevant de La Seu i l'Almudaina a ponent) i la parròquia (Santa Eulàlia).
+  # VERIFICAR: «entre l'Almudaina i el barri de Calatrava» (Santa Clara és a llevant de La Seu i l'Almudaina a ponent).
   nom: Convent de Santa Clara
   zona: ciutat
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «Santa Clara de Palma (convent)»
+  # Pedra fundacional 1256, parròquia de Santa Eulàlia (docs/canon.md §11).
+  font:
+    - "Palma Virtual, «Santa Clara»: https://palmavirtual.palma.es/-/santa-clara/de/"
+    - "Illes Balears: https://illesbalears.travel/en/mallorca/convent-or-monastery-santa-clara"
   descripcio: "Un carrer estret de la parròquia de Santa Eulàlia, entre l'Almudaina i el barri de
     Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges
     viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro.
@@ -296,6 +304,9 @@
     torre:
       text: Damunt una torre hi ha la figura d'un àngel que gira amb el vent. Els mariners el miren
         per saber d'on bufa.
+      # PROPOSTA (natura). VERIFICAR: àngel penell de la torre de l'Almudaina (cànon §11).
+      natura: historica
+      font: Enciclopèdia Catalana, entrada «palau de l'Almudaina»
       mirada: 6
       saber: 10
     guardes:
@@ -355,6 +366,9 @@
     angel:
       text: Sobre el portal, un àngel de pedra amb una filactèria guarda els mercaders. Hi ha lletres
         llatines que encara no saps llegir.
+      # PROPOSTA (natura). VERIFICAR: referència general proposada, no consultada (àngel del portal de la Llotja).
+      natura: historica
+      font: Enciclopèdia Catalana, entrada «Llotja de Palma»
       mirada: 6
       saber: 15
   ven:
@@ -402,6 +416,9 @@
     torre:
       text: Lluny, a la boca del port de Portopí, hi ha la torre de senyals. Quan ve una nau, hi fan
         foc o fum.
+      # PROPOSTA (natura). VERIFICAR: torre de senyals de Portopí (referència general proposada, no consultada).
+      natura: historica
+      font: Enciclopèdia Catalana, entrada «Portopí»
       mirada: 6
       saber: 10
   mapa:
@@ -440,7 +457,6 @@
   detalls:
     pins:
       text: Pins blancs torts pel vent. El terra fa olor de resina.
-  escena: escena-castell-bellver
   mapa:
     - 235
     - 320
@@ -499,6 +515,10 @@
   nom: Horts i possessions
   zona: fora
   natura: versemblant
+  # Molins fariners de vent a Mallorca des del segle XIV (docs/canon.md §11).
+  font:
+    - "Última Hora: https://www.ultimahora.es/noticias/local/2020/08/23/1191063/molinos-viento-mallorca-patrimonio-protegido.html"
+    - "Rabassa: https://patrimoniocultural.carm.es/documents/1806272/1815086/bernardorabassaoliver.pdf/9f10fc04-ae95-4c41-bd80-7ffe3e56e085"
   descripcio: Horts regats amb sínies, garrovers, oliveres i ametlers nus que floriran pel gener.
     Una mula fa voltes a una sínia amb els ulls tapats; més enllà, un molí de vent mol el blat.
     Una pagesa jove cull cols i canta.
@@ -556,6 +576,8 @@
     claustre:
       text: Un monjo jove escombra el claustre. Et diu, baixet, que segons es conta Ramon Llull hi va
         venir a estudiar després de convertir-se, fa més de dos-cents anys.
+      # PROPOSTA (natura): el text ho presenta com a tradició («segons es conta»). VERIFICAR: tradició de Llull a La Real (cànon §11).
+      natura: versemblant
       mirada: 6
       saber: 15
   escena: escena-la-real

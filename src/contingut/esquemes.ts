@@ -227,7 +227,7 @@ export const Genere = z.strictObject({
 });
 
 export const Origen = z.strictObject({
-  id: Id, nom: Text, etiqueta: Text, estadistiques: z.record(Id, z.number().int()), obrador: Text, pare: Text, ...Comu
+  id: Id, nom: Text, de: Text, etiqueta: Text, estadistiques: z.record(Id, z.number().int()), obrador: Text, pare: Text, ...Comu
 });
 
 export const Capitol = z.strictObject({

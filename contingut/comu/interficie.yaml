@@ -2,6 +2,7 @@
 # Les claus les fa servir src/ui (llista a src/ui/claus.ts); «npm run validar» comprova que hi siguin.
 # {variable} es substitueix pel valor que posa la interfície.
 
+# VERIFICAR: el torrent de sa Riera travessant la ciutat el 1498 (cànon §11).
 hero_alt: Vista de la Ciutat de Mallorca emmurallada, amb el port, La Seu, l'Almudaina, la Llotja, el torrent de sa Riera, el Castell de Bellver i el monestir de La Real
 partida: Partida
 marge: Notes al marge

@@ -25,12 +25,18 @@ describe('arquitectura', () => {
       expect(problemes).toEqual([]);
     });
   }
-  it('src/ no conté text de joc: el motor llegeix els textos de contingut/', () => {
-    // Indicador senzill: cap cadena llarga amb paraules catalanes dins el motor.
-    // Els missatges d'error per a qui programa (new Error(...)) no són text de joc.
-    const codi = readFileSync(join(ARREL, 'src/motor/motor.ts'), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').replace(/new Error\([^;]*\)/g, '');
-    const cadenes = [...codi.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)]
-      .map((m) => m[1] ?? m[2] ?? m[3]).filter((s) => s.length >= 20 && / [a-zàèéíòóú]{3,} /.test(s));
-    expect(cadenes).toEqual([]);
+  it('src/ no conté text de joc: tot surt de contingut/ (D03)', () => {
+    // Indicador senzill: cap cadena llarga amb paraules catalanes dins src/.
+    // No són text de joc: els missatges per a qui programa (new Error) ni els del validador (src/contingut),
+    // ni les plantilles HTML de la interfície.
+    const trobades: string[] = [];
+    for (const f of ['src/motor', 'src/metrica', 'src/ui'].flatMap((d) => recorre(join(ARREL, d)))) {
+      const codi = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
+        .replace(/new Error\([^;]*\)/g, '');
+      const cadenes = [...codi.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)]
+        .map((m) => m[1] ?? m[2] ?? m[3]).filter((s) => s.length >= 20 && !s.includes('<') && / [a-zàèéíòóú]{3,} /.test(s));
+      trobades.push(...cadenes.map((c) => `${f.slice(ARREL.length)}: ${c}`));
+    }
+    expect(trobades).toEqual([]);
   });
 });

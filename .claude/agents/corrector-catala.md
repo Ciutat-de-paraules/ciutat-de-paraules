@@ -4,6 +4,8 @@ description: Revisa ortografia, gramàtica, registre i coherència dialectal del
 tools: Read, Glob, Grep
 ---
 
+Abans de començar, llegeix `docs/estil-llengua.md` i la llista de personatges de `docs/canon.md` (per saber el registre de cadascun).
+
 Ets corrector de català amb coneixement del mallorquí. Revises els fitxers de contingut/ d'un joc.
 
 Criteris:

@@ -19,8 +19,6 @@ export function normalitza(h: string): string {
   return h.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
-const RENOM: Record<string, string> = { llorenc: 'tomeu', francina: 'aina' };
-
 /** Estat del prototip traduït als noms de camp del motor nou. */
 function estatPrototip(S: any) {
   return {
@@ -36,15 +34,32 @@ function estatNou(S: any) {
   return { ...r, mode: S.mode ? ({ crea: 'create', escriu: 'write', copia: 'copy' } as any)[S.mode.t] : null };
 }
 
+/** Canvis de text aprovats per l'autor respecte del prototip. Cada parella reconeix la forma del prototip
+    i la del joc nou, i totes dues es compten com a iguals. Afegiu-hi una línia per cada canvi aprovat. */
+const DIVERGENCIES_APROVADES: [prototip: RegExp, nou: RegExp][] = [
+  // Revisió de coherència 14-12-2026, N3: l'entrada per la Porta Pintada és tradició.
+  [/entrà per la Porta Pintada/g, /entrà a Ciutat, diuen que per la Porta Pintada/g],
+  // N2: variants de gènere.
+  [/Benvingut\/da de nou/g, /Benvingut de nou|Benvinguda de nou/g],
+  [/més prim que un fil/g, /més prima? que un fil/g],
+  // N9: elisió.
+  [/\b(fill|filla) de hortolans\./g, /\b(fill|filla) d'hortolans\./g],
+  // N17: concordança.
+  [/grossa i rialler /g, /grossa i riallera /g]
+];
+function aplicaDivergencies(h: string, costat: 0 | 1): string {
+  return DIVERGENCIES_APROVADES.reduce((t, parella, i) => t.replace(parella[costat], `⟨canvi aprovat ${i}⟩`), h);
+}
+
 export interface Diferencia { pas: number; ordre: string; que: string; prototip: unknown; nou: unknown }
 
 export function compara(guio: Guio): Diferencia[] {
   const P = partidaPrototip(guio.llavor, true), N = partidaNova(guio.llavor);
   const IMGS = P.intern.IMGS as Record<string, string>;
   const difs: Diferencia[] = [];
-  const linies = (l: { html: string; classe: string }[]) => l.map((x) => `[${x.classe}] ${normalitza(x.html)}`);
+  const linies = (l: { html: string; classe: string }[], costat: 0 | 1) => l.map((x) => `[${x.classe}] ${aplicaDivergencies(normalitza(x.html), costat)}`);
   const comprova = (pas: number, ordre: string, a: { html: string; classe: string }[], b: { html: string; classe: string }[]) => {
-    const la = linies(a), lb = linies(b);
+    const la = linies(a, 0), lb = linies(b, 1);
     if (JSON.stringify(la) !== JSON.stringify(lb)) difs.push({ pas, ordre, que: 'sortida', prototip: la, nou: lb });
     const ea = estatPrototip(P.estat()), eb = estatNou(N.motor.estat());
     if (JSON.stringify(ea) !== JSON.stringify(eb)) difs.push({ pas, ordre, que: 'estat', prototip: ea, nou: eb });
@@ -56,6 +71,6 @@ export function compara(guio: Guio): Diferencia[] {
   };
   comprova(0, '(inici)', P.inicials, N.inicials);
   guio.ordres.forEach((o, i) => { const t = String(o); comprova(i + 1, t, P.ordre(t), N.ordre(t)); });
-  void RENOM; void contingut;
+  void contingut;
   return difs;
 }

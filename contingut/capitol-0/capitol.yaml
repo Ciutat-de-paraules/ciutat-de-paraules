@@ -20,12 +20,14 @@ lletra: { missio: q4, estat_minim: 2 }
 eines_escriptura: [ploma, tinter]
 
 # El 21 de desembre de 1498 i els aniversaris es calculen des de 1229 (Conquesta) i 1483 (privilegi de l'Estudi General).
-# VERIFICAR: «fa quinze [anys] que el rei Ferran donà privilegi a l'Estudi General» (1483).
+# Estudi General: privilegi de Ferran II, Còrdova, 30-08-1483; font a docs/canon.md §11 (Scripta, UV).
+# PROPOSTA (revisió de coherència N3): «entrà a Ciutat, diuen que per la Porta Pintada» en lloc de «entrà per la Porta Pintada».
+# VERIFICAR: tradició que el rei en Jaume entrà per la Porta Pintada (cànon §11).
 intro: |-
-  {cap:C}iutat de Mallorca, {data_curta} de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+  {cap:C}iutat de Mallorca, {data_curta} de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
 
-  Tens onze anys. Et dius **{nom}** i ets {g:fill|filla} de {origen}. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
+  Tens onze anys. Et dius **{nom}** i ets {g:fill|filla} {origen.de}. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
 
-benvinguda: Benvingut/da de nou, {nom}.
+benvinguda: "{g:Benvingut|Benvinguda} de nou, {nom}."
 
 pista_inicial: Escriu [[ajuda]] per veure els comandaments. Comença parlant amb [[parla mare|sa mare]]. Pots clicar les paraules subratllades.

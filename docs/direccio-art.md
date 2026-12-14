@@ -17,7 +17,7 @@ La interfície del joc és un còdex medieval (pergamí, rúbriques en vermelló
 | Fitxer | Lloc del joc | Estat | Observacions |
 |---|---|---|---|
 | mapa-ciutat.jpg | mapa | aprovada amb reserves | Geografia correcta i sense text. Treure el far de la dreta (llanterna vermella, modern). |
-| escena-castell-bellver.jpg | Castell de Bellver, Camí de Bellver | aprovada | Planta circular, torres rodones i torre de l'homenatge separada: molt bona. |
+| escena-castell-bellver.jpg | Castell de Bellver | aprovada | Planta circular, torres rodones i torre de l'homenatge separada: molt bona. |
 | escena-la-real.jpg | Monestir de La Real | aprovada | Monjos amb hàbit blanc, correcte per a cistercencs. |
 | escena-almudaina.jpg | Portal de l'Almudaina | aprovada | Senyeres correctes; La Seu al costat, coherent amb el mapa. |
 | escena-la-seu.jpg | Davant La Seu, Dins La Seu | aprovada amb reserves | Façana acabada i amb massa agulles; el 1498 encara hi havia obres. Versemblant. Falta una vista interior. |

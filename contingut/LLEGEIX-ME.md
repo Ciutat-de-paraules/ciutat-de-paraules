@@ -48,7 +48,7 @@ Una invenció no es presenta mai com a fet històric. Els dubtes es marquen amb 
 | `{objecte:id}`            | nom de l'objecte, destacat                                               |
 | `{cap:C}`                 | caplletra                                                                |
 | `{copia:q4}`              | el text a copiar de la missió indicada                                   |
-| `{origen.obrador}`, `{origen.pare}` | dades de la família d'origen (origens.yaml)                    |
+| `{origen.obrador}`, `{origen.pare}`, `{origen.de}` | dades de la família d'origen (origens.yaml); `de` ja duu la preposició elidida («d'hortolans») |
 | `{nom}`, `{data_curta}`…  | variables que posa el motor (el validador diu quines es permeten)        |
 | `**negreta**`             | negreta                                                                  |
 | `*cursiva*`               | cursiva                                                                  |

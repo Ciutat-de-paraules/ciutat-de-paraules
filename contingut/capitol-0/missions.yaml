@@ -19,26 +19,29 @@
   nom: La rondalla del fuster
   objectiu: Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
   natura: fantastica
+  # Segons el document de disseny v0.1 §11. VERIFICAR: rondalla concreta de l'Aplec.
+  font: Reescriptura pròpia del motiu tradicional dels fameliars, recollit per Antoni M. Alcover a l'Aplec de rondaies mallorquines.
   escriptura:
     genere: rondalla
     sala: taller
     requisit: [fameliar]
     exit:
       - si: { qualitat_minima: 75 }
-        fa: [diu: "{pnj:tomeu}: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»"]
-        altrament: [diu: "{pnj:tomeu}: «Bé, bé. Coixeja un poc, però camina. Ara ja és teva també.»"]
+        fa: [diu: "{pnj:llorenc}: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»"]
+        altrament: [diu: "{pnj:llorenc}: «Bé, bé. Coixeja un poc, però camina. Ara ja és teva també.»"]
       - completa: q2
       - saber: { base: 80, qualitat: 0.5, talents: true }
     fracas:
       - si: { text_conte: [fameliar] }
-        fa: [diu: "{pnj:tomeu}: «Li falta qualque cosa. Mira què t'ha dit sa valoració i torna-hi.»"]
-        altrament: [diu: "{pnj:tomeu}: «I es fameliars? Sense fameliars no és sa meva rondalla!»"]
+        fa: [diu: "{pnj:llorenc}: «Li falta qualque cosa. Mira què t'ha dit sa valoració i torna-hi.»"]
+        altrament: [diu: "{pnj:llorenc}: «I es fameliars? Sense fameliars no és sa meva rondalla!»"]
       - saber: 10
 
 - id: q3
   nom: La glosadora dels horts
   objectiu: Respon el desafiament de Na Margalida amb una glosa, als horts (escriu glosa).
   natura: versemblant
+  font: Gloses originals del joc (document de disseny v0.1 §11).
   escriptura:
     genere: glosa
     sala: horts
@@ -97,8 +100,9 @@
   nom: La nit de la Sibil·la
   objectiu: "Ves a La Seu i entra-hi: és la nit de Nadal."
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «Cant de la Sibil·la»
+  font:
+    - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
+    - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
   inici_automatic:
     si: [{ missions_completes: [q2, q3, q4, q5] }, { missio: q6, estat: 0 }]
     fa:
@@ -130,6 +134,7 @@
   nom: L'endevinalla d'en Guillem
   objectiu: Respon l'endevinalla d'en Guillem al Barri Mercantil (respon <paraula>).
   natura: versemblant
+  font: Endevinalla original del joc (document de disseny v0.1 §11).
   endevinalla:
     sala: barri
     respostes: [carta, lletra, escriptura, escrit, paper, llibre, full]

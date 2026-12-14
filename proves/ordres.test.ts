@@ -1,7 +1,9 @@
 /* Intèrpret d'ordres: direccions, «vés a <lloc>», preguntes, donar, articles i sinònims. */
 import { describe, expect, it } from 'vitest';
 import { levenshtein, plega, romana } from '../src/motor/motor.ts';
-import { partidaNova } from './suport/partida.ts';
+import { contingut, partidaNova } from './suport/partida.ts';
+import { Motor } from '../src/motor/motor.ts';
+import { html } from '../src/ui/html.ts';
 
 /** Text pla d'una resposta (sense etiquetes ni entitats). */
 const pla = (r: { html: string; classe: string }[]) => r.filter((l) => l.classe !== 'echo')
@@ -40,6 +42,23 @@ describe('creació del personatge', () => {
     expect(S.genere).toBe('f');
     expect(S.sala).toBe('ca_nostra');
     expect(S.mode).toBeNull();
+  });
+  it("elideix la preposició davant vocal: «filla d'hortolans»", () => {
+    const p = partidaNova(1);
+    p.ordre('Aina'); p.ordre('al·lota');
+    const r = pla(p.ordre('3'));
+    expect(r).toContain("filla d'hortolans.");
+    expect(r).not.toContain('de hortolans');
+  });
+  it('la benvinguda en tornar concorda amb el gènere', () => {
+    for (const [genere, forma] of [['al·lota', 'Benvinguda de nou'], ['al·lot', 'Benvingut de nou']]) {
+      let desat: string | null = null;
+      const magatzem = { llegeix: () => desat, escriu: (d: string) => { desat = d; }, esborra: () => { desat = null; } };
+      const m = new Motor(contingut(), { magatzem });
+      m.inicia(); m.ordre('Pau'); m.ordre(genere); m.ordre('1'); m.ordre('mira');
+      const torna = new Motor(contingut(), { magatzem }).inicia();
+      expect(pla(torna.map((l) => ({ html: html(l.f), classe: l.classe })))).toContain(forma);
+    }
   });
   it('accepta «al·lot» com a masculí', () => {
     const p = partidaNova(1);

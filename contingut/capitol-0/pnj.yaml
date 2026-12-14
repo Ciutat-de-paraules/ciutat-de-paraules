@@ -54,9 +54,9 @@
     - altrament:
         - «Si estàs {g:cansat|cansada}, [[dorm]] una mica. Ses paraules no fugen.»
         - «Ton padrí deia que qui no sap contar no sap viure.»
-        - «Menja qualque cosa, que estàs més prim que un fil.»
+        - «Menja qualque cosa, que estàs més {g:prim|prima} que un fil.»
 
-- id: tomeu
+- id: llorenc
   nom: En Tomeu
   alies:
     - tomeu
@@ -145,7 +145,7 @@
       # VERIFICAR: referència general proposada, no consultada.
       font: Enciclopèdia Catalana, entrada «Festa de l'Estendard»
 
-- id: aina
+- id: francina
   nom: N'Aina
   alies:
     - aina
@@ -160,6 +160,7 @@
       diu: «Ai, {g:al·lot|al·lota}, que me duus sa llana? Dona-me-la, dona.» ([[dona fardell a aina]])
     - altrament:
         - «Sa roba diu qui ets abans que obris sa boca. Sa paraula, en canvi, diu qui vols ser.»
+        # VERIFICAR: el paper de Xàtiva com el més preuat (cànon §11, font pendent).
         - «Si vols paper, en Sureda en ven a La Llotja. De Xàtiva, diu, que és es millor.»
         - «En Tomeu, es fuster, sap rondalles de fameliars que fan posar sa pell de gallina.»
   temes:
@@ -173,7 +174,7 @@
   rep:
     fardell:
       - treu: fardell
-      - diu: "{pnj:aina}: «Llana bona, sí senyor. Té, dos diners per tu, i digues a ta mare que la
+      - diu: "{pnj:francina}: «Llana bona, sí senyor. Té, dos diners per tu, i digues a ta mare que la
           setmana que ve n'hi vull més.» Et mira de cap a peus: «Tu que tens ulls tan
           curiosos... En Tomeu, es fuster, conta rondalles ses horabaixes.»"
       - diners: 2
@@ -185,7 +186,7 @@
   nom: La fornera
   alies:
     - fornera
-  descripcio: Una dona grossa i rialler amb farina fins als colzes. Ven coques a un diner.
+  descripcio: Una dona grossa i riallera amb farina fins als colzes. Ven coques a un diner.
   nomes_de_dia: true
   natura: versemblant
   dialeg:
@@ -202,6 +203,7 @@
   natura: versemblant
   dialeg:
     - altrament:
+        # VERIFICAR: el paper de Xàtiva com el més preuat i el preu (cànon §11, font pendent).
         - "«Paper de Xàtiva, el millor de la Corona: dos diners es full.» ([[compra paper]])"
         - «Una lletra mal escrita pot costar una nau. Recorda-ho.»
         - «Saps què és una comanda? Jo pos es diners, tu poses es viatge, i ens partim es guany.
@@ -257,6 +259,7 @@
         estat: 1
       diu: «Sa carta, {g:fill|filla}, sa carta...» ([[escriu carta]])
     - altrament:
+        # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
         - "«Sa nit de Nadal, a La Seu, canta sa Sibil·la. Jo la sé de memòria: Al jorn del
           Judici, parrà qui haurà fet servici...»"
         - «Sa mar dona i sa mar pren. Per això li cantam.»
@@ -267,8 +270,10 @@
         temps de mon besavi i de molt abans.»
       paraula: sibilla
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Cant de la Sibil·la»
+      # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
+      font:
+        - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
+        - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
     pere:
       text: «Mon Pere és remer a una galera. Té vint anys, i és es meu darrer fill. Son pare també era
         de sa mar.»
@@ -368,8 +373,9 @@
       text: «A Miramar, devers Valldemossa, uns homes muntaren una premsa fa tretze anys i hi
         imprimiren llibres. Ara ja no hi és. Però vendran més premses, i el món canviarà.»
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Nicolau Calafat» (impremta de Miramar)
+      font:
+        - "ISTC (impremta de Miramar, 1485-1489): https://data.cerl.org/istc/ig00209000"
+        - "Recerques 85: https://raco.cat/index.php/Recerques/article/download/433698/527900/638928"
 
 - id: caterina
   nom: Sor Caterina
@@ -408,7 +414,7 @@
         anys, amb l'ajuda del rei en Jaume. De llavors ençà, no ha parat de pregar ni de
         copiar.»
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
+      # VERIFICAR o treure (cànon §11): «clarisses vengudes de Tarragona» no té font. La fundació (1256) sí: vegeu la sala santa_clara.
       font: Enciclopèdia Catalana, entrada «Santa Clara de Palma (convent)»
     lletres:
       text: «Vint-i-tantes lletres, i amb elles pots escriure tot el que existeix i tot el que no. És
@@ -466,8 +472,8 @@
       text: "«L'Estudi General de Ciutat: el rei Ferran li va donar privilegi fa quinze anys. Hi
         ensenyen arts, teologia i sa doctrina de Llull.»"
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Estudi General Lul·lià»
+      # Privilegi de Ferran II, Còrdova, 30-08-1483 (docs/canon.md §11).
+      font: "Scripta (UV): https://ojs.uv.es/index.php/scripta/article/download/17568/15538"
     notari:
       text: «Es notari escriu ses vendes, es testaments, es casaments... Sense notari, no hi ha res
         que sigui ver.»
@@ -527,6 +533,8 @@
         del món i s'arribada del Senyor.»
       paraula: sibilla
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Cant de la Sibil·la»
+      # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
+      font:
+        - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
+        - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
 
