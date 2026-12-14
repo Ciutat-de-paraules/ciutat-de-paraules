@@ -44,74 +44,74 @@
   estat: cal-regenerar
   notes: Mostra un mercat de peix; la Llotja era casa de contractació.
 # Retrats (14-12-2026). El fitxer porta el nom visible; «us» diu l'id del personatge (D20: aina = francina, tomeu = llorenc).
-# Tots són 1:1 (1024 × 1024); el pla en demana 4:5. En «notes», el veredicte proposat pel revisor de rigor; l'estat l'aprova l'autor.
+# Segona versió (4:5, 895 × 1120). En «notes», el veredicte proposat pel revisor de rigor; l'estat l'aprova l'autor.
 - fitxer: retrat-mare-neutre.jpg
   us: [mare]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada-amb-reserves. Còfia, gipó cordat i mantell de llana, versemblants. Aparenta més de 50 anys i té els cabells grisos: massa gran per a la mare d'un infant d'11 anys. No és un anacronisme, és un dubte."
+  notes: "Proposta: aprovada-amb-reserves. Còfia, gipó i mantell de llana, versemblants, i boca de cançó com diu el cànon. Encara sembla massa gran (més de 50 anys) per a la mare d'un infant d'11, i s'assembla a la fornera. Dubte de disseny, no anacronisme."
 - fitxer: retrat-tomeu-neutre.jpg
   us: [llorenc]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. La gorra de llana i la post de fusta són les del cànon. La cara és gairebé idèntica a la d'En Miquel."
+  notes: "Proposta: aprovada. Gorra de llana i post de fusta, com diu el cànon; ja es distingeix d'En Miquel. Dubte lleu: el regle de la cintura té graduació fina."
 - fitxer: retrat-miquel-neutre.jpg
   us: [miquel]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada-amb-reserves. Davantal de cuir, tenalles i martell, correctes. Aparenta 15-17 anys, però el cànon li'n dona 12 (un més que el protagonista): cal rejovenir-lo si se'n fa una altra versió."
+  notes: "Proposta: aprovada. Ara aparenta uns 12 anys. Davantal de cuir, martell, sutge i riure fàcil."
 - fitxer: retrat-aina-neutre.jpg
   us: [francina]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. Agulla, gipó cordat, davantal i estris a la cintura, versemblants. S'assembla molt a Na Margalida."
+  notes: "Proposta: aprovada. Dona de mitjana edat, ben diferent de Na Margalida. Agulla, tisores, davantal i gonella cordada, versemblants."
 - fitxer: retrat-fornera-neutre.jpg
   us: [fornera]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. Grossa i riallera, amb farina als braços i un cove de coques, com diu el cànon."
+  notes: "Proposta: aprovada. Grossa i riallera, amb farina als braços i un cove de coques. S'assembla una mica a la mare."
 - fitxer: retrat-sureda-neutre.jpg
   us: [sureda]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada-amb-reserves. Barba negra i gramalla blava, bé. El «capell vermell» és un drap embolicat tipus caperó, no un capell. Les tanques de cordill del pit poden recordar alamars posteriors: és un dubte."
+  notes: "Proposta: aprovada. Capell vermell tou, gramalla blava amb botons, barba negra i rotlle de paper. VERIFICAR: barba en un mercader de 1498 (la moda era anar afaitat); «capell» o «bonet» (lèxic)."
 - fitxer: retrat-joana-neutre.jpg
   us: [joana]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. Vella, petita i ferma, amb mantell negre de vídua."
+  notes: "Proposta: aprovada-amb-reserves. Mantell i vel negres de vídua i creu de fusta, versemblants. Aparenta 65-70 anys i té un fill de 20: convindria que en semblàs uns 50-55 (dubte de disseny)."
 - fitxer: retrat-margalida-neutre.jpg
   us: [margalida]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. Pagesa jove amb còfia i un cove de cols."
+  notes: "Proposta: aprovada. Pagesa jove i pigada amb còfia i un cove de cols, coherent amb el desembre."
 - fitxer: retrat-antoni-neutre.jpg
   us: [antoni]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada-amb-reserves. Hàbit blanc amb escapulari negre, tonsura i ploma, correctes. El cordó amb nusos és franciscà; un cistercenc duria corretja o cinyell. VERIFICAR amb un historiador."
+  notes: "Proposta: aprovada. Cinyell de cuir, hàbit blanc, escapulari negre, ploma i tinter de banya: correcte per a un copista cistercenc. La tonsura sembla més calvície que corona."
 - fitxer: retrat-caterina-neutre.jpg
   us: [caterina]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada-amb-reserves. Hàbit bru amb cordó, toca blanca i vel negre, correctes per a una clarissa. Els barrots passen per damunt de la cara. L'objecte de la mà sembla una pissarra, que seria posterior; si és una tauleta de cera, és correcte (dubte)."
+  notes: "Proposta: aprovada. La cara queda entre els barrots i l'objecte es llegeix com una tauleta de cera. Hàbit bru amb cordó, toca blanca i vel negre de clarissa."
 - fitxer: retrat-guillem-neutre.jpg
   us: [guillem]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada-amb-reserves. Dits de tinta, fulls i bossa, d'acord amb el cànon. Aparenta 18-20 anys: potser massa gran per ser rival d'un infant d'11 anys (dubte de disseny). Un tinter o un càlam el definiria millor."
+  notes: "Proposta: aprovada-amb-reserves. Dits de tinta, fulls, bonet negre i somriure de desafiament. Encara aparenta uns 20 anys per ser rival d'un infant d'11 (el cànon no fixa la seva edat; dubte de disseny)."
 - fitxer: retrat-guarda-neutre.jpg
   us: [guarda]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. Capell de ferro d'ala ampla, cuirassa reblada i llança amb aletes, compatibles amb 1480-1500. En un retall a 4:5 es perdria la llança."
+  notes: "Proposta: aprovada. Capell de ferro d'ala ampla, cuirassa reblada sobre jac encoixinat i llança, compatibles amb 1480-1500."
 - fitxer: retrat-guaita-neutre.jpg
   us: [guaita]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: aprovada. Soldat vell amb cervellera sota la caputxa, gambeson, capa i llança. En un retall a 4:5 es perdria la llança."
+  notes: "Proposta: aprovada. Soldat vell amb cervellera, gambeson, capa i llança amb aletes, versemblant."
 - fitxer: retrat-canonge-neutre.jpg
   us: [canonge]
-  mida: [1024, 1024]
+  mida: [895, 1120]
   estat: pendent
-  notes: "Proposta: cal-regenerar. Porta coll romà, anacronisme clar (segle XIX). El sobrepellís és correcte, però la capa blava amb caputxa no té base: a l'hivern duria almussa o capa coral fosca. VERIFICAR el color que portaven els canonges de Mallorca."
+  notes: "Proposta: aprovada-amb-reserves. Ja no hi ha coll romà: almussa de pells sobre el sobrepellís i un llibre. VERIFICAR el color de l'almussa dels canonges de Mallorca. La cara s'assembla massa a la de Fra Antoni."
