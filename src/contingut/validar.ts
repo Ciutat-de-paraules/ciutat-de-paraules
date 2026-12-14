@@ -102,9 +102,13 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       if (!m) err(f, on, `l'escena «${S.escena}» no és a imatges/manifest.yaml`);
       else {
         if (m.estat === 'pendent') err(f, on, `l'escena «${S.escena}» està pendent de revisió i no es pot publicar`);
-        if (m.us && !m.us.includes(S.id)) avis(f, on, `el manifest no diu que «${S.escena}» s'usi per a «${S.id}»`);
+        if (m.us && !m.us.includes(S.id)) err(f, on, `el manifest no diu que «${S.escena}» s'usi per a «${S.id}»`);
       }
     }
+  }
+  // A l'inrevés: si el manifest diu que una escena és d'una sala, la sala l'ha de fer servir.
+  for (const [nom, m] of manif) for (const id of m.us ?? []) {
+    if (C.sales[id] && C.sales[id].escena !== nom) err(cap('sales.yaml'), id, `el manifest diu que «${nom}» és l'escena de «${id}», però la sala no la fa servir`);
   }
   // Totes les sales s'han de poder assolir des de l'inici.
   const vistes = new Set([C.capitol.sala_inicial]), cua = [C.capitol.sala_inicial];

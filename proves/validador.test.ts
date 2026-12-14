@@ -86,6 +86,16 @@ describe('validador', () => {
     expect(errs.some((e) => /escena-inventada.*manifest/.test(e))).toBe(true);
   });
 
+  it('detecta una sala que no fa servir l\'escena que li assigna el manifest', () => {
+    const errs = ambCanvi('capitol-0/sales.yaml', (d) => { delete sala(d, 'mercat').escena; });
+    expect(errs.some((e) => /escena-mercat.*mercat.*no la fa servir/.test(e))).toBe(true);
+  });
+
+  it('detecta una escena que el manifest no assigna a la sala', () => {
+    const errs = ambCanvi('capitol-0/sales.yaml', (d) => { sala(d, 'port').escena = 'escena-mercat'; });
+    expect(errs.some((e) => /no diu que «escena-mercat» s'usi per a «port»/.test(e))).toBe(true);
+  });
+
   it('detecta una rima que passa del nombre de versos', () => {
     const errs = ambCanvi('capitol-0/generes.yaml', (d) => { d.find((g: any) => g.id === 'glosa').rimes = [[2, 9]]; });
     expect(errs.some((e) => /glosa.*rima 2-9/.test(e))).toBe(true);

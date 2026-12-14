@@ -1,0 +1,75 @@
+# Partida automàtica del pròleg jugada NOMÉS AMB CLICS (mode assistit, D08).
+# «clic»: l'ordre d'un botó o enllaç que la interfície ofereix en aquell moment
+#   (accions del motor, barra ràpida, menú Partida, mapa o enllaços de la darrera resposta).
+# «text»: el que escriu el jugador (D09). Només s'accepta quan cal escriure: el nom, els versos o la prosa,
+#   la còpia, o per completar una ordre preparada per un botó (p. ex. «respon»).
+# «npm run partida» la juga i comprova el mateix resultat final que el guió d'ordres.
+capitol: capitol-0
+llavor: 7
+passos:
+  - text: Aina
+  - clic: al·lota
+  - clic: "1"
+  # q1 · Un encàrrec de ca nostra
+  - clic: parla mare
+  - clic: sud
+  - clic: sud
+  - clic: dona fardell a aina
+  - clic: compra coca
+  # q2 · La rondalla del fuster
+  - clic: vés a ca vostra
+  - clic: est
+  - clic: parla tomeu
+  - clic: escriu rondalla
+  - text: Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+  - text: Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
+  - text: El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
+  - text: Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
+  - clic: fi
+  # q3 · La glosadora dels horts
+  - clic: vés a horts i possessions
+  - clic: parla margalida
+  - clic: pregunta margalida sobre glosa
+  - clic: escriu glosa
+  - text: Ja veig que tens bona oïda
+  - text: i lligues bé sa cançó;
+  - text: torna quan vulguis, infant,
+  - text: que glosarem tu i jo.
+  # qj · Una glosa per a la farga
+  - clic: vés a carrer de la farga
+  - clic: parla miquel
+  - clic: menja coca
+  - clic: escriu glosa
+  - text: Ja veig que tens bona oïda
+  - text: i lligues bé sa cançó;
+  - text: el ferro bat el ferrer,
+  - text: que glosarem tu i jo.
+  # qt · L'endevinalla d'en Guillem
+  - clic: vés a barri mercantil
+  - clic: parla guillem
+  - clic: respon
+  - text: un llibre
+  # q4 · Lletres de Santa Clara
+  - clic: vés a convent de santa clara
+  - clic: parla caterina
+  - clic: copia
+  - text: En tristícia e en llanguiment estava un home en estranya terra.
+  # q5 · Carta per a la mar
+  - clic: vés a el moll
+  - clic: parla joana
+  - clic: escriu carta
+  - text: Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
+  - text: Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
+  - text: Déu vos guard, fill meu. Vostra mare.
+  - text: Escrita a Ciutat de Mallorca, a XXI de desembre.
+  - clic: fi
+  - clic: dona carta a joana
+  # q6 · La nit de la Sibil·la
+  - clic: vés a davant la seu
+  - clic: dins
+  - clic: missions
+  - clic: fitxa
+  - clic: obres
+final:
+  missions: { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 2, qj: 2, qt: 2 }
+  sala: seu_int

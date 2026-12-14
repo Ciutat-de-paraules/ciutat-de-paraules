@@ -66,4 +66,4 @@ fi_prosa: fi
 genere_femeni: "lota|nina|noia|f$|^a$"
 genere_masculi: "lot|nin|noi|m$|^o$"
 # Botons d'accés ràpid sota el foli.
-quick: [mira, mapa, fitxa, talents, paraules, missions, obres, ajuda]
+quick: [mira, mapa, fitxa, inventari, talents, paraules, missions, obres, hora, ajuda]

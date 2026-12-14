@@ -114,3 +114,20 @@ de rèpliques que es diuen a l'atzar.
 `escena` (sales) i `retrat` (personatges) són noms de imatges/manifest.yaml, sense extensió.
 Una imatge en estat `pendent` no es pot fer servir. Després de canviar el manifest o les imatges,
 `npm run imatges` regenera public/img.
+El validador comprova la coherència en tots dos sentits: la sala que fa servir una escena és al camp
+`us` d'aquella imatge al manifest, i cada sala que el manifest posa a `us` fa servir aquella escena.
+Un personatge sense `retrat` es mostra amb una miniatura (caplletra i nom en HTML).
+
+## Mode assistit
+
+En mode assistit, el foli acaba sempre amb les accions possibles com a botons (`accions()` del motor).
+Els rètols surten de `comu/textos.yaml` (claus `accio_*` i `ordre_cancel`, `ordre_allot`, `ordre_allota`)
+i les rúbriques dels grups, de `comu/interficie.yaml` (claus `grup_*`). Els noms de personatges,
+detalls, sales i gèneres dels botons són els mateixos del contingut. La barra ràpida és `quick`
+a `comu/ordres.yaml`.
+
+Cada capítol té dues partides automàtiques, que `npm run partida` juga de principi a fi:
+- `proves/partides/<capítol>.yaml`: només ordres (`ordres:`).
+- `proves/partides-clics/<capítol>.yaml`: només clics (`passos:`). Cada pas és `clic: <ordre>`, que la
+  interfície ha d'oferir en aquell moment, o `text: <línia>`, que només s'accepta quan el jugador ha
+  d'escriure (el nom, els versos o la prosa, la còpia, o per completar un botó com «respon»).

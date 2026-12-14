@@ -171,3 +171,41 @@ ajuda: "**Comandaments**\n\
   **mapa** ~esquema de Ciutat~\n\
   **hora** ~~\n\
   **desa · carrega · reinicia** ~~"
+
+# --- Mode assistit: ordres i rètols dels botons d'acció (src/motor/motor.ts, accions()) ---
+# PROPOSTA
+ordre_cancel: cancel·la
+# PROPOSTA
+ordre_allot: al·lot
+# PROPOSTA
+ordre_allota: al·lota
+# PROPOSTA
+accio_allot: Al·lot
+# PROPOSTA
+accio_allota: Al·lota
+# PROPOSTA
+accio_sortida: "{direccio} · {sala}"
+# PROPOSTA
+accio_compra: Compra {cosa}
+# PROPOSTA
+accio_dona: Dona {objecte} a {pnj}
+# PROPOSTA
+accio_menja: Menja {objecte}
+# PROPOSTA
+accio_escriu: "Compon: {genere}"
+# PROPOSTA
+accio_copia: Copia el fragment
+# PROPOSTA
+accio_respon: Respon l'endevinalla…
+# PROPOSTA
+accio_fi: Acaba el text
+# PROPOSTA
+accio_cancel: Deixa-ho per a més tard
+# PROPOSTA
+accio_dorm: Dorm
+# PROPOSTA
+accio_espera: Espera una hora
+# PROPOSTA
+accio_apren: "Aprèn: {talent}"
+# PROPOSTA
+accio_millora: Millora {estadistica}

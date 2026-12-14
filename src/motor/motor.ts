@@ -41,6 +41,14 @@ export interface Vista {
   totalParaules: number;
 }
 
+/** Grups d'accions del mode assistit (la interfície en posa la rúbrica). */
+export const GRUPS_ACCIO = ['crea', 'composicio', 'camins', 'parla', 'examina', 'coses', 'escriptura', 'tu'] as const;
+export type GrupAccio = (typeof GRUPS_ACCIO)[number];
+
+/** Una acció possible ara mateix: l'ordre equivalent i el rètol del botó.
+    Amb «prepara», l'ordre només s'escriu al camp perquè el jugador la completi (D09). */
+export interface Accio { ordre: string; etiqueta: string; grup: GrupAccio; prepara?: boolean }
+
 type Vars = Record<string, Node[] | string | number>;
 interface CtxCond { qualitat?: number; fidelitat?: number; text?: string }
 
@@ -139,6 +147,76 @@ export class Motor {
       missio: Object.values(this.C.missions).find((m) => this.qs(m.id) === 1)?.nom ?? null,
       totalParaules: Object.keys(this.C.vocabulari).length
     };
+  }
+
+  /** Accions possibles en l'estat actual (mode assistit, D08). No canvia l'estat.
+      Cada ordre és la que el jugador podria escriure; el text lliure (nom, versos, còpia, resposta) no hi és. */
+  accions(): Accio[] {
+    const S = this.S;
+    if (!S) return [];
+    const O = this.C.ordres, V = (k: string) => O.verbs[k][0];
+    const a: Accio[] = [];
+    const posa = (grup: GrupAccio, ordre: string, etiqueta: string, prepara = false) =>
+      a.push(prepara ? { ordre, etiqueta, grup, prepara } : { ordre, etiqueta, grup });
+
+    if (S.mode && S.mode.t === 'crea') {
+      if (S.mode.pas === 1) {
+        posa('crea', this.textPla('ordre_allot'), this.textPla('accio_allot'));
+        posa('crea', this.textPla('ordre_allota'), this.textPla('accio_allota'));
+      } else if (S.mode.pas === 2) {
+        Object.values(this.C.origens).forEach((Or, i) => posa('crea', String(i + 1), textPla(this.R(Or.etiqueta))));
+      }
+      return a;
+    }
+    if (S.mode && S.mode.t === 'escriu') {
+      if (this.C.generes[S.mode.genere].tipus !== 'vers') posa('composicio', O.fi_prosa, this.textPla('accio_fi'));
+      posa('composicio', this.textPla('ordre_cancel'), this.textPla('accio_cancel'));
+      return a;
+    }
+    if (S.mode && S.mode.t === 'copia') { posa('composicio', this.textPla('ordre_cancel'), this.textPla('accio_cancel')); return a; }
+
+    const R = this.sala(), presents = this.presents();
+    for (const [d, to] of Object.entries(R.sortides)) {
+      const nom = O.direccions[d as keyof typeof R.sortides]!.nom;
+      posa('camins', nom, this.textPla('accio_sortida', { direccio: nom, sala: this.C.sales[to!].nom }));
+    }
+    for (const id of presents) posa('parla', this.textPla('ordre_parla', { pnj: this.C.pnj[id].alies[0] }), this.C.pnj[id].nom);
+    for (const k of Object.keys(R.detalls ?? {})) posa('examina', this.textPla('ordre_examina', { cosa: k }), k);
+    for (const A of R.ven ?? []) {
+      if (A.nomes_de_dia && this.nit()) continue;
+      posa('coses', `${V('comprar')} ${A.mots[0]}`, this.textPla('accio_compra', { cosa: A.mots[0] }));
+    }
+    for (const iid of [...new Set(S.inventari)]) {
+      const Ob = this.C.objectes[iid];
+      for (const id of presents) {
+        if (!this.C.pnj[id].rep?.[iid]) continue;
+        posa('coses', `${V('donar')} ${Ob.alies[0]} ${O.dona_preposicio} ${this.C.pnj[id].alies[0]}`, this.textPla('accio_dona', { objecte: Ob.nom, pnj: this.C.pnj[id].nom }));
+      }
+      if (Ob.menjar) posa('coses', `${V('menjar')} ${Ob.alies[0]}`, this.textPla('accio_menja', { objecte: Ob.nom }));
+    }
+    const lletra = this.compleix(this.C.capitol.lletra);
+    for (const g of this.generesDisponibles()) {
+      const G = this.C.generes[g];
+      if (G.oral || lletra) posa('escriptura', this.textPla('ordre_escriu', { genere: g }), this.textPla('accio_escriu', { genere: G.nom }));
+    }
+    if (this.missioCopia()) posa('escriptura', V('copiar'), this.textPla('accio_copia'));
+    if (Object.values(this.C.missions).some((m) => m.endevinalla && m.endevinalla.sala === S.sala && this.qs(m.id) === 1)) {
+      posa('escriptura', V('respondre'), this.textPla('accio_respon'), true);
+    }
+    if (S.sala === this.C.capitol.sala_descans) posa('tu', V('dormir'), this.textPla('accio_dorm'));
+    posa('tu', V('esperar'), this.textPla('accio_espera'));
+    if (S.puntsTalent > 0) {
+      for (const T of Object.values(this.C.talents)) {
+        if (this.tal(T.id) || !S.branques[T.branca] || S.nivell < T.nivell || (T.requereix && !this.tal(T.requereix))) continue;
+        posa('tu', `${V('aprendre')} ${T.id}`, this.textPla('accio_apren', { talent: T.nom }));
+      }
+    }
+    if (S.puntsEstad > 0) {
+      for (const [k, E] of Object.entries(this.C.regles.estadistiques)) {
+        if (S.estad[k] < 10) posa('tu', `${V('millorar')} ${E.nom.toLowerCase()}`, this.textPla('accio_millora', { estadistica: E.nom }));
+      }
+    }
+    return a;
   }
 
   /** Text pla d'una clau de textos.yaml (per a la interfície). */

@@ -1,19 +1,40 @@
-/* Interfície provisional del còdex: foli de la partida, notes al marge (escena, mapa, fitxa, lloc) i mapa gran.
-   Tot el text ve de contingut/: els textos del foli els escriu el motor, els rètols són a comu/interficie.yaml. */
+/* Interfície del còdex: foli de la partida amb barra (mode, tema, partida), notes al marge (escena o retrat,
+   mapa, fitxa, lloc) i mapa gran. Tot el text ve de contingut/: els textos del foli els escriu el motor,
+   els rètols són a comu/interficie.yaml.
+   Mode assistit (D08): després de cada resposta, el foli acaba amb les accions possibles com a botons;
+   en clicar-ne una, l'ordre equivalent apareix escrita al foli. Escriure ho fa sempre el jugador (D09). */
 import './estil.css';
 import { carregaContingut, type Contingut, type ErrorContingut, type FitxersContingut } from '../contingut/carrega.ts';
 import { validaReferencies } from '../contingut/validar.ts';
-import { Motor, romana, type Vista } from '../motor/motor.ts';
-import type { Linia } from '../motor/sortida.ts';
+import { GRUPS_ACCIO, Motor, romana, type Vista } from '../motor/motor.ts';
+import { el, type Linia } from '../motor/sortida.ts';
+import { llocsMapa, ordreAnar, ordresPartida } from './accions-fixes.ts';
 import type { ClauInterficie } from './claus.ts';
 import { escapa, html } from './html.ts';
 
 const CLAU_DESAT = 'ciutat-de-paraules/partida-v1';
+const CLAU_MODE = 'ciutat-de-paraules/mode';
+const CLAU_TEMA = 'ciutat-de-paraules/tema';
 const MIDA_MAPA = [1344, 756] as const;
+
+type ModeJoc = 'assistit' | 'ordres';
+type Tema = 'light' | 'dark' | 'auto';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const out = $('out'), inp = $<HTMLInputElement>('cmd'), form = $<HTMLFormElement>('f');
-const pimg = $<HTMLImageElement>('pimg'), pnm = $('pnm'), por = $('por'), dlg = $('mapdlg');
+const pimg = $<HTMLImageElement>('pimg'), pnm = $('pnm'), pcap = $('pcap'), por = $('por'), dlg = $('mapdlg');
+
+const llegeix = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+const escriuLocal = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sense desat */ } };
+
+/* ---------- tema (abans de pintar res) ---------- */
+
+let tema: Tema = (['light', 'dark', 'auto'] as const).find((t) => t === llegeix(CLAU_TEMA)) ?? 'auto';
+function aplicaTema(): void {
+  if (tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = tema;
+  for (const b of document.querySelectorAll<HTMLElement>('[data-tema]')) b.setAttribute('aria-pressed', String(b.dataset.tema === tema));
+}
+aplicaTema();
 
 /* ---------- contingut ---------- */
 
@@ -30,6 +51,12 @@ function mostraErrors(errs: ErrorContingut[]): void {
   out.innerHTML = `<div class="err">${escapa(cap)}</div><div class="errors-contingut">${escapa(errs.map((e) => `${e.fitxer} ${e.on}: ${e.missatge}`).join('\n'))}</div>`;
 }
 
+/** Caplletra d'un nom per a la miniatura: la inicial del nom propi («En Tomeu» → T, «N'Aina» → A). */
+function caplletra(nom: string): string {
+  const inicials = [...nom.matchAll(/(?:^|[\s'’])(\p{Lu})/gu)].map((m) => m[1]);
+  return inicials[1] ?? inicials[0] ?? nom.charAt(0).toUpperCase();
+}
+
 /* ---------- partida ---------- */
 
 function comenca(C: Contingut): void {
@@ -44,38 +71,118 @@ function comenca(C: Contingut): void {
   for (const e of document.querySelectorAll<HTMLImageElement>('[data-t-alt]')) e.alt = R(e.dataset.tAlt as ClauInterficie);
   for (const e of document.querySelectorAll<HTMLElement>('[data-t-aria]')) e.setAttribute('aria-label', R(e.dataset.tAria as ClauInterficie));
   for (const e of document.querySelectorAll<HTMLElement>('[data-t-title]')) e.title = R(e.dataset.tTitle as ClauInterficie);
-  $('quick').innerHTML = C.ordres.quick.map((c) => `<button type="button" data-c="${escapa(c)}">${escapa(c)}</button>`).join('');
+  const boto = (c: string, text = c) => `<button type="button" data-c="${escapa(c)}">${escapa(text)}</button>`;
+  $('quick').innerHTML = C.ordres.quick.map((c) => boto(c)).join('');
+  const [ordreDesa, ordreCarrega, ordreReinicia] = ordresPartida(C);
+  $('menu-partida').innerHTML = [ordreDesa, ordreCarrega, ordreReinicia].map((c) => boto(c)).join('');
+  aplicaTema();
 
-  // Imatges: escena de la sala o retall del mapa; retrat del personatge si n'hi ha.
+  // Imatges: escena de la sala o retall del mapa; retrat del personatge (imatge o miniatura amb caplletra).
   const imatgeSala = (id: string) => (C.sales[id]?.escena ? `img/${C.sales[id].escena}.webp` : `img/retall-${id}.webp`);
   let escena: string | null = null, retrat: { id: string; nom: string } | null = null;
 
   const motor = new Motor(C, {
     escena: (id) => { escena = id; pinta(); },
-    retrat: (id, nom) => { retrat = id && C.pnj[id]?.retrat ? { id, nom: nom ?? C.pnj[id].nom } : null; pinta(); },
+    retrat: (id, nom) => { retrat = id && C.pnj[id] ? { id, nom: nom ?? C.pnj[id].nom } : null; pinta(); },
     obreMapa: () => obreMapa(),
     magatzem: {
-      llegeix: () => { try { return localStorage.getItem(CLAU_DESAT); } catch { return null; } },
-      escriu: (d) => { try { localStorage.setItem(CLAU_DESAT, d); } catch { /* sense desat */ } },
+      llegeix: () => llegeix(CLAU_DESAT),
+      escriu: (d) => escriuLocal(CLAU_DESAT, d),
       esborra: () => { try { localStorage.removeItem(CLAU_DESAT); } catch { /* sense desat */ } }
     }
   });
 
-  function pinta(): void {
-    const v = motor.vista();
-    if (retrat) {
-      por.classList.remove('escena');
-      pimg.src = `img/${C.pnj[retrat.id].retrat}.webp`; pnm.textContent = retrat.nom; pimg.alt = R('retrat_de', { nom: retrat.nom });
-      return;
-    }
-    por.classList.add('escena');
-    pimg.alt = '';
-    if (escena === 'escriptori') { pimg.src = imatgeSala(v?.sala ?? C.capitol.sala_inicial); pnm.textContent = R('compones'); }
-    else if (escena) { pimg.src = imatgeSala(escena); pnm.textContent = v?.nomSala ?? ''; }
-    else { pimg.src = imatgeSala(C.capitol.sala_inicial); pnm.textContent = v && v.estat.nom ? v.nomSala : R('ciutat'); }
+  function posaImatge(src: string): void {
+    pimg.hidden = false;
+    if (pimg.getAttribute('src') !== src) pimg.src = src;
   }
 
+  function pinta(): void {
+    const v = motor.vista();
+    por.classList.remove('miniatura');
+    pcap.textContent = '';
+    if (retrat) {
+      por.classList.remove('escena');
+      pnm.textContent = retrat.nom;
+      const img = C.pnj[retrat.id].retrat;
+      if (img) { posaImatge(`img/${img}.webp`); pimg.alt = R('retrat_de', { nom: retrat.nom }); }
+      else {
+        // Sense retrat encara: miniatura amb la caplletra (els noms els posa l'HTML, D11).
+        pimg.hidden = true; pimg.alt = '';
+        por.classList.add('miniatura');
+        pcap.textContent = caplletra(retrat.nom);
+      }
+      por.setAttribute('aria-label', R('retrat_de', { nom: retrat.nom }));
+      return;
+    }
+    por.removeAttribute('aria-label');
+    por.classList.add('escena');
+    pimg.alt = '';
+    if (escena === 'escriptori') { posaImatge(imatgeSala(v?.sala ?? C.capitol.sala_inicial)); pnm.textContent = R('compones'); }
+    else if (escena) { posaImatge(imatgeSala(escena)); pnm.textContent = v?.nomSala ?? ''; }
+    else { posaImatge(imatgeSala(C.capitol.sala_inicial)); pnm.textContent = v && v.estat.nom ? v.nomSala : R('ciutat'); }
+  }
+
+  /* ---------- mode de joc ---------- */
+
+  let mode: ModeJoc = llegeix(CLAU_MODE) === 'ordres' ? 'ordres' : 'assistit';
+  /** Ordre preparada per un botó «prepara» que el jugador ha de completar (p. ex. «respon …»). */
+  let preparada: string | null = null;
+
+  function aplicaMode(): void {
+    document.body.classList.toggle('mode-ordres', mode === 'ordres');
+    for (const b of document.querySelectorAll<HTMLElement>('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    pintaAccions();
+  }
+  for (const b of document.querySelectorAll<HTMLElement>('[data-mode]')) b.addEventListener('click', () => {
+    mode = b.dataset.mode === 'ordres' ? 'ordres' : 'assistit';
+    escriuLocal(CLAU_MODE, mode);
+    aplicaMode();
+  });
+  for (const b of document.querySelectorAll<HTMLElement>('[data-tema]')) b.addEventListener('click', () => {
+    tema = (b.dataset.tema as Tema) ?? 'auto';
+    escriuLocal(CLAU_TEMA, tema);
+    aplicaTema();
+  });
+
+  /** Cal que el jugador escrigui: nom, composició, còpia o una ordre preparada. */
+  function calEscriure(v: Vista | null): boolean {
+    if (!v) return false;
+    const M = v.estat.mode;
+    return !!preparada || (M?.t === 'crea' && M.pas === 0) || M?.t === 'escriu' || M?.t === 'copia';
+  }
+
+  /** Bloc d'accions al final del foli (només en mode assistit). Substitueix l'anterior. */
+  function pintaAccions(): void {
+    document.getElementById('accions-viu')?.remove();
+    if (mode !== 'assistit') return;
+    const v = motor.vista();
+    const ac = motor.accions();
+    const escriure = calEscriure(v);
+    if (!ac.length && !escriure) return;
+    const d = document.createElement('div');
+    d.id = 'accions-viu';
+    d.className = 'accions';
+    d.setAttribute('role', 'group');
+    d.setAttribute('aria-label', R('accions'));
+    let h = '';
+    if (escriure) h += `<p class="hint escriu-tu">${escapa(R('escriu_tu'))}</p>`;
+    for (const g of GRUPS_ACCIO) {
+      const del = ac.filter((a) => a.grup === g);
+      if (!del.length) continue;
+      h += `<div class="grup"><p class="rub">${escapa(R(`grup_${g}` as ClauInterficie))}</p><div class="botons">` +
+        del.map((a) => `<button type="button" ${a.prepara ? 'data-p' : 'data-c'}="${escapa(a.ordre)}">${escapa(a.etiqueta)}</button>`).join('') +
+        '</div></div>';
+    }
+    d.innerHTML = h;
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
+  }
+
+  /* ---------- foli ---------- */
+
   function escriu(ll: Linia[]): void {
+    document.getElementById('accions-viu')?.remove();
     for (const l of ll) {
       const d = document.createElement('div');
       d.className = l.classe;
@@ -83,8 +190,9 @@ function comenca(C: Contingut): void {
       out.appendChild(d);
     }
     while (out.children.length > 400) out.removeChild(out.firstChild!);
-    out.scrollTop = out.scrollHeight;
     actualitza();
+    pintaAccions();
+    out.scrollTop = out.scrollHeight;
   }
 
   const pct = (a: number, b: number) => Math.max(0, Math.min(100, b ? (a / b) * 100 : 100)).toFixed(0) + '%';
@@ -97,22 +205,27 @@ function comenca(C: Contingut): void {
     pinta();
     if (!v) return;
     const S = v.estat;
+    inp.placeholder = R(preparada ? 'placeholder_resposta' : S.mode?.t === 'crea' && S.mode.pas === 0 ? 'placeholder_nom'
+      : v.mode === 'escriu' ? 'placeholder_escriu' : v.mode === 'copia' ? 'placeholder_copia' : 'placeholder_ordre');
     if (!S.nom || v.mode === 'crea') { $('who').textContent = R('crea_personatge'); return; }
+    const objectes = S.inventari.map((i) => C.objectes[i]?.nom ?? i);
+    const millores = motor.accions().filter((a) => a.ordre.startsWith(C.ordres.verbs.millorar[0] + ' '));
     $('who').innerHTML =
       `<div class="row"><b>${escapa(S.nom)}</b><span>${escapa(R('nivell', { nivell: v.nivellRoma }))}</span></div><div class="q"><i>${escapa(v.titol)}</i></div>` +
       `<div class="row" style="margin-top:8px"><span>${escapa(R('saber'))}</span><span>${S.saber} / ${v.seguent}</span></div><div class="meter xp"><i style="width:${pct(S.saber - v.anterior, v.seguent - v.anterior)}"></i></div>` +
       `<div class="row"><span>${escapa(R('anim'))}</span><span>${S.anim} / ${v.maxAnim}</span></div><div class="meter"><i style="width:${pct(S.anim, v.maxAnim)}"></i></div>` +
       Object.entries(v.estadistiques).map(([k, nom]) => `<div class="st"><span>${escapa(nom)}</span><div class="meter"><i style="width:${(S.estad[k] ?? 0) * 10}%"></i></div><b>${romana(S.estad[k] ?? 0)}</b></div>`).join('') +
       `<div class="row" style="margin-top:10px"><span>${escapa(R('diners_paper', { diners: S.diners, paper: S.paper }))}</span><span>${escapa(R('paraules', { n: Object.keys(S.paraules).length }))}</span></div>` +
+      `<div class="q duus">${escapa(objectes.length ? R('duus', { objectes: objectes.join(', ') }) : R('duus_res'))}</div>` +
       (S.puntsTalent || S.puntsEstad ? `<div class="q" style="margin-top:6px;color:var(--verm)">${escapa(R('punts', { talent: S.puntsTalent, estadistica: S.puntsEstad }))}</div>` : '') +
+      (S.puntsTalent || millores.length ? `<div class="pad">${S.puntsTalent ? boto(C.ordres.verbs.talents[0]) : ''}${millores.map((a) => boto(a.ordre, a.etiqueta)).join('')}</div>` : '') +
       (v.missio ? `<div class="qq">${escapa(v.missio)}</div>` : '');
     const p = C.sales[alMapa(v, v.sala)]?.mapa;
     if (p) $('dot').setAttribute('style', posicio(p));
     if (!dlg.hidden) dibuixaMapa();
     $('place').textContent = v.nomSala;
     $('time').textContent = `${v.hora} · ${v.data}`;
-    $('pad').innerHTML = v.sortides.map((e) => `<button type="button" data-c="${escapa(e.dir)}" title="${escapa(e.nomSala)}">${escapa(e.nomDir)}</button>`).join('');
-    inp.placeholder = R(v.mode === 'escriu' ? 'placeholder_escriu' : v.mode === 'copia' ? 'placeholder_copia' : 'placeholder_ordre');
+    $('pad').innerHTML = v.sortides.map((e) => `<button type="button" data-c="${escapa(e.nomDir)}" title="${escapa(e.nomSala)}">${escapa(e.nomDir)}</button>`).join('');
   }
 
   /* ---------- mapa gran ---------- */
@@ -121,45 +234,81 @@ function comenca(C: Contingut): void {
     const v = motor.vista();
     if (!v) return;
     const aqui = alMapa(v, v.sala);
-    const llocs = v.sales.filter((s) => !s.interior_de);
+    const llocs = llocsMapa(v);
     $('pins').innerHTML = llocs.map((s) => {
       if (!s.mapa) return '';
-      const ordre = R('ordre_anar', { lloc: s.nom.toLowerCase() });
-      return `<button type="button" class="pin${s.destacada ? '' : ' minor'}${s.id === aqui ? ' here' : ''}" style="${posicio(s.mapa)}" data-c="${escapa(ordre)}" aria-label="${escapa(s.nom)}" title="${escapa(s.nom)}"><span>${escapa(s.nom)}</span></button>`;
+      return `<button type="button" class="pin${s.destacada ? '' : ' minor'}${s.id === aqui ? ' here' : ''}" style="${posicio(s.mapa)}" data-c="${escapa(ordreAnar(C, s.nom))}" aria-label="${escapa(s.nom)}" title="${escapa(s.nom)}"${s.id === aqui ? ' aria-current="location"' : ''}><span>${escapa(s.nom)}</span></button>`;
     }).join('');
     $('legend').innerHTML = llocs.map((s) =>
-      `<button type="button" class="${s.id === aqui ? 'here' : s.vista ? '' : 'unseen'}" data-c="${escapa(R('ordre_anar', { lloc: s.nom.toLowerCase() }))}">${escapa(s.nom)}</button>`).join('');
+      `<button type="button" class="${s.id === aqui ? 'here' : s.vista ? '' : 'unseen'}" data-c="${escapa(ordreAnar(C, s.nom))}"${s.id === aqui ? ' aria-current="location"' : ''}>${escapa(s.nom)}</button>`).join('');
   }
-  function obreMapa(): void { dibuixaMapa(); dlg.hidden = false; $('mapclose').focus(); }
-  function tancaMapa(): void { dlg.hidden = true; inp.focus(); }
+  let focusAbans: HTMLElement | null = null;
+  function obreMapa(): void {
+    focusAbans = document.activeElement as HTMLElement | null;
+    dibuixaMapa(); dlg.hidden = false; $('mapclose').focus();
+  }
+  function tancaMapa(): void { dlg.hidden = true; (focusAbans && document.contains(focusAbans) ? focusAbans : inp).focus(); }
   $('mapclose').addEventListener('click', tancaMapa);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) tancaMapa(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.hidden) tancaMapa(); });
+  document.addEventListener('keydown', (e) => {
+    if (dlg.hidden) return;
+    if (e.key === 'Escape') { tancaMapa(); return; }
+    if (e.key !== 'Tab') return;
+    // El focus no surt del diàleg mentre és obert.
+    const f = [...dlg.querySelectorAll<HTMLElement>('button')].filter((b) => b.offsetParent !== null);
+    if (!f.length) return;
+    const [primer, darrer] = [f[0], f[f.length - 1]];
+    if (e.shiftKey && document.activeElement === primer) { darrer.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === darrer) { primer.focus(); e.preventDefault(); }
+  });
 
   /* ---------- ordres ---------- */
 
   const historial: string[] = [];
   let hi = 0;
-  function executa(c: string): void {
-    if (c) { historial.push(c); hi = historial.length; }
-    escriu(motor.ordre(c));
-    if (dlg.hidden) inp.focus();
+  /** Executa una ordre. Si ve d'un clic i el motor no l'ha escrita al foli, l'escriu la interfície (D08). */
+  function executa(c: string, clic = false): void {
+    if (c && !clic) { historial.push(c); hi = historial.length; }
+    let ll = motor.ordre(c);
+    if (clic && c && ll[0]?.classe !== 'echo') ll = [{ classe: 'echo', f: [el('span', 'you', motor.textPla('eco', { ordre: c }))] }, ...ll];
+    escriu(ll);
+    if (!dlg.hidden) return;
+    if (!clic || calEscriure(motor.vista())) inp.focus();
+    else document.querySelector<HTMLElement>('#accions-viu button')?.focus({ preventScroll: true });
   }
-  form.addEventListener('submit', (e) => { e.preventDefault(); const c = inp.value; inp.value = ''; executa(c); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const c = inp.value; inp.value = '';
+    preparada = null;
+    executa(c);
+  });
+  inp.addEventListener('input', () => { if (preparada && !inp.value.startsWith(preparada)) { preparada = null; actualitza(); } });
   inp.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp' && hi > 0) { hi--; inp.value = historial[hi]; e.preventDefault(); }
     else if (e.key === 'ArrowDown') { hi = Math.min(historial.length, hi + 1); inp.value = historial[hi] ?? ''; e.preventDefault(); }
   });
-  // Enllaços i botons amb data-c: executen l'ordre. Amb «...», la deixen al camp per completar-la.
+  // Botons i enllaços amb data-c executen l'ordre; amb data-p (o «...») la deixen al camp perquè el jugador la completi.
   document.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-c]');
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-c],[data-p]');
     if (!t) return;
+    if (t.dataset.p !== undefined) {
+      preparada = t.dataset.p + ' ';
+      inp.value = preparada; actualitza(); pintaAccions(); inp.focus();
+      return;
+    }
     const c = t.dataset.c!;
     if (!dlg.hidden && dlg.contains(t)) dlg.hidden = true;
+    const menu = $<HTMLDetailsElement>('menu');
+    if (menu.contains(t)) {
+      menu.open = false;
+      if (c === ordreReinicia && !window.confirm(R('reinicia_confirma'))) return;
+    }
     if (c.includes('...')) { inp.value = c.replace('...', ''); inp.focus(); return; }
-    executa(c);
+    preparada = null;
+    executa(c, true);
   });
 
   escriu(motor.inicia());
+  aplicaMode();
   inp.focus();
 }

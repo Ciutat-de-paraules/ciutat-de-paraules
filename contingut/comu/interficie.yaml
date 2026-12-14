@@ -36,3 +36,57 @@ paraules: "{n} paraules"
 punts: "Punts per gastar: {talent} de talent · {estadistica} d'estadística"
 
 contingut_erroni: "El contingut del joc té errors (npm run validar):"
+
+# Barra del foli: mode de joc, tema i partida.
+# PROPOSTA
+barra: Opcions del foli
+# PROPOSTA
+mode_titol: Mode de joc
+# PROPOSTA
+mode_assistit: Assistit
+# PROPOSTA
+mode_ordres: Ordres
+# PROPOSTA
+tema_titol: Tema
+# PROPOSTA
+tema_clar: Clar
+# PROPOSTA
+tema_fosc: Fosc
+# PROPOSTA
+tema_auto: Automàtic
+# PROPOSTA
+partida_menu: Partida
+# PROPOSTA
+reinicia_confirma: Vols començar una partida nova? Es perdrà la que tens desada.
+# PROPOSTA
+placeholder_nom: Escriu el teu nom…
+# PROPOSTA
+placeholder_resposta: Escriu la resposta i envia-la…
+
+# Mode assistit: rúbriques dels grups d'accions al final del foli.
+# PROPOSTA
+accions: Què pots fer
+# PROPOSTA
+grup_crea: Tria
+# PROPOSTA
+grup_composicio: Composició
+# PROPOSTA
+grup_camins: Camins
+# PROPOSTA
+grup_parla: Parla amb
+# PROPOSTA
+grup_examina: Examina
+# PROPOSTA
+grup_coses: Fes
+# PROPOSTA
+grup_escriptura: Escriptura
+# PROPOSTA
+grup_tu: Tu
+# PROPOSTA
+escriu_tu: Això ho escrius tu, al camp de sota.
+
+# Fitxa al marge.
+# PROPOSTA
+duus: "Duus: {objectes}"
+# PROPOSTA
+duus_res: "Duus: res"
