@@ -1,6 +1,6 @@
 # Personatges del pròleg.
 # natura: classificació PROPOSTA per Claude, pendent de revisió.
-# retrat: falta per a tots; s'afegirà quan arribin els retrats en píxel art (imatges/brut/retrat-<pnj>-*.jpg).
+# retrat: nom de la imatge a imatges/manifest.yaml, sense extensió (el fitxer porta el nom visible, no l'id: D20).
 #
 # dialeg: regles en ordre; s'aplica la primera que es compleix. Cada regla pot tenir:
 #   si:  condició (vegeu contingut/LLEGEIX-ME.md)
@@ -12,6 +12,7 @@
 
 - id: mare
   nom: Sa mare
+  retrat: retrat-mare-neutre
   alies:
     - mare
     - mama
@@ -58,6 +59,7 @@
 
 - id: llorenc
   nom: En Tomeu
+  retrat: retrat-tomeu-neutre
   alies:
     - tomeu
     - fuster
@@ -110,6 +112,7 @@
 
 - id: miquel
   nom: En Miquel
+  retrat: retrat-miquel-neutre
   alies:
     - miquel
     - aprenent de ferrer
@@ -147,6 +150,7 @@
 
 - id: francina
   nom: N'Aina
+  retrat: retrat-aina-neutre
   alies:
     - aina
     - sastressa
@@ -184,6 +188,7 @@
 
 - id: fornera
   nom: La fornera
+  retrat: retrat-fornera-neutre
   alies:
     - fornera
   descripcio: Una dona grossa i riallera amb farina fins als colzes. Ven coques a un diner.
@@ -194,6 +199,7 @@
 
 - id: sureda
   nom: En Bernat Sureda
+  retrat: retrat-sureda-neutre
   alies:
     - sureda
     - mercader
@@ -226,6 +232,7 @@
 
 - id: joana
   nom: Madò Joana
+  retrat: retrat-joana-neutre
   alies:
     - joana
     - vidua
@@ -293,6 +300,7 @@
 
 - id: margalida
   nom: Na Margalida
+  retrat: retrat-margalida-neutre
   alies:
     - margalida
     - pagesa
@@ -339,6 +347,7 @@
 
 - id: antoni
   nom: Fra Antoni
+  retrat: retrat-antoni-neutre
   alies:
     - antoni
     - monjo
@@ -379,6 +388,7 @@
 
 - id: caterina
   nom: Sor Caterina
+  retrat: retrat-caterina-neutre
   alies:
     - caterina
     - monja
@@ -428,6 +438,7 @@
 
 - id: guillem
   nom: En Guillem
+  retrat: retrat-guillem-neutre
   alies:
     - guillem
     - aprenent
@@ -481,6 +492,7 @@
 
 - id: guarda
   nom: El guarda
+  retrat: retrat-guarda-neutre
   alies:
     - guarda
     - guardes
@@ -497,6 +509,7 @@
 
 - id: guaita
   nom: El guaita
+  retrat: retrat-guaita-neutre
   alies:
     - guaita
     - soldat
@@ -516,6 +529,7 @@
 
 - id: canonge
   nom: Un canonge
+  retrat: retrat-canonge-neutre
   alies:
     - canonge
     - escola

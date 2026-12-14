@@ -50,20 +50,20 @@ Tots els personatges són de ficció (natura: versemblant). Els noms i els ofici
 
 | id | Nom | Lloc | Retrat | Descripció | Temes de conversa |
 |---|---|---|---|---|---|
-| `mare` | Sa mare | `ca_nostra` | — | Ta mare: mans aspres, ulls vius i una cançó sempre a mitges. | — |
-| `llorenc` | En Tomeu | `taller` | fuster | Un fuster jove, amb gorra de llana i una post sempre davall el braç. Les rondalles les va aprendre del seu padrí, que era fuster de bigues. | fameliars, rondalles, bellver |
-| `miquel` | En Miquel | `farga` | ferrer | Aprenent de ferrer, un any més gran que tu. Té els cabells socarrats i el riure fàcil. | ferro, festa |
-| `francina` | N'Aina | `mercat` | sastressa | La sastressa del mercat. Cus amb una agulla que sembla viva i ho sap tot de tothom. | paper, llana |
-| `fornera` | La fornera | `mercat` | — | Una dona grossa i riallera amb farina fins als colzes. Ven coques a un diner. | — |
-| `sureda` | En Bernat Sureda | `llotja` | mercader | Mercader de llana i paper, amb capell vermell i barba negra. Compta mentalment més aviat que tu respires. | llotja, comanda, nòlit |
-| `joana` | Madò Joana | `port` | vidua | Una vídua de mariner, petita i ferma. Sap cançons que ja ningú no canta. | sibil·la, pere, madò |
-| `margalida` | Na Margalida | `horts` | pagesa | Una pagesa jove, filla d'una possessió del pla. Glosa mentre cull cols i no perd mai una rima. | glosa, possessió, horabaixa |
-| `antoni` | Fra Antoni | `scriptori` | monjo | Monjo copista de La Real. Té la paciència d'una pedra i la mirada d'un falcó. | llull, lletres, impremta |
-| `caterina` | Sor Caterina | `santa_clara` | monja | Monja clarissa, mestra de novícies. Parla a poc a poc, i quan corregeix una lletra no aixeca mai la veu. | clara, lletres, llull |
-| `guillem` | En Guillem | `barri` | aprenent | Aprenent del notari: sap de lletra i ho fa saber. Té els dits negres de tinta i un somriure de desafiament. | estudi, notari |
-| `guarda` | El guarda | `almudaina` | — | Un soldat amb gorra de ferro i llança. | — |
-| `guaita` | El guaita | `bellver` | — | Un soldat vell que vigila la mar des de la murada del castell. | vents |
-| `canonge` | Un canonge | `seu_int` | — | Un canonge de La Seu, amb sobrepellís blanc i cara de cansament. | sibil·la |
+| `mare` | Sa mare | `ca_nostra` | `retrat-mare-neutre` | Ta mare: mans aspres, ulls vius i una cançó sempre a mitges. | — |
+| `llorenc` | En Tomeu | `taller` | `retrat-tomeu-neutre` | Un fuster jove, amb gorra de llana i una post sempre davall el braç. Les rondalles les va aprendre del seu padrí, que era fuster de bigues. | fameliars, rondalles, bellver |
+| `miquel` | En Miquel | `farga` | `retrat-miquel-neutre` | Aprenent de ferrer, un any més gran que tu. Té els cabells socarrats i el riure fàcil. | ferro, festa |
+| `francina` | N'Aina | `mercat` | `retrat-aina-neutre` | La sastressa del mercat. Cus amb una agulla que sembla viva i ho sap tot de tothom. | paper, llana |
+| `fornera` | La fornera | `mercat` | `retrat-fornera-neutre` | Una dona grossa i riallera amb farina fins als colzes. Ven coques a un diner. | — |
+| `sureda` | En Bernat Sureda | `llotja` | `retrat-sureda-neutre` | Mercader de llana i paper, amb capell vermell i barba negra. Compta mentalment més aviat que tu respires. | llotja, comanda, nòlit |
+| `joana` | Madò Joana | `port` | `retrat-joana-neutre` | Una vídua de mariner, petita i ferma. Sap cançons que ja ningú no canta. | sibil·la, pere, madò |
+| `margalida` | Na Margalida | `horts` | `retrat-margalida-neutre` | Una pagesa jove, filla d'una possessió del pla. Glosa mentre cull cols i no perd mai una rima. | glosa, possessió, horabaixa |
+| `antoni` | Fra Antoni | `scriptori` | `retrat-antoni-neutre` | Monjo copista de La Real. Té la paciència d'una pedra i la mirada d'un falcó. | llull, lletres, impremta |
+| `caterina` | Sor Caterina | `santa_clara` | `retrat-caterina-neutre` | Monja clarissa, mestra de novícies. Parla a poc a poc, i quan corregeix una lletra no aixeca mai la veu. | clara, lletres, llull |
+| `guillem` | En Guillem | `barri` | `retrat-guillem-neutre` | Aprenent del notari: sap de lletra i ho fa saber. Té els dits negres de tinta i un somriure de desafiament. | estudi, notari |
+| `guarda` | El guarda | `almudaina` | `retrat-guarda-neutre` | Un soldat amb gorra de ferro i llança. | — |
+| `guaita` | El guaita | `bellver` | `retrat-guaita-neutre` | Un soldat vell que vigila la mar des de la murada del castell. | vents |
+| `canonge` | Un canonge | `seu_int` | `retrat-canonge-neutre` | Un canonge de La Seu, amb sobrepellís blanc i cara de cansament. | sibil·la |
 
 Atenció: alguns `id` interns no coincideixen amb el nom actual perquè els personatges es van rebatejar (`llorenc` = En Tomeu, `francina` = N'Aina, `sureda` = En Bernat Sureda, `guillem` = l'aprenent del notari). Si es renomenen els `id`, s'ha de fer a tot arreu alhora i amb una decisió registrada.
 

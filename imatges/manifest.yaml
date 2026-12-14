@@ -44,74 +44,75 @@
   estat: cal-regenerar
   notes: Mostra un mercat de peix; la Llotja era casa de contractació.
 # Retrats (14-12-2026). El fitxer porta el nom visible; «us» diu l'id del personatge (D20: aina = francina, tomeu = llorenc).
-# Segona versió (4:5, 895 × 1120). En «notes», el veredicte proposat pel revisor de rigor; l'estat l'aprova l'autor.
+# Segona versió (4:5, 895 × 1120). En «notes», el veredicte proposat pel revisor de rigor.
+# Validades per l'autor el 14-12-2026: aprovades totes, s'usen tal com són.
 - fitxer: retrat-mare-neutre.jpg
   us: [mare]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada-amb-reserves. Còfia, gipó i mantell de llana, versemblants, i boca de cançó com diu el cànon. Encara sembla massa gran (més de 50 anys) per a la mare d'un infant d'11, i s'assembla a la fornera. Dubte de disseny, no anacronisme."
 - fitxer: retrat-tomeu-neutre.jpg
   us: [llorenc]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Gorra de llana i post de fusta, com diu el cànon; ja es distingeix d'En Miquel. Dubte lleu: el regle de la cintura té graduació fina."
 - fitxer: retrat-miquel-neutre.jpg
   us: [miquel]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Ara aparenta uns 12 anys. Davantal de cuir, martell, sutge i riure fàcil."
 - fitxer: retrat-aina-neutre.jpg
   us: [francina]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Dona de mitjana edat, ben diferent de Na Margalida. Agulla, tisores, davantal i gonella cordada, versemblants."
 - fitxer: retrat-fornera-neutre.jpg
   us: [fornera]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Grossa i riallera, amb farina als braços i un cove de coques. S'assembla una mica a la mare."
 - fitxer: retrat-sureda-neutre.jpg
   us: [sureda]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Capell vermell tou, gramalla blava amb botons, barba negra i rotlle de paper. VERIFICAR: barba en un mercader de 1498 (la moda era anar afaitat); «capell» o «bonet» (lèxic)."
 - fitxer: retrat-joana-neutre.jpg
   us: [joana]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada-amb-reserves. Mantell i vel negres de vídua i creu de fusta, versemblants. Aparenta 65-70 anys i té un fill de 20: convindria que en semblàs uns 50-55 (dubte de disseny)."
 - fitxer: retrat-margalida-neutre.jpg
   us: [margalida]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Pagesa jove i pigada amb còfia i un cove de cols, coherent amb el desembre."
 - fitxer: retrat-antoni-neutre.jpg
   us: [antoni]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Cinyell de cuir, hàbit blanc, escapulari negre, ploma i tinter de banya: correcte per a un copista cistercenc. La tonsura sembla més calvície que corona."
 - fitxer: retrat-caterina-neutre.jpg
   us: [caterina]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. La cara queda entre els barrots i l'objecte es llegeix com una tauleta de cera. Hàbit bru amb cordó, toca blanca i vel negre de clarissa."
 - fitxer: retrat-guillem-neutre.jpg
   us: [guillem]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada-amb-reserves. Dits de tinta, fulls, bonet negre i somriure de desafiament. Encara aparenta uns 20 anys per ser rival d'un infant d'11 (el cànon no fixa la seva edat; dubte de disseny)."
 - fitxer: retrat-guarda-neutre.jpg
   us: [guarda]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Capell de ferro d'ala ampla, cuirassa reblada sobre jac encoixinat i llança, compatibles amb 1480-1500."
 - fitxer: retrat-guaita-neutre.jpg
   us: [guaita]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada. Soldat vell amb cervellera, gambeson, capa i llança amb aletes, versemblant."
 - fitxer: retrat-canonge-neutre.jpg
   us: [canonge]
   mida: [895, 1120]
-  estat: pendent
+  estat: aprovada
   notes: "Proposta: aprovada-amb-reserves. Ja no hi ha coll romà: almussa de pells sobre el sobrepellís i un llibre. VERIFICAR el color de l'almussa dels canonges de Mallorca. La cara s'assembla massa a la de Fra Antoni."

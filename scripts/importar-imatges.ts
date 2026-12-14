@@ -1,6 +1,7 @@
 /* npm run imatges — publica a public/img les imatges de imatges/brut que el manifest permet.
    · Cap imatge «pendent» no es publica (les «cal-regenerar» sí, provisionalment).
    · Escenes i mapa: WebP a la mida original (no s'amplien: són píxel art).
+   · Retrats: WebP de 640 × 800 (docs/pla-desenvolupament.md, «Flux d'imatges»).
    · Sales sense escena: retall 4:3 del mapa centrat a la seva posició (retall-<sala>.webp), com feia el prototip.
    · Esborra de public/img tot el que no hagi generat aquest script. */
 import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
@@ -15,6 +16,7 @@ const SORTIDA = join(ARREL, 'public/img');
 const MAPA = 'mapa-ciutat.jpg';
 const RETALL: [number, number] = [320, 240];
 const QUALITAT = 86;
+const RETRAT: [number, number] = [640, 800];
 
 const manifest = llegeixManifest();
 const r = carregaContingut(llegeixFitxersContingut());
@@ -30,7 +32,9 @@ for (const m of manifest) {
   const origen = join(BRUT, m.fitxer);
   if (!existsSync(origen)) { console.error(`  ✗ ${m.fitxer}: no és a imatges/brut`); process.exitCode = 1; continue; }
   const desti = `${tija(m.fitxer)}.webp`;
-  const info = await sharp(origen).webp({ quality: QUALITAT }).toFile(join(SORTIDA, desti));
+  let img = sharp(origen);
+  if (m.fitxer.startsWith('retrat-')) img = img.resize(RETRAT[0], RETRAT[1], { fit: 'cover' });
+  const info = await img.webp({ quality: QUALITAT }).toFile(join(SORTIDA, desti));
   generats.add(desti);
   console.log(`  ✓ ${desti} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} kB${m.estat === 'aprovada' ? '' : ', ' + m.estat})`);
 }
