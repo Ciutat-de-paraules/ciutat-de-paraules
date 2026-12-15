@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Texturina:opsz,wght@12..72,500;12..72,700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CRD9GhLS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1vguSSFH.css">
+</head>
+<body>
+<!-- Els rètols els posa src/ui/main.ts des de contingut/comu/interficie.yaml (data-t, data-t-alt, data-t-aria, data-t-title). -->
+<header class="hero"><img src="img/mapa-ciutat.webp" data-t-alt="hero_alt" alt=""><div class="plate"><h1 class="gt" id="titol"></h1><p id="subtitol"></p></div></header>
+
+<main class="wrap">
+<section class="term" data-t-aria="partida">
+<div class="barra" data-t-aria="barra">
+<div class="tria" role="group" data-t-aria="mode_titol"><button type="button" data-mode="assistit" data-t="mode_assistit"></button><button type="button" data-mode="ordres" data-t="mode_ordres"></button></div>
+<div class="tria" role="group" data-t-aria="tema_titol"><button type="button" data-tema="light" data-t="tema_clar"></button><button type="button" data-tema="dark" data-t="tema_fosc"></button><button type="button" data-tema="auto" data-t="tema_auto"></button></div>
+<details class="menu" id="menu"><summary data-t="partida_menu"></summary><div class="menu-cos" id="menu-partida"></div></details>
+</div>
+<div id="out" role="log" aria-live="polite"></div>
+<form class="inrow" id="f"><label for="cmd" aria-hidden="true">¶</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" data-t-aria="ordre"><button class="go" type="submit" data-t="envia"></button></form>
+<div class="comptador" id="comptador" hidden><span id="comptador-n" aria-live="polite" aria-atomic="true"></span><span id="comptador-esc" aria-hidden="true"></span></div>
+<div class="quick" id="quick"></div>
+</section>
+
+<aside class="side" data-t-aria="marge">
+<div class="card c-por"><div class="por" id="por"><img id="pimg" alt=""><div class="cap-retrat" id="pcap" aria-hidden="true"></div><div class="nm" id="pnm"></div></div></div>
+<div class="card"><p class="lbl" data-t="mapa"></p><div class="mini" id="mini" data-c="mapa" data-t-title="mapa_obre"><img src="img/mapa-ciutat.webp" data-t-alt="mapa" alt=""><b id="dot"></b></div></div>
+<div class="card"><p class="lbl" data-t="personatge"></p><div id="who" class="who q">—</div></div>
+<div class="card"><p class="lbl" id="place" data-t="lloc"></p><div class="q" id="time"></div><div class="pad" id="pad"></div></div>
+</aside>
+</main>
+
+<div id="mapdlg" class="dlg" hidden role="dialog" aria-modal="true" data-t-aria="mapa">
+<div class="dlgbox"><div class="dlghead"><p class="lbl" data-t="mapa_dialeg"></p><button type="button" id="mapclose" data-t="mapa_tanca"></button></div>
+<div class="bigmap"><img src="img/mapa-ciutat.webp" data-t-alt="mapa_imatge" alt=""><div id="pins"></div></div>
+<div class="legend" id="legend" data-t-aria="mapa_llocs"></div>
+<p class="q ajuda-mapa" data-t="mapa_ajuda"></p></div></div>
+
+<!-- Arbre de talents (F3b): l'obre l'ordre «talents» en mode assistit. Els nodes i la fitxa els dibuixa main.ts. -->
+<div id="taldlg" class="dlg" hidden role="dialog" aria-modal="true" data-t-aria="talents_dialeg">
+<div class="dlgbox talbox"><div class="dlghead"><p class="lbl" data-t="talents_dialeg"></p><p class="talpunts" id="talpunts"></p><button type="button" id="talclose" data-t="talents_tanca"></button></div>
+<div class="pestanyes" id="talpest" role="group" data-t-aria="talents_branques"></div>
+<div class="arbre" id="arbre"></div>
+<div class="glossa" id="glossa" aria-live="polite"></div>
+<p class="q ajuda-mapa" data-t="talents_ajuda"></p></div></div>
+
+</body>
+</html>
