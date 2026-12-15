@@ -1,0 +1,165 @@
+# Partida automàtica de l'especialista en talents (F3b): explora gairebé tot, posa els quatre punts
+# al camí de Cancelleria i arriba al rang IV abans de la Sibil·la. Escriu una crònica (can3) i fa un
+# encàrrec d'escrivà (can4, missió opcional qe2). «npm run partida» la juga i en comprova el final.
+# No la fa servir la prova diferencial: el prototip no té els rangs IV i V.
+capitol: capitol-0
+llavor: 11
+ordres:
+  - Pere
+  - al·lot
+  - 1
+  # Ca vostra
+  - examina foc
+  - examina obrador
+  - examina finestra
+  - parla mare
+  # Carrer de la Farga i mercat (q1)
+  - s
+  - examina enclusa
+  - examina fornal
+  - examina ferradures
+  - s
+  - examina parades
+  - dona fardell a aina
+  - pregunta aina sobre paper
+  # Taller d'en Tomeu (q2)
+  - vés a ca vostra
+  - e
+  - examina banc
+  - examina encenalls
+  - parla tomeu
+  - pregunta tomeu sobre fameliars
+  - pregunta tomeu sobre rondalles
+  - pregunta tomeu sobre bellver
+  - escriu rondalla
+  - Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+  - Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
+  - El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
+  - Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
+  - fi
+  # Nivell II: Cancelleria, i la Mirada a VI per veure els detalls amagats.
+  - aprèn can1
+  - millora mirada
+  - examina caixa
+  # Horts (q3), camí de La Real i scriptorium
+  - vés a horts
+  - examina sinia
+  - examina possessio
+  - parla margalida
+  - pregunta margalida sobre glosa
+  - pregunta margalida sobre possessió
+  - pregunta margalida sobre horabaixa
+  - escriu glosa
+  - Ja veig que tens bona oïda
+  - i lligues bé sa cançó;
+  - torna quan vulguis, infant,
+  - que glosarem tu i jo.
+  - n
+  - examina creu
+  - n
+  - examina claustre
+  - dins
+  - examina pergamins
+  - examina faristol
+  - parla antoni
+  - pregunta antoni sobre llull
+  - pregunta antoni sobre lletres
+  - pregunta antoni sobre impremta
+  # Farga (qj)
+  - vés a la farga
+  - parla miquel
+  - pregunta miquel sobre ferro
+  - pregunta miquel sobre festa
+  - escriu glosa
+  - Ja veig que tens bona oïda
+  - i lligues bé sa cançó;
+  - el ferro bat el ferrer,
+  - que glosarem tu i jo.
+  - aprèn can2
+  # Barri Mercantil (qt), la Llotja, el Moll
+  - vés al barri mercantil
+  - examina notaria
+  - examina magatzem
+  - parla guillem
+  - pregunta guillem sobre estudi
+  - pregunta guillem sobre notari
+  - respon un llibre
+  - o
+  - examina columnes
+  - examina angel
+  - parla sureda
+  - pregunta sureda sobre llotja
+  - pregunta sureda sobre comanda
+  - pregunta sureda sobre nòlit
+  - s
+  - examina llauts
+  - examina galera
+  - examina torre
+  - pregunta joana sobre pere
+  - pregunta joana sobre madò
+  # Porta de Santa Caterina i Bellver, de dia (de nit, les portes de la muralla són tancades)
+  - vés a la porta de santa caterina
+  - examina muralla
+  - o
+  - examina pins
+  - amunt
+  - examina torre
+  - examina badia
+  - parla guaita
+  - pregunta guaita sobre vents
+  # Davant La Seu, l'Almudaina i Santa Clara (q4)
+  - vés a la seu
+  - examina portal
+  - examina bastides
+  - examina mar
+  - o
+  - examina torre
+  - examina guardes
+  - vés a santa clara
+  - examina reixa
+  - examina torn
+  - examina retaule
+  - parla caterina
+  - pregunta caterina sobre clara
+  - pregunta caterina sobre lletres
+  - copia
+  - En tristícia e en llanguiment estava un home en estranya terra.
+  # Nivell IV: la crònica (can3), en un dels dos fulls que dona Sor Caterina.
+  - aprèn can3
+  - escriu crònica
+  - En l'any de la Nativitat de Nostre Senyor MCCCCXCVIII, a XXI de desembre, jo era a la plaça del mercat de Ciutat.
+  - Primer vaig veure arribar els pagesos amb les mules carregades de cols i de llenya, i la fornera cridava que les coques eren calentes.
+  - Després va passar un mercader de la Llotja amb capell vermell, i tothom li feia lloc.
+  - Llavors van tocar les campanes de La Seu, perquè era hora de Tèrcia.
+  - Aquell dia vaig sentir dir que una galera tornava de Nàpols, i a la fi la gent se n'anà al moll a veure-la. Jo hi era i ho vaig veure tot.
+  - fi
+  # Madò Joana (q5): en acabar, comença la nit de Nadal (q6).
+  - vés al moll
+  - parla joana
+  - pregunta joana sobre sibil·la
+  - escriu carta
+  - Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
+  - Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
+  - Déu vos guard, fill meu. Vostra mare.
+  - Escrita a Ciutat de Mallorca, a XXI de desembre.
+  - fi
+  - dona carta a joana
+  # Nivell V abans de la Sibil·la: rang IV de Cancelleria i un encàrrec d'escrivà (el paper el posa el client).
+  - aprèn can4
+  - talents escrivà de plaça
+  - vés a la farga
+  - parla miquel
+  - escriu carta
+  - Honrat carboner, mestre Jordi, ferrer de Ciutat, vos fa saber que fa dies que no ens arriba carbó i que la fornal de la farga ja quasi no crema.
+  - Vos prega que en dugueu quatre sacs abans de Nadal, que hi ha molta feina de ferradures i de reixes, i que vos pagarà com sempre.
+  - Déu vos guard. Escrita a Ciutat de Mallorca, a XXIV de desembre.
+  - fi
+  # q6 · La nit de la Sibil·la
+  - vés a la seu
+  - entra
+  - talents
+  - obres
+final:
+  missions: { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 2, qj: 2, qt: 2, qe2: 2 }
+  sala: seu_int
+  talents: [can1, can2, can3, can4]

@@ -148,3 +148,93 @@
       - saber: 40
     error:
       - diu: "{pnj:guillem} riu: «No! Pensa-hi més.»"
+
+# --- Missions opcionals que obren els talents (F3b). No compten per acabar el capítol. ---
+# Encàrrecs d'escrivà (talent can4): el client hi posa el paper i paga. Comencen al diàleg del personatge (pnj.yaml).
+
+# PROPOSTA (F3b): nom, objectiu i rèpliques.
+- id: qe1
+  nom: Una carta per a la llana
+  objectiu: Escriu la carta de N'Aina per demanar llana a un paraire de la part forana, al mercat (escriu carta).
+  natura: versemblant
+  opcional: true
+  escriptura:
+    genere: carta
+    sala: mercat
+    requisit: [llana]
+    paper_del_client: true
+    exit:
+      - diu: "{pnj:francina} se fa llegir la carta dues vegades i assenteix. «Ben dita i ben escrita. Té, dos diners, com t'havia dit.»"
+      - diners: 2
+      - completa: qe1
+      - saber: { base: 40, qualitat: 0.4, talents: true }
+    fracas:
+      - diu: "{pnj:francina}: «Així no l'enviaré pas. Que hi surti sa llana, i que sigui una carta com toca: salutació, comiat i data.»"
+
+# PROPOSTA (F3b): nom, objectiu i rèpliques.
+- id: qe2
+  nom: Una carta per al carboner
+  objectiu: Escriu la carta de mestre Jordi per al carboner de la serra, a la farga (escriu carta).
+  natura: versemblant
+  opcional: true
+  escriptura:
+    genere: carta
+    sala: farga
+    requisit: [carbo]
+    paper_del_client: true
+    exit:
+      - diu: "{pnj:miquel} l'agafa amb els dits negres de sutge. «Mestre Jordi dirà que l'he escrita jo! Té, un diner.»"
+      - diners: 1
+      - completa: qe2
+      - saber: { base: 40, qualitat: 0.4, talents: true }
+    fracas:
+      - diu: "{pnj:miquel}: «Mestre Jordi no l'entendria. Que hi surti es carbó, i fes-la com una carta de veres.»"
+
+# PROPOSTA (F3b): nom, objectiu i rèpliques.
+- id: qe3
+  nom: Una carta per les posts
+  objectiu: Escriu la carta d'en Tomeu per a un mestre d'aixa del Moll que li deu unes posts, al taller (escriu carta).
+  natura: versemblant
+  opcional: true
+  escriptura:
+    genere: carta
+    sala: taller
+    requisit: [posts, post, fusta]
+    paper_del_client: true
+    exit:
+      - diu: "{pnj:llorenc}: «Ara sí que me les durà! Té, un diner, i gràcies.»"
+      - diners: 1
+      - completa: qe3
+      - saber: { base: 40, qualitat: 0.4, talents: true }
+    fracas:
+      - diu: "{pnj:llorenc}: «Me l'has llegida i no hi surten ses posts. Torna-hi.»"
+
+# Desafiament de gloses (talent glo4). Comença al diàleg de Na Margalida (pnj.yaml).
+# PROPOSTA (F3b): nom, objectiu, glosa de resposta i rèpliques. VERIFICAR (filòlegs): les dues quartetes de Na Margalida.
+- id: qd1
+  nom: El desafiament de Na Margalida
+  objectiu: "Respon la glosa de Na Margalida, als horts: el 2n i el 4t vers han de rimar amb el seu darrer vers, i cap vers no pot quedar coix (escriu glosa)."
+  natura: versemblant
+  font: Gloses originals del joc.
+  opcional: true
+  escriptura:
+    genere: glosa
+    sala: horts
+    mestre: margalida
+    rima_obligada:
+      versos: [2, 4]
+      amb: ara respon-me sa resta.
+    sense_deixar: true
+    exit:
+      - diu:
+          - "{pnj:margalida} pica de mans i et respon:"
+          - vers: |-
+              Bona glosa i ben tirada,
+              sa rima l'has agafada;
+              quan vinguin festes majors
+              farem gloses de vetlada.
+      - completa: qd1
+      - saber: { base: 80, qualitat: 0.5, talents: true }
+    fracas:
+      - diu: "{pnj:margalida} fa que no amb el cap: «Sa rima te l'he donada i l'has deixada caure. Torna-hi quan vulguis.»"
+      - saber: 10

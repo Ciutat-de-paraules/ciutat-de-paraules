@@ -96,3 +96,25 @@ comptador: "Vers {vers} de {de} · {sillabes} de {objectiu} síl·labes"
 duus: "Duus: {objectes}"
 # PROPOSTA
 duus_res: "Duus: res"
+
+# Arbre de talents (F3b): diàleg del mode assistit.
+# PROPOSTA
+talents_dialeg: Arbre de talents
+# PROPOSTA
+talents_tanca: Tanca
+# PROPOSTA
+talents_punts: "Punts per gastar: {punts}"
+# PROPOSTA
+talents_ajuda: Clica un talent per veure què fa i què cal per aprendre'l.
+# PROPOSTA
+talents_branques: Branques
+# PROPOSTA
+talent_aria: "{cami}, rang {rang}, {nom}: {estat}"
+# PROPOSTA
+talent_estat_apres: après
+# PROPOSTA
+talent_estat_disponible: el pots aprendre
+# PROPOSTA
+talent_estat_bloquejat: encara no
+# PROPOSTA
+talents_aprendre: Aprèn-lo

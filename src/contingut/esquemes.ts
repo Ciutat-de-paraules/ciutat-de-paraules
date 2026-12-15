@@ -27,7 +27,9 @@ const CondicioSimple = z.strictObject({
   missions_completes: z.array(Id).min(1).optional(),
   qualitat_minima: z.number().optional(),
   fidelitat_minima: z.number().optional(),
-  text_conte: z.array(z.string().min(1)).min(1).optional()
+  text_conte: z.array(z.string().min(1)).min(1).optional(),
+  /** El jugador té aquest talent. */
+  talent: Id.optional()
 }).superRefine((c, ctx) => {
   if (Object.keys(c).length === 0) ctx.addIssue({ code: 'custom', message: 'condició buida' });
   const estats = [c.estat, c.estat_menor, c.estat_minim].filter((x) => x !== undefined).length;
@@ -152,15 +154,25 @@ export const Pnj = z.strictObject({
   ...Comu,
   dialeg: z.array(ReglaDialeg).optional(),
   temes: z.record(z.string(), Tema).optional(),
-  rep: z.record(Id, z.array(Efecte).min(1)).optional()
+  rep: z.record(Id, z.array(Efecte).min(1)).optional(),
+  /** Escolta les obres que el jugador li torna a contar (ordre «conta», talent amb efecte «contar»). */
+  escolta: z.boolean().optional()
 });
 
 export const Missio = z.strictObject({
   id: Id, nom: Text, objectiu: Text, ...Comu,
+  /** No cal per acabar el capítol (p. ex. les que obre un talent). */
+  opcional: z.boolean().optional(),
   escriptura: z.strictObject({
     genere: Id, sala: Id.optional(), requisit: z.array(z.string().min(1)).optional(),
     /** PNJ que explica el vers coix mentre es compon (escriptura assistida). */
     mestre: Id.optional(),
+    /** Qui encarrega l'obra hi posa el paper: un gènere escrit no en gasta. */
+    paper_del_client: z.boolean().optional(),
+    /** Aquests versos han de rimar amb aquest vers donat (desafiament de gloses). */
+    rima_obligada: z.strictObject({ versos: z.array(z.number().int().min(1)).min(1), amb: Text }).optional(),
+    /** Si el jugador deixa un vers coix, l'obra no compta per a la missió. */
+    sense_deixar: z.boolean().optional(),
     exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1)
   }).optional(),
   copia: z.strictObject({
@@ -183,7 +195,21 @@ export const Talent = z.strictObject({
     estadistica: z.record(Id, z.number().int()).optional(),
     desbloqueja: Id.optional(),
     rima_assonant_plena: z.array(Id).optional(),
-    cost_vers: z.number().int().optional()
+    cost_vers: z.number().int().optional(),
+    /** Multiplicador de qualitat per a tots els gèneres d'un tipus («tota la prosa», «tot el vers»). */
+    qualitat_tipus: z.partialRecord(z.enum(['vers', 'prosa']), z.number()).optional(),
+    /** Ànim que costa escriure aquests gèneres. */
+    cost: z.record(Id, z.number().int().min(0)).optional(),
+    /** Multiplicador del saber de les obres lliures (fora de missió) d'aquests gèneres. */
+    saber_lliure: z.record(Id, z.number()).optional(),
+    /** En aquest tipus d'obra, compta aquesta estadística si és més alta que la del gènere. */
+    estadistica_alternativa: z.strictObject({ tipus: z.enum(['vers', 'prosa']), estadistica: Id }).optional(),
+    /** Aquests gèneres escrits passen a ser orals (sense lletra, ploma, tinter ni paper). */
+    oral: z.array(Id).min(1).optional(),
+    /** Ordre «conta»: les obres d'aquests gèneres que arriben a la qualitat mínima es poden tornar a contar. */
+    contar: z.strictObject({ generes: z.array(Id).min(1), qualitat_minima: z.number() }).optional(),
+    /** En acabar el capítol, es llegeix la millor obra d'aquest gènere que arribi a la qualitat mínima. */
+    cita_final: z.strictObject({ genere: Id, qualitat_minima: z.number() }).optional()
   }),
   ...Comu
 });
@@ -200,13 +226,19 @@ export const Criteri = z.strictObject({
   acaba: LlistaMots.optional(),
   mots: LlistaMots.optional(),
   patrons: LlistaMots.optional(),
+  /** Amb «conte» o «mots»: quants elements diferents de la llista hi han de ser (per defecte, 1). */
+  minim: z.number().int().min(1).optional(),
   paraules_minimes: z.number().int().optional(),
+  /** Amb «paraules_minimes»: el text no pot passar d'aquestes paraules (brevetat). */
+  paraules_maximes: z.number().int().optional(),
   parcial: z.strictObject({ paraules: z.number().int(), punts: z.number() }).optional(),
   nomes_si: Condicio.optional()
 }).superRefine((c, ctx) => {
   const n = ['comenca', 'conte', 'acaba', 'mots', 'patrons', 'paraules_minimes'].filter((k) => (c as Record<string, unknown>)[k] !== undefined).length;
   if (n !== 1) ctx.addIssue({ code: 'custom', message: 'cada criteri té una sola prova: comenca, conte, acaba, mots, patrons o paraules_minimes' });
   if (c.parcial && c.paraules_minimes === undefined) ctx.addIssue({ code: 'custom', message: '«parcial» només per a criteris de llargària' });
+  if (c.paraules_maximes !== undefined && c.paraules_minimes === undefined) ctx.addIssue({ code: 'custom', message: '«paraules_maximes» va amb «paraules_minimes»' });
+  if (c.minim !== undefined && !c.conte && !c.mots) ctx.addIssue({ code: 'custom', message: '«minim» només amb «conte» o «mots»' });
 });
 
 export const Genere = z.strictObject({
@@ -220,13 +252,15 @@ export const Genere = z.strictObject({
   versos: z.number().int().optional(),
   sillabes: z.number().int().optional(),
   rimes: z.array(z.tuple([z.number().int().min(1), z.number().int().min(1)])).optional(),
+  /** Els versos no han de rimar entre ells (estramps): es valora que cap parella de versos seguits rimi. */
+  sense_rima: z.boolean().optional(),
   materia: z.strictObject({ nom: Text, conte: LlistaMots, penalitzacio: z.number() }).optional(),
   criteris: z.array(Criteri).optional(),
   ...Comu
 }).superRefine((g, ctx) => {
   if (g.bloquejat) return;
   if (!g.estadistica || !g.norma) ctx.addIssue({ code: 'custom', message: 'un gènere jugable necessita «estadistica» i «norma»' });
-  if (g.tipus === 'vers' && (!g.versos || !g.sillabes || !g.rimes)) ctx.addIssue({ code: 'custom', message: 'un gènere de vers necessita versos, sillabes i rimes' });
+  if (g.tipus === 'vers' && (!g.versos || !g.sillabes || (!g.rimes === !g.sense_rima))) ctx.addIssue({ code: 'custom', message: 'un gènere de vers necessita versos, sillabes i, o bé rimes, o bé sense_rima' });
   if (g.tipus === 'prosa' && !g.criteris) ctx.addIssue({ code: 'custom', message: 'un gènere de prosa necessita criteris' });
 });
 

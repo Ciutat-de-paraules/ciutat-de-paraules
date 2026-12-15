@@ -8,7 +8,7 @@ import { type Linia, type Node, textPla } from '../../src/motor/sortida.ts';
 import { ordresFixes } from '../../src/ui/accions-fixes.ts';
 
 export type Pas = { clic: string | number } | { text: string | number };
-export interface GuioClics { capitol?: string; llavor: number; passos: Pas[]; final?: { missions?: Record<string, number>; sala?: string } }
+export interface GuioClics { capitol?: string; llavor: number; passos: Pas[]; final?: { missions?: Record<string, number>; sala?: string; talents?: string[] } }
 
 export function llegeixGuioClics(cami: string): GuioClics {
   return parse(readFileSync(cami, 'utf8')) as GuioClics;

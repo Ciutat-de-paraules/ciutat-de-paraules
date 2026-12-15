@@ -30,6 +30,8 @@ verbs:
   obres: [obres, escrits]
   llegir: [llegeix]
   respondre: [respon, resposta]
+  # PROPOSTA (F3b): tornar a contar una obra pròpia (talent «Rondalla que corre»).
+  contar: [conta, contar]
   comprar: [compra]
   menjar: [menja]
   esperar: [espera, esperar]

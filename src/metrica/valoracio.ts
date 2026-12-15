@@ -18,7 +18,10 @@ export interface CriteriProsa {
   acaba?: string[];
   mots?: string[];
   patrons?: string[];
+  /** Amb «conte» o «mots»: quants elements diferents hi han de ser. */
+  minim?: number;
   paraules_minimes?: number;
+  paraules_maximes?: number;
   parcial?: { paraules: number; punts: number };
 }
 
@@ -58,8 +61,9 @@ export interface Valorador {
   prosa(text: string, criteris: CriteriProsa[], aplica: (i: number) => boolean, regles?: ReglesProsa): ResultatProsa;
 }
 
-const te1 = (f: string, mots: string[]) =>
-  mots.some((x) => (' ' + f + ' ').indexOf(' ' + x + ' ') >= 0 || (x.indexOf(' ') > 0 && f.indexOf(x) >= 0));
+const teMot = (f: string, x: string) => (' ' + f + ' ').indexOf(' ' + x + ' ') >= 0 || (x.indexOf(' ') > 0 && f.indexOf(x) >= 0);
+/** Quants elements diferents de la llista hi ha al text. */
+const quants = (l: string[], hiEs: (x: string) => boolean) => new Set(l.filter(hiEs)).size;
 
 /** Un «mot» que no ho és: sense vocal, amb tres lletres iguals seguides o massa llarg. */
 function esAlgaravia(w: string): boolean {
@@ -104,17 +108,22 @@ function valoraProsa(text: string, criteris: CriteriProsa[], aplica: (i: number)
   const res = criteris.map((c, i) => {
     let ok = false, parcial = 0;
     if (c.comenca) ok = new RegExp('^' + alternativa(c.comenca)).test(f);
-    else if (c.conte) ok = new RegExp(alternativa(c.conte)).test(f);
+    else if (c.conte) ok = quants(c.conte, (x) => f.indexOf(x) >= 0) >= (c.minim ?? 1);
     else if (c.acaba) ok = new RegExp(alternativa(c.acaba)).test(finals);
-    else if (c.mots) ok = te1(f, c.mots);
+    else if (c.mots) ok = quants(c.mots, (x) => teMot(f, x)) >= (c.minim ?? 1);
     else if (c.patrons) ok = c.patrons.some((p) => new RegExp(p).test(f));
-    else if (c.paraules_minimes !== undefined) { ok = nw >= c.paraules_minimes; parcial = c.parcial && nw >= c.parcial.paraules ? c.parcial.punts : 0; }
+    else if (c.paraules_minimes !== undefined) {
+      ok = nw >= c.paraules_minimes && (c.paraules_maximes === undefined || nw <= c.paraules_maximes);
+      parcial = c.parcial && nw >= c.parcial.paraules ? c.parcial.punts : 0;
+    }
     if (!aplica(i)) ok = true;
-    return { ok, punts: ok ? c.punts : parcial, llarg: c.paraules_minimes !== undefined };
+    // Massa curt: no arriba al mínim ni al parcial (un text massa llarg per a la brevetat no ho és).
+    const curt = c.paraules_minimes !== undefined && nw < c.paraules_minimes && !parcial;
+    return { ok, punts: ok ? c.punts : parcial, llarg: c.paraules_minimes !== undefined, curt };
   });
   let score = res.reduce((s, r) => s + r.punts, 0);
   const llarg = res.find((r) => r.llarg);
-  const massaCurta = !!llarg && !llarg.ok && !llarg.punts;
+  const massaCurta = !!llarg && !llarg.ok && llarg.curt;
   if (massaCurta) score *= 0.6;
   score *= coh.factor;
   return { criteris: res.map(({ ok, punts }) => ({ ok, punts })), paraules: nw, massaCurta, coherencia: { factor: coh.factor, motius: coh.motius }, score };

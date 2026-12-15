@@ -1,12 +1,17 @@
 /* npm run captures — obre el joc amb Chromium, el juga uns quants passos clicant (mode assistit) i desa captures
    a proves/captures/ (escriptori, mòbil de 390 px i de 360 px; tema clar i fosc). Falla si hi ha errors a la consola,
    imatges que no carreguen, desbordament horitzontal, botons d'acció de menys de 44 px o un clic que no troba el botó.
+   Per a l'arbre de talents (F3b) carrega la partida de l'especialista (proves/partides-talents) amb dos punts per gastar.
    Chromium: $CHROMIUM o /usr/bin/chromium. */
 import { mkdirSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { chromium, type Page } from 'playwright-core';
 import { createServer } from 'vite';
-import { ARREL } from './llegeix-contingut.ts';
+import { carregaContingut } from '../src/contingut/carrega.ts';
+import { Motor } from '../src/motor/motor.ts';
+import { generadorAleatori } from '../proves/suport/aleatori.ts';
+import { llegeixGuio } from '../proves/suport/compara.ts';
+import { ARREL, llegeixFitxersContingut } from './llegeix-contingut.ts';
 
 const DIR = join(ARREL, 'proves/captures');
 const MIDES = { escriptori: { width: 1366, height: 900 }, mobil: { width: 390, height: 844 }, mobil360: { width: 360, height: 780 } };
@@ -22,6 +27,20 @@ async function anarAmbMapa(p: Page, lloc: string) {
   await p.waitForSelector('#mapdlg[hidden]', { state: 'attached' });
 }
 
+/** Partida desada de l'especialista en talents del pròleg, amb dos punts de talent per gastar. */
+function partidaAmbPunts(): string {
+  const C = carregaContingut(llegeixFitxersContingut(), 'capitol-0').contingut!;
+  const guio = llegeixGuio(join(ARREL, 'proves/partides-talents/capitol-0.yaml'));
+  let desat = '';
+  const motor = new Motor(C, { aleatori: generadorAleatori(guio.llavor), magatzem: { llegeix: () => null, escriu: (d) => { desat = d; }, esborra: () => {} } });
+  motor.inicia();
+  for (const o of guio.ordres) motor.ordre(String(o));
+  const S = JSON.parse(desat);
+  S.puntsTalent = 2;
+  return JSON.stringify(S);
+}
+const PARTIDA_TALENTS = partidaAmbPunts();
+
 /** Passos: el nom l'escriu el jugador (D09); tota la resta és amb clics. */
 const PASSOS: { nom: string; fes?: (p: Page) => Promise<void>; pagina?: boolean }[] = [
   { nom: '01-inici', pagina: true },
@@ -34,7 +53,20 @@ const PASSOS: { nom: string; fes?: (p: Page) => Promise<void>; pagina?: boolean 
   // Escriptura assistida (F3): el vers coix l'explica Na Margalida, i el comptador segueix el vers que s'escriu.
   { nom: '07b-vers-coix', fes: async (p) => { await p.fill('#cmd', 'Infant que véns de la Ciutat de Mallorca'); await p.press('#cmd', 'Enter'); await p.type('#cmd', 'Infant que véns de Ciutat'); } },
   { nom: '08-fitxa', fes: async (p) => { await accio(p, 'cancel·la'); await p.click('#quick [data-c="fitxa"]'); } },
-  { nom: '09-mode-ordres', fes: async (p) => { await p.click('[data-mode="ordres"]'); await p.fill('#cmd', 'mira'); await p.press('#cmd', 'Enter'); } }
+  { nom: '09-mode-ordres', fes: async (p) => { await p.click('[data-mode="ordres"]'); await p.fill('#cmd', 'mira'); await p.press('#cmd', 'Enter'); } },
+  // Arbre de talents (F3b): en mode assistit, «talents» obre el diàleg; un node en mostra la fitxa i «Aprèn-lo» l'aprèn.
+  { nom: '10-arbre', fes: async (p) => {
+    await p.evaluate((d) => { localStorage.setItem('ciutat-de-paraules/partida-v1', d); localStorage.setItem('ciutat-de-paraules/mode', 'assistit'); }, PARTIDA_TALENTS);
+    await p.reload({ waitUntil: 'networkidle' });
+    await p.fill('#cmd', 'talents'); await p.press('#cmd', 'Enter');
+    await p.waitForSelector('#taldlg:not([hidden])');
+  } },
+  { nom: '11-arbre-fitxa', fes: (p) => p.locator('#arbre .node.disponible:visible').first().click({ timeout: 3000 }) },
+  { nom: '12-arbre-apres', fes: async (p) => { await p.click('#glossa .aprendre', { timeout: 3000 }); await p.click('#arbre .node.apres:visible >> nth=-1', { timeout: 3000 }); } },
+  { nom: '13-arbre-vers', fes: async (p) => {
+    // A pantalla estreta es canvia de branca amb les pestanyes; a l'escriptori es veuen les dues pàgines.
+    if (await p.locator('#talpest button:visible').count()) await p.locator('#talpest button').last().click();
+  } }
 ];
 
 rmSync(DIR, { recursive: true, force: true });
@@ -65,7 +97,7 @@ try {
       for (const s of trencades) problemes.push(`${mida} ${pas.nom}: imatge trencada ${s}`);
       const desborda = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       if (desborda) problemes.push(`${mida} ${pas.nom}: desbordament horitzontal`);
-      const petits = await p.evaluate(() => [...document.querySelectorAll<HTMLElement>('#accions-viu button, .barra button, .barra summary')]
+      const petits = await p.evaluate(() => [...document.querySelectorAll<HTMLElement>('#accions-viu button, .barra button, .barra summary, #taldlg button')]
         .filter((b) => { const h = b.getBoundingClientRect().height; return b.offsetParent !== null && h > 0 && h < 44; }).map((b) => b.textContent));
       for (const b of petits) problemes.push(`${mida} ${pas.nom}: botó de menys de 44 px «${b}»`);
       const fitxer = join(DIR, `${mida}-${pas.nom}.png`);

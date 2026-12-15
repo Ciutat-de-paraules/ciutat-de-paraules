@@ -17,6 +17,8 @@
     - mare
     - mama
   descripcio: "Ta mare: mans aspres, ulls vius i una cançó sempre a mitges."
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - si:
@@ -65,6 +67,8 @@
     - fuster
   descripcio: Un fuster jove, amb gorra de llana i una post sempre davall el braç. Les rondalles
     les va aprendre del seu padrí, que era fuster de bigues.
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - si:
@@ -93,6 +97,20 @@
         missio: q2
         estat: 1
       diu: «Va, conta-me-la. Que ses rondalles, si no les contes, se moren.» ([[escriu rondalla]])
+    # PROPOSTA (F3b): encàrrec d'escrivà (talent can4).
+    - si:
+        - talent: can4
+        - missio: qe3
+          estat: 0
+      fa:
+        - inicia: qe3
+      diu: «Ja saps de lletra, tu? Idò fes-me un favor. Un mestre d'aixa des Moll me deu unes posts de pi fa un
+        mes. Escriu-li una carta, que jo hi pos es paper i te don un diner.» ([[escriu carta]])
+    # PROPOSTA (F3b)
+    - si:
+        missio: qe3
+        estat: 1
+      diu: «I sa carta des mestre d'aixa? Que hi surtin ses posts!» ([[escriu carta]])
     - altrament:
         - "«Una rondalla és com una cadira: si li falta una cama, coixeja.»"
         - «Ets {g:un bon rondaller|una bona rondallera}. Ja te'n contaré més, que en sé de
@@ -118,6 +136,8 @@
     - aprenent de ferrer
     - ferrer
   descripcio: Aprenent de ferrer, un any més gran que tu. Té els cabells socarrats i el riure fàcil.
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - si:
@@ -133,6 +153,20 @@
         missio: qj
         estat: 1
       diu: «Encara no tens sa glosa? Que hi surti es ferro o es foc!»
+    # PROPOSTA (F3b): encàrrec d'escrivà (talent can4).
+    - si:
+        - talent: can4
+        - missio: qe2
+          estat: 0
+      fa:
+        - inicia: qe2
+      diu: «Tu que saps de lletra... Mestre Jordi vol una carta per al carboner de sa serra, que fa dies que no
+        du carbó i sa fornal se mor. Jo hi pos es paper i te donaré un diner.» ([[escriu carta]])
+    # PROPOSTA (F3b)
+    - si:
+        missio: qe2
+        estat: 1
+      diu: «I sa carta des carboner? Que hi surti es carbó!» ([[escriu carta]])
     - altrament:
         - «Sa fornal vol carbó i paciència. Com tu amb ses lletres, no?»
         - «Mestre Jordi diu que es ferro calent parla. Jo només el sent dir 'ai'.»
@@ -156,12 +190,28 @@
     - sastressa
   descripcio: La sastressa del mercat. Cus amb una agulla que sembla viva i ho sap tot de tothom.
   nomes_de_dia: true
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - si:
         missio: q1
         estat: 1
       diu: «Ai, {g:al·lot|al·lota}, que me duus sa llana? Dona-me-la, dona.» ([[dona fardell a aina]])
+    # PROPOSTA (F3b): encàrrec d'escrivà (talent can4).
+    - si:
+        - talent: can4
+        - missio: qe1
+          estat: 0
+      fa:
+        - inicia: qe1
+      diu: «Tu ja saps de lletra, no? Idò fes-me una carta per a un paraire de sa part forana, que me'n dugui
+        més llana prest. Jo hi pos es paper, i si m'agrada te'n pagaré dos diners.» ([[escriu carta]])
+    # PROPOSTA (F3b)
+    - si:
+        missio: qe1
+        estat: 1
+      diu: «Sa carta des paraire, que no la veig! Que hi surti sa llana, eh?» ([[escriu carta]])
     - altrament:
         - «Sa roba diu qui ets abans que obris sa boca. Sa paraula, en canvi, diu qui vols ser.»
         # VERIFICAR: el paper de Xàtiva com el més preuat (cànon §11, font pendent).
@@ -193,6 +243,8 @@
     - fornera
   descripcio: Una dona grossa i riallera amb farina fins als colzes. Ven coques a un diner.
   nomes_de_dia: true
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - diu: «Coca calenta, un diner! Que no t'agafi sa fam pel camí!» ([[compra coca]])
@@ -238,6 +290,8 @@
     - vidua
     - mado
   descripcio: Una vídua de mariner, petita i ferma. Sap cançons que ja ningú no canta.
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - si:
@@ -306,6 +360,8 @@
     - pagesa
   descripcio: Una pagesa jove, filla d'una possessió del pla. Glosa mentre cull cols i no perd mai
     una rima.
+  # PROPOSTA (F3b): escolta les obres que el jugador li torna a contar (ordre «conta»).
+  escolta: true
   natura: versemblant
   dialeg:
     - si:
@@ -330,6 +386,29 @@
         missio: q3
         estat: 1
       diu: «Esper sa teva glosa! Set síl·labes, i rima es segon amb es quart.» ([[escriu glosa]])
+    # PROPOSTA (F3b): desafiament de gloses (talent glo4). VERIFICAR (filòlegs): la quarteta.
+    - si:
+        - talent: glo4
+        - missio: q3
+          estat: 2
+        - missio: qd1
+          estat: 0
+      fa:
+        - inicia: qd1
+      diu:
+        - "Deixa la panera i et mira de reüll. «Me diuen que ara ets {g:glosador|glosadora} de fama. Idò vejam:»"
+        - vers: |-
+            Ara veurem, {g:glosador|glosadora},
+            si tens sa llengua ben llesta:
+            jo t'he cantat sa primera,
+            ara respon-me sa resta.
+        - "«Sa rima te la don jo: es segon i es quart han de rimar amb sa meva darrera. I no me deixis cap vers
+          coix, que això no val!» ([[escriu glosa]])"
+    # PROPOSTA (F3b)
+    - si:
+        missio: qd1
+        estat: 1
+      diu: «Encara esper sa resposta! Es segon i es quart, amb sa rima de “resta”.» ([[escriu glosa]])
     - altrament:
         - "«Sa glosa és com s'aigua de sa sínia: si l'aturas, s'estanca.»"
         - «Torna quan vulguis, que glosarem tu i jo.»

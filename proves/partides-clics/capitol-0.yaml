@@ -26,6 +26,8 @@ passos:
   - text: El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
   - text: Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
   - clic: fi
+  # Nivell II: primer punt de talent (s'ha obert la branca de Prosa).
+  - clic: aprèn ron1
   # q3 · La glosadora dels horts
   - clic: vés a horts i possessions
   - clic: parla margalida
@@ -44,6 +46,8 @@ passos:
   - text: i lligues bé sa cançó;
   - text: el ferro bat el ferrer,
   - text: que glosarem tu i jo.
+  # Nivell III
+  - clic: aprèn ron2
   # qt · L'endevinalla d'en Guillem
   - clic: vés a barri mercantil
   - clic: parla guillem
@@ -54,6 +58,8 @@ passos:
   - clic: parla caterina
   - clic: copia
   - text: En tristícia e en llanguiment estava un home en estranya terra.
+  # Nivell IV
+  - clic: aprèn ron3
   # q5 · Carta per a la mar
   - clic: vés a el moll
   - clic: parla joana
@@ -67,9 +73,13 @@ passos:
   # q6 · La nit de la Sibil·la
   - clic: vés a davant la seu
   - clic: dins
+  # Nivell V, en acabar: el quart punt (F3b: al pròleg, rangs I–III)
+  - clic: aprèn tro1
   - clic: missions
   - clic: fitxa
   - clic: obres
 final:
   missions: { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 2, qj: 2, qt: 2 }
   sala: seu_int
+  # Talents previstos per al pròleg pel camí mínim (docs/talents.md, «Equilibri»).
+  talents: [ron1, ron2, ron3, tro1]

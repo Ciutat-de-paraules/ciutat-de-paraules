@@ -1,7 +1,7 @@
 /* Motor de regles. Port de referencia/prototip/game.js amb el text tret a contingut/.
    No depèn del DOM: rep ordres en text i torna línies de sortida (src/motor/sortida.ts). */
 import type { Contingut } from '../contingut/carrega.ts';
-import type { Condicio, CondicioSimple, Efecte, Genere, ReglaDialeg, Sala, TextRic } from '../contingut/esquemes.ts';
+import type { Condicio, CondicioSimple, Efecte, Genere, Missio, ReglaDialeg, Sala, Talent, TextRic } from '../contingut/esquemes.ts';
 import type { AnalisiVers } from '../metrica/metrica.ts';
 import { alternativa, desviacio, plega, type ReglesProsa, valoradorF3, type Valorador } from '../metrica/valoracio.ts';
 import type { ClauText } from './claus.ts';
@@ -18,6 +18,8 @@ export interface Entorn {
   /** Retrat del personatge amb qui es parla (id de PNJ) o null per tornar a l'escena. */
   retrat?(id: string | null, nom: string | null): void;
   obreMapa?(): void;
+  /** L'ordre «talents» (sense res més) obre l'arbre de talents, si la interfície en té. */
+  obreTalents?(): void;
   magatzem?: Magatzem;
   aleatori?: () => number;
   /** Com es valoren les obres. Per defecte, el de la fase F3 (src/metrica/valoracio.ts). */
@@ -46,6 +48,20 @@ export interface Vista {
   totalParaules: number;
   /** Mentre es compon un vers: quin vers toca, de quants, i quantes síl·labes ha de fer. */
   escriptura: { tipus: 'vers' | 'prosa'; vers: number; de: number; objectiu: number; pendent: boolean } | null;
+}
+
+/** Estat d'un talent per al jugador. */
+export type EstatTalent = 'apres' | 'disponible' | 'bloquejat';
+
+/** Arbre de talents per a la interfície: branques → camins → talents en ordre de rang (I a V). */
+export interface ArbreTalents {
+  punts: number;
+  /** Verb de l'ordre «aprèn» (l'ordre és «<verb> <id>»). */
+  ordreAprendre: string;
+  branques: {
+    id: string; titol: string; oberta: boolean; tancada: string;
+    camins: { nom: string; talents: { id: string; nom: string; rang: string; estat: EstatTalent; motiu: string; fitxa: Node[] }[] }[];
+  }[];
 }
 
 /** Grups d'accions del mode assistit (la interfície en posa la rúbrica). */
@@ -206,9 +222,17 @@ export class Motor {
     const lletra = this.compleix(this.C.capitol.lletra);
     for (const g of this.generesDisponibles()) {
       const G = this.C.generes[g];
-      if (G.oral || lletra) posa('escriptura', this.textPla('ordre_escriu', { genere: g }), this.textPla('accio_escriu', { genere: G.nom }));
+      if (this.esOral(G) || lletra) posa('escriptura', this.textPla('ordre_escriu', { genere: g }), this.textPla('accio_escriu', { genere: G.nom }));
     }
     if (this.missioCopia()) posa('escriptura', V('copiar'), this.textPla('accio_copia'));
+    if (this.efectes().some((E) => E.contar)) {
+      const C = S.contades ?? {}, oients = this.oients();
+      for (const n of this.obresContables()) {
+        const id = oients.find((p) => !C[`${p}:${n}`]);
+        if (id) posa('escriptura', `${V('contar')} ${n} ${O.dona_preposicio} ${this.C.pnj[id].alies[0]}`,
+          this.textPla('accio_conta', { obra: `${n}. ${this.C.generes[S.obres[n - 1].genere].nom}`, pnj: this.C.pnj[id].nom }));
+      }
+    }
     if (Object.values(this.C.missions).some((m) => m.endevinalla && m.endevinalla.sala === S.sala && this.qs(m.id) === 1)) {
       posa('escriptura', V('respondre'), this.textPla('accio_respon'), true);
     }
@@ -299,6 +323,10 @@ export class Motor {
   /* ---------- talents i nivells ---------- */
 
   private tal(k: string): boolean { return !!this.S!.talents[k]; }
+  /** Efectes dels talents que té el jugador. */
+  private efectes(): Talent['efectes'][] { return Object.keys(this.S!.talents).map((k) => this.C.talents[k].efectes); }
+  /** Rang d'un talent dins el seu camí (1 + els talents que requereix, en cadena). */
+  private rang(k: string): number { let n = 1, T = this.C.talents[k]; while (T.requereix) { n++; T = this.C.talents[T.requereix]; } return n; }
   private titolNivell(l: number): string {
     return this.textDe(this.C.regles.nivells[l - 1].titol);
   }
@@ -363,6 +391,7 @@ export class Motor {
     if (c.qualitat_minima !== undefined && !((x.qualitat ?? 0) >= c.qualitat_minima)) return false;
     if (c.fidelitat_minima !== undefined && !((x.fidelitat ?? 0) >= c.fidelitat_minima)) return false;
     if (c.text_conte && !c.text_conte.some((m) => (x.text ?? '').indexOf(plega(m)) >= 0)) return false;
+    if (c.talent !== undefined && !this.tal(c.talent)) return false;
     return true;
   }
 
@@ -397,8 +426,66 @@ export class Motor {
       else if (e.neteja_imatges) { this.E.escena?.(null); this.E.retrat?.(null, null); }
       else if (e.fi_capitol !== undefined) {
         this.diu([el('div', 'end', ...this.R(e.fi_capitol, { obres: S.obres.length, titol: this.titolNivell(S.nivell), nivell: romana(S.nivell) }))], 'lvl');
+        this.citaFinal();
       }
     }
+  }
+
+  /** Talent amb «cita_final»: en acabar el capítol es llegeix la millor obra d'aquell gènere. */
+  private citaFinal(): void {
+    for (const E of this.efectes()) {
+      const Q = E.cita_final;
+      if (!Q) continue;
+      const millor = this.S!.obres.filter((o) => o.genere === Q.genere && o.qualitat >= Q.qualitat_minima).sort((a, b) => b.qualitat - a.qualitat)[0];
+      if (!millor) continue;
+      this.diu(this.T('cita_final', { genere: this.C.generes[Q.genere].nom }), 'sys');
+      this.diu([el('div', 'tale', ...uneix(millor.text.split('\n').map((l) => [l]), [{ k: 'br' }]))], 'sys');
+    }
+  }
+
+  /* ---------- contar (talent amb «contar») ---------- */
+
+  /** Obres que es poden tornar a contar (número d'obra, començant per 1). */
+  private obresContables(): number[] {
+    const Q = this.efectes().map((E) => E.contar).filter((x) => !!x);
+    return this.S!.obres.map((o, i) => (Q.some((q) => q!.generes.includes(o.genere) && o.qualitat >= q!.qualitat_minima) ? i + 1 : 0)).filter(Boolean);
+  }
+  /** Gent present que escolta i que avui encara no n'ha escoltada cap. */
+  private oients(): string[] {
+    const C = this.S!.contades ?? {};
+    return this.presents().filter((id) => this.C.pnj[id].escolta && C[id] !== this.S!.dia);
+  }
+
+  private conta(rest: string): void {
+    const S = this.S!;
+    if (!this.efectes().some((E) => E.contar)) { this.diu(this.T('conta_sense_talent'), 'err'); return; }
+    const m = rest.match(new RegExp('^(\\d+)(?:\\s+' + escapaRe(this.C.ordres.dona_preposicio) + '\\s+(.+))?$'));
+    const contables = this.obresContables();
+    if (!m) {
+      const ll = contables.map((n) => [enllac(`${this.C.ordres.verbs.contar[0]} ${n}`, `${n}. ${this.C.generes[S.obres[n - 1].genere].nom}`)]);
+      this.diu(ll.length ? this.T('conta_quina', { obres: uneix(ll, ', ') }) : this.T('conta_cap_obra'), 'err'); return;
+    }
+    const n = parseInt(m[1], 10);
+    if (!S.obres[n - 1]) { this.diu(this.T('obra_inexistent'), 'err'); return; }
+    if (!contables.includes(n)) { this.diu(this.T('conta_no_val'), 'err'); return; }
+    const C = (S.contades ??= {});
+    let id: string | undefined;
+    if (m[2]) {
+      id = this.trobaPnj(m[2]);
+      if (!id) { this.diu(this.T('ningu_aixi'), 'err'); return; }
+      if (!this.C.pnj[id].escolta) { this.diu(this.T('conta_no_escolta', { pnj: [this.np(id)] }), 'err'); return; }
+      if (C[id] === S.dia) { this.diu(this.T('conta_avui', { pnj: [this.np(id)] }), 'err'); return; }
+      if (C[`${id}:${n}`]) { this.diu(this.T('conta_ja', { pnj: [this.np(id)] }), 'err'); return; }
+    } else {
+      id = this.oients().find((p) => !C[`${p}:${n}`]);
+      if (!id) { this.diu(this.T('conta_ningu'), 'err'); return; }
+    }
+    const O = S.obres[n - 1];
+    C[id] = S.dia; C[`${id}:${n}`] = 1;
+    this.E.retrat?.(id, this.C.pnj[id].nom);
+    this.passa(30);
+    this.diu(this.T('conta_escolta', { pnj: [this.np(id)], genere: this.C.generes[O.genere].nom }), 'npc');
+    this.guanyaSaber(Math.round(O.qualitat / 5 * this.multSaber(O.genere)));
   }
 
   private posaMissio(k: string, v: number): void {
@@ -458,17 +545,18 @@ export class Motor {
     }
     if (G.requereix_talent && !this.tal(G.requereix_talent)) { this.diu(this.T('genere_sense_talent', { genere: G.nom, talent: this.C.talents[G.requereix_talent].nom }), 'err'); return; }
     if (G.bloquejat) { this.diu(this.R(G.bloquejat), 'err'); return; }
-    if (!G.oral) {
+    const client = !!this.missioEscriptura(G.id)?.escriptura!.paper_del_client;
+    if (!this.esOral(G)) {
       if (!this.compleix(this.C.capitol.lletra)) { this.diu(this.T('sense_lletra'), 'err'); return; }
       if (!this.C.capitol.eines_escriptura.every((e) => this.te(e))) { this.diu(this.T('sense_eines'), 'err'); return; }
-      if (S.paper < 1) { this.diu(this.T('sense_paper'), 'err'); return; }
+      if (S.paper < 1 && !client) { this.diu(this.T('sense_paper'), 'err'); return; }
     }
-    let cost = 3;
-    if (G.tipus === 'vers') for (const k of Object.keys(S.talents)) { const c = this.C.talents[k].efectes.cost_vers; if (c !== undefined) cost = c; }
+    const cost = this.costEscriure(G);
     if (S.anim < cost) { this.diu(this.T('massa_cansat', { anim: S.anim, max: this.maxAnim() }), 'err'); return; }
     S.mode = { t: 'escriu', genere: gnom, linies: [], cost };
     this.E.escena?.('escriptori');
     this.diu(this.T('compons', { genere: G.nom, norma: this.R(G.norma!) }), 'sys');
+    if (client && !this.esOral(G)) this.diu(this.T('paper_del_client'), 'hint');
     if (G.tipus === 'vers') this.diu(this.T('vers_instruccions', { n: G.versos! }), 'hint');
     else this.diu(this.T('prosa_instruccions'), 'hint');
   }
@@ -482,6 +570,7 @@ export class Motor {
         // El jugador deixa el vers coix tal com és.
         this.diu([el('span', 'you', ...this.T('eco', { ordre: txt }))], 'echo');
         M.linies.push(M.pendent); delete M.pendent;
+        M.deixats = (M.deixats ?? 0) + 1;
       } else {
         this.diu([el('span', 'vl', n + '. ' + txt)], 'echo');
         delete M.pendent;
@@ -503,12 +592,14 @@ export class Motor {
     return net(txt) === net(this.textPla('ordre_deixa'));
   }
 
-  /** Missió que valoraria ara una obra del gènere (la mateixa regla que acabaEscriure). */
-  private missioEscriptura(genere: string) {
-    return Object.values(this.C.missions).find((m) => {
+  /** Missió en curs que valoraria ara una obra del gènere. Mana la que demana ser en aquesta sala;
+      si no n'hi ha, la que es pot fer a qualsevol lloc. */
+  private missioEscriptura(genere: string): Missio | undefined {
+    const ms = Object.values(this.C.missions).filter((m) => {
       const E = m.escriptura;
       return E && E.genere === genere && this.qs(m.id) === 1 && (!E.sala || this.S!.sala === E.sala);
     });
+    return ms.find((m) => m.escriptura!.sala) ?? ms[0];
   }
 
   /** El mestre (o el narrador) explica per què el vers no compta bé i què s'hi pot fer. */
@@ -537,8 +628,37 @@ export class Motor {
   }
 
   private multEstad(st: string): number { return 0.8 + this.S!.estad[st] * 0.04; }
-  private multTalent(g: string): number { let m = 1; for (const k in this.S!.talents) { const q = this.C.talents[k].efectes.qualitat; if (q && q[g]) m *= q[g]; } return m; }
-  private multSaber(g: string): number { let m = 1; for (const k in this.S!.talents) { const q = this.C.talents[k].efectes.saber; if (q && q[g]) m *= q[g]; } return m; }
+  private multTalent(g: string): number {
+    const tipus = this.C.generes[g].tipus;
+    let m = 1;
+    for (const E of this.efectes()) { if (E.qualitat?.[g]) m *= E.qualitat[g]; if (E.qualitat_tipus?.[tipus]) m *= E.qualitat_tipus[tipus]!; }
+    return m;
+  }
+  private multSaber(g: string): number { let m = 1; for (const E of this.efectes()) if (E.saber?.[g]) m *= E.saber[g]; return m; }
+  private multSaberLliure(g: string): number { let m = 1; for (const E of this.efectes()) if (E.saber_lliure?.[g]) m *= E.saber_lliure[g]; return m; }
+  /** Un gènere escrit que un talent fa oral (es canta) ja no demana lletra, eines ni paper. */
+  private esOral(G: Genere): boolean { return G.oral || this.efectes().some((E) => E.oral?.includes(G.id)); }
+  /** Ànim que costa escriure el gènere: 3, menys el que rebaixin els talents. */
+  private costEscriure(G: Genere): number {
+    let cost = 3;
+    if (G.tipus === 'vers') for (const E of this.efectes()) if (E.cost_vers !== undefined) cost = E.cost_vers;
+    for (const E of this.efectes()) if (E.cost?.[G.id] !== undefined) cost = Math.min(cost, E.cost[G.id]);
+    return cost;
+  }
+  /** Estadística que multiplica l'obra: la del gènere, o una d'alternativa més alta que doni un talent. */
+  private estadisticaObra(G: Genere): string {
+    let st = G.estadistica!;
+    for (const E of this.efectes()) {
+      const A = E.estadistica_alternativa;
+      if (A && A.tipus === G.tipus && this.S!.estad[A.estadistica] > this.S!.estad[st]) st = A.estadistica;
+    }
+    return st;
+  }
+  /** Valor de la rima entre dos versos per a un gènere (amb «rima_assonant_plena», l'assonant compta com a plena). */
+  private rima(G: Genere, a: AnalisiVers, b: AnalisiVers): number {
+    const r = this.V.rimen(a, b);
+    return r === 0.6 && this.efectes().some((E) => E.rima_assonant_plena?.includes(G.id)) ? 1 : r;
+  }
   private grau(q: number): string { const G = this.C.regles.graus; return (G.find((x) => q < x.fins_a) ?? G[G.length - 1]).nom; }
 
   private vocabulariUsat(text: string): string[] {
@@ -562,10 +682,18 @@ export class Motor {
       const cnt = !this.assistida ? (a.min === a.max ? String(a.max) : a.min + '–' + a.max) : String(ok ? G.sillabes! : a.metric);
       rep.push(this.T(ok ? 'vers_ok' : quasi ? 'vers_quasi' : 'vers_ko', { n: i + 1, sillabes: cnt, objectiu: G.sillabes!, rima: a.rhyme }));
     });
+    if (G.sense_rima) {
+      // Estramps: es valora que cap parella de versos seguits rimi (ni assonant, ni amb la mateixa paraula).
+      let lliures = 0;
+      for (let i = 1; i < A.length; i++) {
+        if (V.rimen(A[i - 1], A[i]) > 0) rep.push(this.T('rima_sobra', { a: i, b: i + 1 })); else lliures++;
+      }
+      if (lliures === A.length - 1) rep.push(this.T('sense_rima_ok'));
+      return { score: 45 * okL / G.versos! + 45 * lliures / Math.max(1, G.versos! - 1) + 10, rep, coherent: true };
+    }
     let rs = 0;
     for (const [p0, p1] of G.rimes!) {
-      let r = V.rimen(A[p0 - 1], A[p1 - 1]);
-      if (r === 0.6 && Object.keys(this.S!.talents).some((k) => this.C.talents[k].efectes.rima_assonant_plena?.includes(G.id))) r = 1;
+      const r = this.rima(G, A[p0 - 1], A[p1 - 1]);
       rs += r;
       rep.push(this.T(r >= 1 ? 'rima_consonant' : r === 0.6 ? 'rima_assonant' : r === 0.4 ? 'rima_repetida' : 'rima_cap', { a: p0, b: p1 }));
     }
@@ -591,18 +719,29 @@ export class Motor {
     const text = M.linies.join(G.tipus === 'vers' ? '\n' : ' ');
     S.mode = null; this.E.escena?.(S.sala);
     if (!text.trim()) { this.diu(this.T('no_has_escrit'), 'sys'); return; }
+    // La missió que la valorarà es mira abans de canviar res (la sala i els estats encara són els de quan s'ha escrit).
+    const Mi = this.missioEscriptura(G.id), E = Mi?.escriptura;
     const R = G.tipus === 'vers' ? this.valoraVers(G, M.linies) : this.valoraProsa(G, text);
     if (G.materia) {
       const dv = new RegExp(alternativa(G.materia.conte)).test(plega(text));
       R.rep.push(this.T(dv ? 'criteri_ok' : 'criteri_ko', { nom: G.materia.nom }));
       if (!dv) R.score *= G.materia.penalitzacio;
     }
+    // Condicions pròpies de la missió: rima obligada (desafiament) i cap vers deixat coix.
+    let compleixMissio = true;
+    if (E?.rima_obligada) {
+      const amb = this.V.vers(this.textDe(E.rima_obligada.amb));
+      const ok = E.rima_obligada.versos.every((v) => M.linies[v - 1] !== undefined && this.rima(G, this.V.vers(M.linies[v - 1]), amb) >= 1);
+      R.rep.push(this.T(ok ? 'rima_obligada_ok' : 'rima_obligada_ko', { versos: E.rima_obligada.versos.join(' i '), rima: amb.rhyme }));
+      compleixMissio &&= ok;
+    }
+    if (E?.sense_deixar && M.deixats) { R.rep.push(this.T('vers_deixat_missio')); compleixMissio = false; }
     // Les paraules del quadern només sumen dins un text que lliga (no en una llista de paraules).
     const voc = R.coherent ? this.vocabulariUsat(text) : [], vb = Math.min(15, voc.length * 5);
-    const st = G.estadistica!;
+    const st = this.estadisticaObra(G);
     const score = Math.round(Math.min(100, (R.score + vb) * this.multEstad(st) * this.multTalent(G.id)));
     S.anim -= M.cost; this.passa(G.tipus === 'vers' ? 30 : 60);
-    if (!G.oral) S.paper--;
+    if (!this.esOral(G) && !E?.paper_del_client) S.paper--;
     const informe: Node[] = [...this.T('valoracio_titol', { genere: G.nom }), { k: 'br' }, ...uneix(R.rep, [{ k: 'br' }])];
     if (voc.length) informe.push({ k: 'br' }, ...this.T('valoracio_paraules', { paraules: uneix(voc.map((v) => [this.w(v)]), ', '), punts: vb }));
     informe.push({ k: 'br' }, ...this.T('valoracio_estadistica', { estadistica: this.C.regles.estadistiques[st].nom, factor: this.multEstad(st).toFixed(2) }));
@@ -611,15 +750,13 @@ export class Motor {
     this.diu([el('div', 'report', ...informe)], 'report');
     S.obres.push({ genere: G.id, text, qualitat: score, dia: S.dia });
     const aprova = score >= 55, xpm = this.multSaber(G.id), pl = plega(text);
-    for (const m of Object.values(this.C.missions)) {
-      const E = m.escriptura;
-      if (!E || E.genere !== G.id || this.qs(m.id) !== 1 || (E.sala && S.sala !== E.sala)) continue;
+    if (E) {
       const x: CtxCond = { qualitat: score, text: pl };
       const requisit = !E.requisit || E.requisit.some((r) => pl.indexOf(plega(r)) >= 0);
-      this.executa(aprova && requisit ? E.exit : E.fracas, x, xpm);
+      this.executa(aprova && requisit && compleixMissio ? E.exit : E.fracas, x, xpm);
       return;
     }
-    if (aprova) this.guanyaSaber(Math.round(score / 10 * xpm)); else this.diu(this.T('escriptura_insuficient'), 'hint');
+    if (aprova) this.guanyaSaber(Math.round(score / 10 * xpm * this.multSaberLliure(G.id))); else this.diu(this.T('escriptura_insuficient'), 'hint');
   }
 
   /* ---------- còpia ---------- */
@@ -737,6 +874,55 @@ export class Motor {
     this.diu([el('div', 'sheet', ...h)], 'sys');
   }
 
+  /** Estat d'un talent per al jugador: après, disponible ara mateix o bloquejat (amb el motiu). */
+  private estatTalent(k: string): { estat: EstatTalent; motiu: Node[] } {
+    const S = this.S!, T = this.C.talents[k];
+    if (this.tal(k)) return { estat: 'apres', motiu: [] };
+    const B = this.C.branques[T.branca];
+    if (!S.branques[T.branca]) return { estat: 'bloquejat', motiu: this.T('talent_motiu_branca', { condicio: B.tancada }) };
+    if (T.requereix && !this.tal(T.requereix)) return { estat: 'bloquejat', motiu: this.T('talent_motiu_requereix', { talent: this.C.talents[T.requereix].nom }) };
+    if (S.nivell < T.nivell) return { estat: 'bloquejat', motiu: this.T('talent_motiu_nivell', { nivell: romana(T.nivell) }) };
+    if (S.puntsTalent < 1) return { estat: 'bloquejat', motiu: this.T('talent_motiu_punts') };
+    return { estat: 'disponible', motiu: [] };
+  }
+
+  /** Camins de cada branca, amb els talents en ordre de rang. */
+  private camins(branca: string): [string, string[]][] {
+    const camins: Record<string, string[]> = {};
+    Object.values(this.C.talents).forEach((T) => { if (T.branca === branca) (camins[T.cami] = camins[T.cami] || []).push(T.id); });
+    return Object.entries(camins).map(([c, ks]) => [c, ks.sort((a, b) => this.rang(a) - this.rang(b))]);
+  }
+
+  /** Fitxa d'un talent: què fa, què cal per aprendre'l i, si obre un gènere, la seva norma.
+      Amb «enllac», hi posa l'ordre per aprendre'l si es pot. */
+  private fitxaDe(k: string, enllac = true): Node[] {
+    const T = this.C.talents[k], E = this.estatTalent(k);
+    const h: Node[] = [...this.T('talent_fitxa', {
+      nom: T.nom, cami: T.cami, rang: romana(this.rang(k)), branca: this.C.branques[T.branca].titol, descripcio: T.descripcio,
+      nivell: romana(T.nivell), requisit: T.requereix ? this.T('talent_requisit', { talent: this.C.talents[T.requereix].nom }) : ''
+    })];
+    const G = T.efectes.desbloqueja ? this.C.generes[T.efectes.desbloqueja] : undefined;
+    if (G?.norma) h.push({ k: 'br' }, ...this.T('talent_fitxa_genere', { genere: G.nom, norma: this.R(G.norma) }));
+    h.push({ k: 'br' });
+    if (E.estat === 'apres') h.push(...this.T('talent_estat_apres'));
+    else if (E.estat === 'disponible') h.push(...(enllac ? this.T('talent_estat_disponible', { id: k, punts: this.S!.puntsTalent }) : this.T('talent_estat_pots', { punts: this.S!.puntsTalent })));
+    else h.push(...this.T('talent_estat_bloquejat', { motiu: E.motiu }));
+    return h;
+  }
+
+  /** Talent per id o per nom (plegat, sense espais). */
+  private trobaTalent(q: string): string | undefined {
+    const k = plega(q).replace(/ /g, '');
+    return Object.keys(this.C.talents).find((x) => x === k || plega(this.C.talents[x].nom).replace(/ /g, '') === k);
+  }
+
+  private fitxaTalent(q: string): void {
+    const k = this.trobaTalent(q);
+    if (!k) { this.diu(this.T('talent_desconegut'), 'err'); return; }
+    this.diu([el('div', 'sheet', ...this.fitxaDe(k))], 'sys');
+  }
+
+  /** «talents»: l'arbre al foli, una línia per camí, de rang I a V. */
   private llistaTalents(): void {
     const S = this.S!;
     const h: Node[] = this.T('talents_cap', { punts: S.puntsTalent });
@@ -744,22 +930,42 @@ export class Motor {
       h.push({ k: 'br' }, el('b', undefined, B.titol));
       if (!S.branques[B.id]) h.push(' ', el('span', 'dim', ...this.T('branca_tancada', { condicio: B.tancada })));
       h.push({ k: 'br' });
-      const camins: Record<string, string[]> = {};
-      Object.values(this.C.talents).forEach((T) => { if (T.branca === B.id) (camins[T.cami] = camins[T.cami] || []).push(T.id); });
-      for (const [p, ks] of Object.entries(camins)) {
-        h.push('\u00a0\u00a0', el('i', undefined, p), ': ');
+      for (const [cami, ks] of this.camins(B.id)) {
+        h.push('\u00a0\u00a0', el('i', undefined, cami), ': ');
         h.push(...uneix(ks.map((k) => {
-          const T = this.C.talents[k];
-          return this.T(this.tal(k) ? 'talent_apres' : 'talent_disponible', { id: k, nom: T.nom, nivell: romana(T.nivell), descripcio: T.descripcio });
-        }), [{ k: 'br' }, '\u00a0\u00a0\u00a0\u00a0']), { k: 'br' });
+          const vars = { id: k, nom: this.C.talents[k].nom, rang: romana(this.rang(k)) };
+          const e = this.estatTalent(k).estat;
+          return this.T(e === 'apres' ? 'talent_apres' : e === 'disponible' ? 'talent_disponible' : 'talent_tancat', vars);
+        }), ' · '), { k: 'br' });
       }
     }
+    h.push(...this.T('talents_peu'));
     this.diu([el('div', 'sheet', ...h)], 'sys');
   }
 
+  /** Arbre de talents per a la interfície (mode assistit): el mateix que «talents», en dades. */
+  arbreTalents(): ArbreTalents | null {
+    const S = this.S;
+    if (!S) return null;
+    return {
+      punts: S.puntsTalent,
+      ordreAprendre: this.C.ordres.verbs.aprendre[0],
+      branques: Object.values(this.C.branques).map((B) => ({
+        id: B.id, titol: B.titol, oberta: !!S.branques[B.id], tancada: textPla(this.T('branca_tancada', { condicio: B.tancada })),
+        camins: this.camins(B.id).map(([nom, ks]) => ({
+          nom,
+          talents: ks.map((k) => {
+            const E = this.estatTalent(k);
+            return { id: k, nom: this.C.talents[k].nom, rang: romana(this.rang(k)), estat: E.estat, motiu: textPla(E.motiu), fitxa: this.fitxaDe(k, false) };
+          })
+        }))
+      }))
+    };
+  }
+
   private aprenTalent(k0: string): void {
-    const S = this.S!, k = plega(k0).replace(/ /g, '');
-    const clau = Object.keys(this.C.talents).filter((x) => x === k || plega(this.C.talents[x].nom).replace(/ /g, '') === k)[0];
+    const S = this.S!;
+    const clau = this.trobaTalent(k0);
     if (!clau) { this.diu(this.T('talent_desconegut'), 'err'); return; }
     const T = this.C.talents[clau];
     if (this.tal(clau)) { this.diu(this.T('talent_ja'), 'err'); return; }
@@ -814,7 +1020,7 @@ export class Motor {
     else if (this.es(v, 'donar')) this.donaA(rest);
     else if (this.es(v, 'inventari')) this.diu(this.T('inventari', { objectes: S.inventari.length ? uneix(S.inventari.map((i) => [this.it(i)]), ', ') : this.T('inventari_res'), diners: S.diners, paper: S.paper }), 'sys');
     else if (this.es(v, 'fitxa')) this.fitxa();
-    else if (this.es(v, 'talents')) this.llistaTalents();
+    else if (this.es(v, 'talents')) { if (rest) this.fitxaTalent(rest); else { this.llistaTalents(); this.E.obreTalents?.(); } }
     else if (this.es(v, 'aprendre')) this.aprenTalent(rest);
     else if (this.es(v, 'millorar')) this.millora(rest);
     else if (this.es(v, 'paraules')) {
@@ -838,6 +1044,7 @@ export class Motor {
       else this.diu(this.T('obra_inexistent'), 'err');
     }
     else if (this.es(v, 'respondre')) this.respon(rest);
+    else if (this.es(v, 'contar')) this.conta(rest);
     else if (this.es(v, 'comprar')) this.compra(rest);
     else if (this.es(v, 'menjar')) {
       const id = Object.keys(this.C.objectes).find((k) => this.C.objectes[k].menjar && this.te(k));

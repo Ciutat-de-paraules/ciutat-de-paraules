@@ -101,3 +101,33 @@ describe('validador', () => {
     expect(errs.some((e) => /glosa.*rima 2-9/.test(e))).toBe(true);
   });
 });
+
+describe('validador · talents i missions de la F3b', () => {
+  const per = (d: any[], id: string) => d.find((x) => x.id === id);
+  it('detecta una condició amb un talent inexistent', () => {
+    const errs = ambCanvi('capitol-0/pnj.yaml', (d) => { per(d, 'margalida').dialeg.find((r: any) => JSON.stringify(r.si ?? '').includes('glo4')).si[0].talent = 'glo9'; });
+    expect(errs.some((e) => /margalida.*talent «glo9» no existeix/.test(e))).toBe(true);
+  });
+  it('detecta una rima obligada que passa dels versos del gènere', () => {
+    const errs = ambCanvi('capitol-0/missions.yaml', (d) => { per(d, 'qd1').escriptura.rima_obligada.versos = [2, 6]; });
+    expect(errs.some((e) => /qd1.*rima_obligada.*el vers 6 passa del vers 4/.test(e))).toBe(true);
+  });
+  it('detecta un talent que desbloqueja un gènere que no el demana', () => {
+    const errs = ambCanvi('capitol-0/generes.yaml', (d) => { per(d, 'llegenda').requereix_talent = 'ron3'; });
+    expect(errs.some((e) => /ron4.*desbloqueja «llegenda», però el gènere no el demana/.test(e))).toBe(true);
+    expect(errs.some((e) => /llegenda.*demana «ron3», però el talent no el desbloqueja/.test(e))).toBe(true);
+  });
+  it('detecta un efecte de talent amb un gènere inexistent', () => {
+    const errs = ambCanvi('capitol-0/talents.yaml', (d) => { per(d, 'dev5').efectes.oral = ['goig', 'salm']; });
+    expect(errs.some((e) => /dev5.*gènere «salm» no existeix/.test(e))).toBe(true);
+  });
+  it('detecta un criteri amb «paraules_maximes» sense mínim i un gènere de vers sense rimes', () => {
+    const errs = ambCanvi('capitol-0/generes.yaml', (d) => {
+      const c = per(d, 'verset').criteris.find((x: any) => x.paraules_maximes); delete c.paraules_minimes; c.mots = ['amic'];
+      delete per(d, 'estramps').sense_rima;
+    });
+    expect(errs.some((e) => /verset.*«paraules_maximes» va amb «paraules_minimes»/.test(e))).toBe(true);
+    expect(errs.some((e) => /estramps.*rimes, o bé sense_rima/.test(e))).toBe(true);
+  });
+});
+

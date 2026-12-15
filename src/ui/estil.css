@@ -174,3 +174,44 @@ img[hidden]{display:none!important}
 }
 /* F2: en pantalla estreta els noms dels pins se superposen; els llocs es trien a la llegenda */
 @media(max-width:600px){.pin span{display:none}.pin:hover span,.pin:focus-visible span{display:block}}
+
+/* ---------- arbre de talents (F3b): arbre de ciència, de rang I (a baix) a V (a dalt) ---------- */
+.talbox{width:min(980px,100%)}
+.talpunts{margin:0 auto 0 8px;font-variant:small-caps;color:var(--verm)}
+.pestanyes{display:none;gap:6px;margin-bottom:8px}
+.pestanyes button{flex:1;min-height:44px;font-family:Texturina,serif;font-variant:normal}
+.pestanyes button[aria-pressed=true]{background:var(--verm);border-color:var(--verm);color:var(--vel);box-shadow:none}
+.arbre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pagina{border:1px solid var(--rule);padding:8px 10px 0;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--vel2) 60%,transparent))}
+.pagina h3{margin:0 0 6px;text-align:center;font:700 21px/1.2 Texturina,serif;color:var(--verm);letter-spacing:.08em}
+.pagina.tancada .camins{opacity:.55}
+.pagina .avis{margin:0 0 6px;text-align:center;font-size:16px;font-style:italic;color:var(--dim)}
+.camins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cami{display:flex;flex-direction:column;align-items:stretch}
+.cami .nomcami{order:2;margin:0;padding:4px 2px 6px;text-align:center;font:700 15px/1.2 Texturina,serif;color:var(--ink);border-top:3px double var(--or)}
+.rangs{order:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:8px;position:relative}
+/* El tronc: una línia de tinta que puja pel mig de cada camí. */
+.rangs::before{content:"";position:absolute;left:50%;top:6px;bottom:0;border-left:2px solid var(--dim);opacity:.6}
+.node{position:relative;width:100%;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:3px 4px;line-height:1.15;font-variant:normal;letter-spacing:0;text-align:center;background:var(--vel);border-radius:14px}
+.node .r{font:700 15px/1.1 Texturina,serif;color:var(--dim)}
+.node .n{font-size:15px;overflow-wrap:anywhere}
+.node.apres{border:2px solid var(--verm);box-shadow:inset 0 0 0 2px var(--vel),inset 0 0 0 30px color-mix(in srgb,var(--verm) 14%,transparent)}
+.node.apres .r::before{content:"● ";color:var(--verm)}
+.node.disponible{border:2px dashed var(--verm);color:var(--verm)}
+.node.disponible .r{color:var(--verm)}.node.disponible .r::before{content:"○ "}
+.node.bloquejat{color:var(--dim);border-style:dotted}
+.node[aria-pressed=true]{outline:3px solid var(--atz);outline-offset:2px}
+.glossa{margin-top:12px;padding:10px 14px;border-left:3px double var(--verm);background:color-mix(in srgb,var(--vel2) 50%,transparent);min-height:3em}
+.glossa:empty{display:none}
+.glossa .aprendre{display:block;margin-top:10px;min-height:44px;border-color:var(--verm);color:var(--verm)}
+@media(max-width:700px){
+  .pestanyes{display:flex}
+  .arbre{grid-template-columns:minmax(0,1fr)}
+  .pagina:not(.activa){display:none}
+  .node .n{display:none}
+  .node{height:46px}
+  .talbox .dlghead{flex-wrap:wrap}
+  .talbox .dlghead button{flex:none}
+  .node .r{font-size:17px}
+}
+#taldlg button{min-height:44px}

@@ -89,8 +89,12 @@ Personatges històrics que només s'esmenten i mai no apareixen en escena: Ramon
 | `q6` | La nit de la Sibil·la | Ves a La Seu i entra-hi: és la nit de Nadal. |
 | `qj` | Una glosa per a la farga | Fes una glosa per a en Miquel que parli del ferro o del foc, a la farga (escriu glosa). |
 | `qt` | L'endevinalla d'en Guillem | Respon l'endevinalla d'en Guillem al Barri Mercantil (respon <paraula>). |
+| `qe1` | Una carta per a la llana | Escriu la carta de N'Aina per demanar llana a un paraire de la part forana, al mercat (escriu carta). |
+| `qe2` | Una carta per al carboner | Escriu la carta de mestre Jordi per al carboner de la serra, a la farga (escriu carta). |
+| `qe3` | Una carta per les posts | Escriu la carta d'en Tomeu per a un mestre d'aixa del Moll que li deu unes posts, al taller (escriu carta). |
+| `qd1` | El desafiament de Na Margalida | Respon la glosa de Na Margalida, als horts: el 2n i el 4t vers han de rimar amb el seu darrer vers, i cap vers no pot quedar coix (escriu glosa). |
 
-Ordre: q1 primer; q2, q3, q4 i q5 en qualsevol ordre (q5 requereix q4); quan q2–q5 són fetes, s'activa q6. qj (requereix q3) i qt són secundàries.
+Ordre: q1 primer; q2, q3, q4 i q5 en qualsevol ordre (q5 requereix q4); quan q2–q5 són fetes, s'activa q6. qj (requereix q3) i qt són secundàries. qe1–qe3 i qd1 són opcionals (`opcional: true`: no compten per acabar el capítol) i les obren talents (F3b): els encàrrecs d'escrivà, `can4`, en parlar amb N'Aina, En Miquel o En Tomeu; el desafiament, `glo4`, en parlar amb Na Margalida després de q3. Als encàrrecs, el client hi posa el paper (`paper_del_client`). Al desafiament, el 2n i el 4t vers han de rimar amb el darrer vers de la glosa de Na Margalida (`rima_obligada`) i no se'n pot deixar cap de coix (`sense_deixar`).
 
 Mestres de l'escriptura assistida (F3): mentre es compon la glosa de q3, Na Margalida explica els versos que no compten bé; a la de qj, ho fa en Miquel. Sense missió, ho explica el narrador.
 
@@ -104,9 +108,15 @@ Mestres de l'escriptura assistida (F3): mentre es compon la glosa de q3, Na Marg
 | `rondalla` | prosa | sí | — | mem | Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules. |
 | `carta` | prosa | no | — | cor | Salutació («Molt amat fill»), cos de més de 40 paraules, comiat («Vostra mare», «Déu vos guard») i datació («Escrita a Ciutat de Mallorca, a ... de desembre»). |
 | `exemple` | prosa | no | lul1 | eng | Narració breu («Un home...»), amb una moralitat explícita («E per açò...», «Així...») sobre la veritat, la virtut o Déu. Mínim 50 paraules. |
-| `cronica` | prosa | no | can3 | — | pendent (fase de talents) |
+| `cronica` | prosa | no | can3 | mir | Conta fets que has vist, en ordre. Comença amb la data («En l'any de la Nativitat de Nostre Senyor...», «A XXIV de desembre...»), digues on va passar, qui hi era i què va passar després, i dona'n testimoni («jo ho vaig veure», «jo hi era»). Mínim 80 paraules. |
+| `llegenda` | prosa | sí | ron4 | mem | Conta un fet meravellós o sant que diuen que va passar en un lloc de l'illa, fa molt de temps («Diuen que...», «Es conta que...»). Mínim 60 paraules. |
+| `verset` | prosa | no | lul4 | eng | Prosa breu a la manera del Llibre d'Amic e Amat de Ramon Llull. Hi surten l'amic i l'amat, hi ha una pregunta i una resposta («Demanaren a l'amic... Respòs...»), i parla de l'amor o de Déu. Entre 15 i 80 paraules. |
+| `estramps` | vers | sí | tro4 | oid | 6 versos de 10 síl·labes (fins a l'última tònica) que no rimen entre ells. |
+| `plany` | vers | no | dev4 | oid | Vers de dol devot (la Passió, la Mare de Déu als peus de la creu, un mort). 8 versos de 8 síl·labes que rimen de dos en dos (1-2, 3-4, 5-6, 7-8). |
 
-Els gèneres escrits (no orals) requereixen haver completat q4, ploma, tinter i un full de paper.
+Els gèneres escrits (no orals) requereixen haver completat q4, ploma, tinter i un full de paper. Amb el talent `dev5`, el goig i el plany es canten i passen a ser orals; als encàrrecs d'escrivà el paper el posa el client.
+
+Valoració (F3b): el verset és l'únic gènere amb un màxim de paraules (80); a la crònica hi han de ser almenys dos connectors de temps diferents; els estramps es valoren perquè cap parella de versos seguits rimi. `lul3` i `tro3` multipliquen tota la prosa i tot el vers, també els gèneres nous.
 
 Valoració (F3): la fórmula de tancament de la rondalla, el lloc i la data de la carta i la moralitat de l'exemple han de ser al final del text (darreres 25 paraules). Un text que és una llista de paraules, repeteix sempre el mateix o conté algaravia rep un factor de coherència (regles.yaml, `prosa`), i aleshores les paraules del quadern no sumen; un text sense pauses rep una penalització petita, però les paraules del quadern hi sumen. Un vers deixat amb una síl·laba de més o de menys compta la meitat.
 
@@ -124,7 +134,7 @@ Llindars de nivell (saber acumulat): 0, 150, 350, 600, 900, 1300, 1800, 2400, 31
 
 ## 7. Talents
 
-Vegeu `docs/talents.md`.
+Vegeu `docs/talents.md`. Rangs I–V per camí (rang IV a nivell V, rang V a nivell VII). Personatges que escolten les obres que el jugador torna a contar amb l'ordre `conta` (talent `ron5`, camp `escolta`): sa mare, En Tomeu, En Miquel, N'Aina, la fornera, Madò Joana i Na Margalida.
 
 ## 8. Objectes
 

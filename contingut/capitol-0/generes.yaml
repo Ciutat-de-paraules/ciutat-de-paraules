@@ -2,13 +2,16 @@
 # natura: classificació PROPOSTA per Claude, pendent de revisió.
 #
 # Vers: «versos» i «sillabes» (fins a l'última tònica); «rimes» són parelles de versos (1 = primer vers).
+#   «sense_rima»: els versos no han de rimar (estramps); es valora que cap parella de versos seguits rimi.
 # Prosa: cada criteri té punts i una sola prova sobre el text plegat (minúscules, sense accents ni puntuació):
 #   comenca: el text comença amb alguna d'aquestes fórmules
 #   conte:   el text conté alguna d'aquestes seqüències
 #   acaba:   com «conte», però a les darreres paraules (regles.yaml, prosa.tancament_paraules)
 #   mots:    el text conté algun d'aquests mots sencers
+#   minim:   amb «conte» o «mots», quants elements diferents de la llista hi han de ser (per defecte 1)
 #   patrons: expressions regulars (per a casos complexos)
 #   paraules_minimes (+ parcial): llargària. Si no s'arriba al mínim ni al parcial, tota la nota es multiplica per 0,6.
+#   paraules_maximes: amb «paraules_minimes», el text no hi pot passar (brevetat del verset).
 #   nomes_si: el criteri només compta quan es compleix la condició; si no, es dona per bo.
 # A més, un factor de coherència (regles.yaml, «prosa») abaixa la nota dels textos que són llistes de paraules,
 # repeticions o algaravia; i aleshores les paraules del quadern no sumen.
@@ -58,6 +61,40 @@
   natura: historica
   # VERIFICAR: referència general proposada, no consultada.
   font: Enciclopèdia Catalana, entrada «goigs»
+
+- id: estramps
+  nom: estramps
+  tipus: vers
+  oral: true
+  versos: 6
+  sillabes: 10
+  sense_rima: true
+  estadistica: oid
+  requereix_talent: tro4
+  # PROPOSTA (F3b): norma. La cesura (4a síl·laba) no es valora.
+  norma: 6 versos de 10 síl·labes (fins a l'última tònica) que no rimen entre ells.
+  natura: historica
+  # VERIFICAR: l'ús d'estramps (decasíl·labs sense rima) per Jordi de Sant Jordi al segle XV.
+  font: Enciclopèdia Catalana, entrada «estramp»
+
+- id: plany
+  nom: plany
+  tipus: vers
+  oral: false
+  versos: 8
+  sillabes: 8
+  rimes: [[1, 2], [3, 4], [5, 6], [7, 8]]
+  estadistica: oid
+  requereix_talent: dev4
+  # PROPOSTA (F3b): norma. Els apariats de vuit síl·labes són una simplificació del joc.
+  norma: Vers de dol devot (la Passió, la Mare de Déu als peus de la creu, un mort). 8 versos de 8 síl·labes que rimen de dos en dos (1-2, 3-4, 5-6, 7-8).
+  materia:
+    nom: Matèria de dol
+    conte: [creu, dolor, plor, plora, plorava, llagrimes, mort, morir, dol, mare de deu, verge, passio]
+    penalitzacio: 0.6
+  natura: historica
+  # VERIFICAR: font per als planys de la Mare de Déu en català medieval.
+  font: Enciclopèdia Catalana, entrada «plany»
 
 - id: rondalla
   nom: rondalla
@@ -143,8 +180,90 @@
   nom: crònica
   tipus: prosa
   oral: false
+  estadistica: mir
   requereix_talent: can3
-  bloquejat: La crònica arribarà amb el Capítol I.
+  # PROPOSTA (F3b): norma i criteris (docs/propostes/talents-f3b.md §2).
+  norma: Conta fets que has vist, en ordre. Comença amb la data («En l'any de la Nativitat de Nostre Senyor...», «A XXIV de desembre...»), digues on va passar, qui hi era i què va passar després, i dona'n testimoni («jo ho vaig veure», «jo hi era»). Mínim 80 paraules.
+  criteris:
+    - nom: Datació
+      patrons:
+        - "^(en )?(l'any|aquell any)"
+        - "^(el )?dia .{1,30} de (gener|febrer|marc|abril|maig|juny|juliol|agost|setembre|octubre|novembre|desembre)"
+        - "^a .{1,30} de (gener|febrer|marc|abril|maig|juny|juliol|agost|setembre|octubre|novembre|desembre)"
+      punts: 20
+    - nom: Lloc
+      mots: [ciutat, mallorca, bellver, seu, llotja, real, almudaina, soller, lluc, inca, manacor, pollenca, alcudia, valldemossa, randa, possessio, portopi, moll, mar]
+      punts: 15
+    - nom: Fets en ordre (dos connectors de temps)
+      conte: [despres, llavors, aleshores, l'endema, aquell dia, aquella nit, a la fi, tot seguit, mentrestant, primer]
+      minim: 2
+      punts: 20
+    - nom: Persones
+      mots: [rei, reina, bisbe, jurat, jurats, lloctinent, canonge, canonges, mossen, mercader, mercaders, mestre, frare, monja, prevere, batle, infant]
+      punts: 10
+    - nom: Testimoni
+      conte: [vaig veure, vam veure, varem veure, jo hi era, hi vaig ser, ho vaig sentir, vaig sentir, ho vaig veure]
+      punts: 15
+    - nom: Llargària ({paraules}/80 paraules)
+      paraules_minimes: 80
+      punts: 20
+      parcial: { paraules: 40, punts: 10 }
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
+  # VERIFICAR: referència general proposada, no consultada (les quatre grans cròniques catalanes: Jaume I, Desclot, Muntaner, Pere el Cerimoniós).
   font: Enciclopèdia Catalana, entrada «crònica»
+
+- id: llegenda
+  nom: llegenda
+  tipus: prosa
+  oral: true
+  estadistica: mem
+  requereix_talent: ron4
+  # PROPOSTA (F3b): norma i criteris.
+  norma: Conta un fet meravellós o sant que diuen que va passar en un lloc de l'illa, fa molt de temps («Diuen que...», «Es conta que...»). Mínim 60 paraules.
+  criteris:
+    - nom: Testimoni de la tradició
+      conte: [diuen que, es conta, conten que, segons diuen, es diu que, se diu que, contaven que]
+      punts: 20
+    - nom: Lloc de l'illa
+      mots: [ciutat, mallorca, bellver, seu, llotja, real, almudaina, soller, lluc, inca, manacor, pollenca, alcudia, valldemossa, randa, possessio, portopi, moll, mar]
+      punts: 25
+    - nom: Temps passat
+      conte: [fa molts d'anys, fa molts anys, fa molt de temps, antigament, en temps del rei, en temps dels moros, temps enrere, fa segles]
+      punts: 15
+    - nom: Meravella o miracle
+      mots: [dimoni, dimonis, fameliar, fameliars, gegant, gegants, drac, bruixa, encantada, encantades, tresor, sant, santa, mare de deu, miracle, miracles, aparicio, imatge, verge, angel]
+      punts: 20
+    - nom: Llargària ({paraules}/60 paraules)
+      paraules_minimes: 60
+      punts: 20
+      parcial: { paraules: 30, punts: 10 }
+  natura: historica
+  # VERIFICAR: referència general proposada, no consultada. Una llegenda que escriu el jugador no es presenta mai com a fet.
+  font: Enciclopèdia Catalana, entrada «llegenda»
+
+- id: verset
+  nom: verset
+  tipus: prosa
+  oral: false
+  estadistica: eng
+  requereix_talent: lul4
+  # PROPOSTA (F3b): norma i criteris.
+  # VERIFICAR (filòlegs): la forma «Respòs» de l'exemple de la norma, en grafia adaptada.
+  norma: Prosa breu a la manera del Llibre d'Amic e Amat de Ramon Llull. Hi surten l'amic i l'amat, hi ha una pregunta i una resposta («Demanaren a l'amic... Respòs...»), i parla de l'amor o de Déu. Entre 15 i 80 paraules.
+  criteris:
+    - nom: L'amic i l'amat
+      patrons: ['^(?=.*\bamic\b)(?=.*\bamat\b)']
+      punts: 30
+    - nom: Pregunta i resposta
+      conte: [demanaren, demana, pregunta, respos, respongue, respon, digues]
+      punts: 25
+    - nom: Matèria
+      mots: [amor, amar, deu, cor, plor, plors, llagrimes, veritat, virtut, enyorament, llanguiment]
+      punts: 20
+    - nom: Brevetat ({paraules} paraules; entre 15 i 80)
+      paraules_minimes: 15
+      paraules_maximes: 80
+      punts: 25
+  natura: historica
+  # VERIFICAR: que el Llibre d'Amic e Amat forma part del Blanquerna (c. 1283), amb una font abans de citar-ho enlloc.
+  font: Enciclopèdia Catalana, entrada «Llibre d'amic e amat»

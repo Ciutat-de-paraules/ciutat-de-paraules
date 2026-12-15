@@ -40,6 +40,14 @@
 <div class="legend" id="legend" data-t-aria="mapa_llocs"></div>
 <p class="q ajuda-mapa" data-t="mapa_ajuda"></p></div></div>
 
+<!-- Arbre de talents (F3b): l'obre l'ordre «talents» en mode assistit. Els nodes i la fitxa els dibuixa main.ts. -->
+<div id="taldlg" class="dlg" hidden role="dialog" aria-modal="true" data-t-aria="talents_dialeg">
+<div class="dlgbox talbox"><div class="dlghead"><p class="lbl" data-t="talents_dialeg"></p><p class="talpunts" id="talpunts"></p><button type="button" id="talclose" data-t="talents_tanca"></button></div>
+<div class="pestanyes" id="talpest" role="group" data-t-aria="talents_branques"></div>
+<div class="arbre" id="arbre"></div>
+<div class="glossa" id="glossa" aria-live="polite"></div>
+<p class="q ajuda-mapa" data-t="talents_ajuda"></p></div></div>
+
 <script type="module" src="/src/ui/main.ts"></script>
 </body>
 </html>

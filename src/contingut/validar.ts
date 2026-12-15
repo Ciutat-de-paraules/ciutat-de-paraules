@@ -46,6 +46,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       existeix(C.objectes, s.te, fitxer, on, 'objecte');
       existeix(C.regles.estadistiques, s.estadistica, fitxer, on, 'estadística');
       existeix(C.sales, s.sala, fitxer, on, 'sala');
+      existeix(C.talents, s.talent, fitxer, on, 'talent');
       s.missions_completes?.forEach((m) => existeix(C.missions, m, fitxer, on, 'missió'));
     }
   };
@@ -147,6 +148,14 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       existeix(C.generes, M.escriptura.genere, f, on + ' → escriptura', 'gènere');
       existeix(C.sales, M.escriptura.sala, f, on + ' → escriptura', 'sala');
       existeix(C.pnj, M.escriptura.mestre, f, on + ' → escriptura.mestre', 'PNJ');
+      const G = C.generes[M.escriptura.genere];
+      if (G && M.escriptura.rima_obligada) {
+        if (G.tipus !== 'vers') err(f, on + ' → escriptura.rima_obligada', 'només per a gèneres de vers');
+        else M.escriptura.rima_obligada.versos.forEach((v) => { if (v > G.versos!) err(f, on + ' → escriptura.rima_obligada', `el vers ${v} passa del vers ${G.versos}`); });
+        text(M.escriptura.rima_obligada.amb, f, on + ' → escriptura.rima_obligada');
+      }
+      if (G && M.escriptura.sense_deixar && G.tipus !== 'vers') err(f, on + ' → escriptura.sense_deixar', 'només per a gèneres de vers');
+      if (G && M.escriptura.paper_del_client && G.oral) avis(f, on + ' → escriptura.paper_del_client', 'el gènere és oral: no gasta paper');
       efectes(M.escriptura.exit, f, on + ' → escriptura.exit'); efectes(M.escriptura.fracas, f, on + ' → escriptura.fracas');
     }
     if (M.copia) { existeix(C.sales, M.copia.sala, f, on + ' → copia', 'sala'); efectes(M.copia.exit, f, on + ' → copia.exit'); efectes(M.copia.fracas, f, on + ' → copia.fracas'); }
@@ -161,14 +170,21 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     existeix(C.branques, T.branca, f, on, 'branca');
     existeix(C.talents, T.requereix, f, on, 'talent');
     existeix(C.generes, T.efectes.desbloqueja, f, on, 'gènere');
-    for (const g of [...Object.keys(T.efectes.qualitat ?? {}), ...Object.keys(T.efectes.saber ?? {}), ...(T.efectes.rima_assonant_plena ?? [])]) existeix(C.generes, g, f, on + ' → efectes', 'gènere');
-    for (const s of Object.keys(T.efectes.estadistica ?? {})) existeix(C.regles.estadistiques, s, f, on + ' → efectes', 'estadística');
+    const E = T.efectes;
+    for (const g of [...Object.keys(E.qualitat ?? {}), ...Object.keys(E.saber ?? {}), ...(E.rima_assonant_plena ?? []),
+      ...Object.keys(E.cost ?? {}), ...Object.keys(E.saber_lliure ?? {}), ...(E.oral ?? []), ...(E.contar?.generes ?? []),
+      ...(E.cita_final ? [E.cita_final.genere] : [])]) existeix(C.generes, g, f, on + ' → efectes', 'gènere');
+    for (const s of [...Object.keys(E.estadistica ?? {}), ...(E.estadistica_alternativa ? [E.estadistica_alternativa.estadistica] : [])]) existeix(C.regles.estadistiques, s, f, on + ' → efectes', 'estadística');
+    if (E.oral?.some((g) => C.generes[g]?.oral)) avis(f, on + ' → efectes.oral', 'algun d\'aquests gèneres ja és oral');
+    // El gènere que desbloqueja un talent el demana (i a l'inrevés).
+    if (E.desbloqueja && C.generes[E.desbloqueja] && C.generes[E.desbloqueja].requereix_talent !== T.id) err(f, on, `desbloqueja «${E.desbloqueja}», però el gènere no el demana (requereix_talent)`);
   }
   for (const B of Object.values(C.branques)) { existeix(C.missions, B.s_obre_amb, cap('branques.yaml'), B.id, 'missió'); text(B.avis, cap('branques.yaml'), B.id); }
   for (const G of Object.values(C.generes)) {
     const f = cap('generes.yaml'), on = G.id;
     natura(G, f, on);
     existeix(C.talents, G.requereix_talent, f, on, 'talent');
+    if (G.requereix_talent && C.talents[G.requereix_talent] && C.talents[G.requereix_talent].efectes.desbloqueja !== G.id) err(f, on, `demana «${G.requereix_talent}», però el talent no el desbloqueja`);
     existeix(C.regles.estadistiques, G.estadistica, f, on, 'estadística');
     G.rimes?.forEach(([a, b]) => { if (a > G.versos! || b > G.versos!) err(f, on, `la rima ${a}-${b} passa del vers ${G.versos}`); });
     G.criteris?.forEach((c, i) => {

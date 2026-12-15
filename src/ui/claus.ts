@@ -8,7 +8,9 @@ export const CLAUS_INTERFICIE = [
   'barra', 'mode_titol', 'mode_assistit', 'mode_ordres', 'tema_titol', 'tema_clar', 'tema_fosc', 'tema_auto',
   'partida_menu', 'reinicia_confirma', 'placeholder_nom', 'placeholder_resposta',
   'accions', 'grup_crea', 'grup_composicio', 'grup_camins', 'grup_parla', 'grup_examina', 'grup_coses', 'grup_escriptura', 'grup_tu',
-  'escriu_tu', 'duus', 'duus_res', 'comptador_buit', 'comptador'
+  'escriu_tu', 'duus', 'duus_res', 'comptador_buit', 'comptador',
+  'talents_dialeg', 'talents_tanca', 'talents_punts', 'talents_ajuda', 'talents_branques', 'talent_aria',
+  'talent_estat_apres', 'talent_estat_disponible', 'talent_estat_bloquejat', 'talents_aprendre'
 ] as const;
 
 export type ClauInterficie = (typeof CLAUS_INTERFICIE)[number];

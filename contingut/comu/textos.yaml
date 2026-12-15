@@ -72,8 +72,36 @@ fitxa_cap: "**{nom}** — {titol} (nivell {nivell})\n{origen}\nSaber: {saber} / 
 fitxa_punts: "\nTens {punts} punt(s) per [[millora oïda|millorar]] una estadística (millora memòria | enginy | oïda | mirada | cortesia)."
 talents_cap: "**Talents** — punts disponibles: {punts}\n"
 branca_tancada: "(tancada: {condicio})"
-talent_apres: "● **{nom}** ~[{id}, niv. {nivell}] {descripcio}~"
-talent_disponible: "○ [[aprèn {id}|{nom}]] ~[{id}, niv. {nivell}] {descripcio}~"
+# PROPOSTA (F3b): l'arbre al foli, una línia per camí (● après, ○ disponible, · encara no).
+talent_apres: "● {rang} [[talents {id}|{nom}]]"
+# PROPOSTA (F3b)
+talent_disponible: "○ {rang} [[talents {id}|**{nom}**]]"
+# PROPOSTA (F3b)
+talent_tancat: "~· {rang}~"
+# PROPOSTA (F3b)
+talents_peu: "\n~Clica un talent, o escriu «talents <nom>», per veure què fa i què cal per aprendre'l.~"
+# PROPOSTA (F3b): fitxa d'un talent («talents <nom>» o clic a l'arbre).
+talent_fitxa: "**{nom}** · {cami}, rang {rang} ({branca})\n{descripcio}\n~Cal: nivell {nivell}{requisit}.~"
+# PROPOSTA (F3b)
+talent_requisit: " i «{talent}»"
+# PROPOSTA (F3b)
+talent_fitxa_genere: "~Norma ({genere}): {norma}~"
+# PROPOSTA (F3b)
+talent_estat_apres: ● Ja el tens.
+# PROPOSTA (F3b)
+talent_estat_disponible: "○ [[aprèn {id}|Aprèn-lo]] · et queden {punts} punts de talent."
+# PROPOSTA (F3b)
+talent_estat_pots: "○ El pots aprendre: et queden {punts} punts de talent."
+# PROPOSTA (F3b)
+talent_estat_bloquejat: "· Encara no: {motiu}."
+# PROPOSTA (F3b)
+talent_motiu_branca: la branca és tancada ({condicio})
+# PROPOSTA (F3b)
+talent_motiu_requereix: cal «{talent}»
+# PROPOSTA (F3b)
+talent_motiu_nivell: cal nivell {nivell}
+# PROPOSTA (F3b)
+talent_motiu_punts: no tens punts de talent
 talent_desconegut: No conec aquest talent. Mira [[talents]].
 talent_ja: Ja el tens.
 talent_branca_tancada: La branca de {branca} encara és tancada.
@@ -118,6 +146,38 @@ rima_cap: "✗ rima v.{a}–v.{b}: no rimen"
 criteri_ok: ✓ {nom}
 criteri_parcial: ≈ {nom}
 criteri_ko: ✗ {nom}
+# PROPOSTA (F3b): encàrrecs d'escrivà (talent «Escrivà de plaça»).
+paper_del_client: "(El paper el posa qui t'ho encarrega: no en gastes cap.)"
+# PROPOSTA (F3b): desafiament de gloses (talent «Desafiament»).
+rima_obligada_ok: "✓ v.{versos}: rimen amb «-{rima}», la rima que t'han donada"
+# PROPOSTA (F3b)
+rima_obligada_ko: "✗ v.{versos}: havien de rimar amb «-{rima}», la rima que t'han donada"
+# PROPOSTA (F3b)
+vers_deixat_missio: "✗ Has deixat un vers coix: en un desafiament, no val."
+# PROPOSTA (F3b): estramps (versos sense rima).
+rima_sobra: "✗ v.{a}–v.{b}: rimen, i aquí no han de rimar"
+# PROPOSTA (F3b)
+sense_rima_ok: ✓ Cap vers no rima amb el següent
+# PROPOSTA (F3b): talent «Cronista». Ara només s'aplica a la crònica (gènere femení).
+cita_final: "Al llibre del capítol hi queda escrita la teva {genere}:"
+# PROPOSTA (F3b): ordre «conta» (talent «Rondalla que corre»).
+conta_sense_talent: Encara no tens cap talent per tornar a contar les teves obres.
+# PROPOSTA (F3b)
+conta_quina: "Quina obra vols contar? {obres}."
+# PROPOSTA (F3b)
+conta_cap_obra: No tens cap obra prou bona per contar-la (una rondalla o una llegenda de grau Bo o més).
+# PROPOSTA (F3b)
+conta_no_val: "Aquesta obra no es pot contar: ha de ser una rondalla o una llegenda de grau Bo o més."
+# PROPOSTA (F3b)
+conta_no_escolta: "{pnj} ara no està per rondalles."
+# PROPOSTA (F3b)
+conta_avui: "{pnj} ja te n'ha escoltada una avui. Torna-hi un altre dia."
+# PROPOSTA (F3b)
+conta_ja: "{pnj} ja la coneix: ja l'hi havies contada."
+# PROPOSTA (F3b)
+conta_ningu: Aquí no hi ha ningú que l'escolti, o ja tothom l'ha sentida.
+# PROPOSTA (F3b)
+conta_escolta: "{pnj} deixa la feina i t'escolta fins al final. Quan acabes, somriu: «Aquesta la contaré jo també.»"
 massa_curta: "✗ Massa curta: la resta de la valoració queda reduïda"
 
 # --- Escriptura assistida (F3): el vers coix s'explica en lloc de castigar-lo ---
@@ -201,6 +261,8 @@ ajuda: "**Comandaments**\n\
   **copia** ~exercici de copista~\n\
   **obres · llegeix <núm>** ~el que has escrit~\n\
   **respon <paraula>** ~endevinalles~\n\
+  **talents <nom>** ~què fa un talent i què cal per aprendre'l~\n\
+  **conta <núm>** ~torna a contar una obra teva (amb el talent que ho permet)~\n\
   **compra <cosa> · menja coca** ~~\n\
   **dorm · espera** ~a ca vostra recuperes l'Ànim; esperar passa una hora~\n\
   **missions (diari)** ~~\n\
@@ -249,3 +311,5 @@ accio_espera: Espera una hora
 accio_apren: "Aprèn: {talent}"
 # PROPOSTA
 accio_millora: Millora {estadistica}
+# PROPOSTA (F3b)
+accio_conta: Conta {obra} a {pnj}

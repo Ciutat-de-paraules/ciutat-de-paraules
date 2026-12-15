@@ -36,7 +36,7 @@ describe('accions del mode assistit', () => {
     const r = jugaClics(C, motor, GUIO, motor.inicia());
     expect(r.problemes).toEqual([]);
     const S = motor.estat()!;
-    expect(Object.keys(C.missions).filter((m) => S.missions[m] !== 2)).toEqual([]);
+    expect(Object.keys(C.missions).filter((m) => !C.missions[m].opcional && S.missions[m] !== 2)).toEqual([]);
     expect(S.sala).toBe(GUIO.final!.sala);
   });
 
@@ -107,6 +107,17 @@ describe('accions del mode assistit', () => {
   });
 });
 
+/** Partida preparada al taller d'en Tomeu, a nivell VII, amb el camí del Rondaller sencer i una rondalla Excel·lent. */
+function ambTalentsDeRangV(): Motor {
+  const p = partidaNova(1);
+  p.ordre('Aina'); p.ordre('al·lota'); p.ordre('1');
+  const S = p.motor.estat()!;
+  Object.assign(S, { sala: 'taller', nivell: 7, saber: 1800, branques: { prosa: true, vers: true } });
+  for (const k of ['ron1', 'ron2', 'ron3', 'ron4', 'ron5']) S.talents[k] = 1;
+  S.obres.push({ genere: 'rondalla', text: 'Això era i no era...', qualitat: 90, dia: S.dia });
+  return clona(p.motor);
+}
+
 describe('paritat ordres ↔ clics (D08)', () => {
   /** Verbs als quals correspon una ordre (per la primera paraula; les direccions són «anar»). */
   const verbsDe = (ordre: string): string[] => {
@@ -124,6 +135,9 @@ describe('paritat ordres ↔ clics (D08)', () => {
       ordresFixes(C, m.vista()).forEach(afegeix);
       enllacos(darrera).forEach(afegeix);
     });
+    // «conta» demana un talent de rang V (nivell VII), que no s'assoleix al pròleg: es prova en una partida preparada.
+    const m = ambTalentsDeRangV();
+    m.accions().forEach((a) => afegeix(a.ordre));
     // «agafa» només respon que aquí no hi ha res per agafar: no és cap acció del joc.
     const EXCEPCIONS = ['agafar'];
     const falten = Object.keys(C.ordres.verbs).filter((k) => !coberts.has(k) && !EXCEPCIONS.includes(k));

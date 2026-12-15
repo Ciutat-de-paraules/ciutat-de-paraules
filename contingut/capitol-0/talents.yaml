@@ -1,7 +1,12 @@
 # Talents. Es compren amb punts de talent en pujar de nivell, dins una branca oberta (branques.yaml).
 # natura: classificació PROPOSTA per Claude, pendent de revisió.
-# efectes: qualitat (multiplicador per gènere), saber (multiplicador del saber guanyat), estadistica (+n),
-#          desbloqueja (gènere), rima_assonant_plena (gèneres), cost_vers (Ànim que costa escriure vers).
+# Rangs I–V per camí (proposta F3b aprovada: docs/propostes/talents-f3b.md). El rang es dedueix de «requereix».
+# efectes: qualitat (multiplicador per gènere), qualitat_tipus (per a tota la prosa o tot el vers),
+#          saber (multiplicador del saber guanyat), saber_lliure (només obres fora de missió), estadistica (+n),
+#          desbloqueja (gènere), rima_assonant_plena (gèneres), cost_vers (Ànim que costa escriure vers),
+#          cost (Ànim per gènere), estadistica_alternativa, oral (gèneres que es canten), contar (ordre «conta»),
+#          cita_final (obra que es llegeix en acabar el capítol).
+# Els rangs IV i V i les missions que obren es descriuen a docs/talents.md.
 
 - id: ron1
   branca: prosa
@@ -38,6 +43,32 @@
       rondalla: 1.5
   natura: versemblant
 
+# PROPOSTA (F3b): nom i descripció.
+- id: ron4
+  branca: prosa
+  cami: Rondaller
+  nom: Es conta que
+  nivell: 5
+  requereix: ron3
+  descripcio: "Desbloqueja el gènere «llegenda»: un fet meravellós que diuen que va passar en un lloc de l'illa."
+  efectes:
+    desbloqueja: llegenda
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: ron5
+  branca: prosa
+  cami: Rondaller
+  nom: Rondalla que corre
+  nivell: 7
+  requereix: ron4
+  descripcio: Pots tornar a contar les teves rondalles i llegendes bones a la gent del poble, i et donen saber.
+  efectes:
+    contar:
+      generes: [rondalla, llegenda]
+      qualitat_minima: 75
+  natura: versemblant
+
 - id: lul1
   branca: prosa
   cami: Doctrinal (lul·lià)
@@ -68,10 +99,34 @@
   requereix: lul2
   descripcio: +15% de qualitat a tota la prosa.
   efectes:
-    qualitat:
-      rondalla: 1.15
-      carta: 1.15
-      exemple: 1.15
+    qualitat_tipus:
+      prosa: 1.15
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: lul4
+  branca: prosa
+  cami: Doctrinal (lul·lià)
+  nom: Amic e Amat
+  nivell: 5
+  requereix: lul3
+  descripcio: "Desbloqueja el gènere «verset»: prosa breu de pregunta i resposta, a la manera del Llibre d'Amic e Amat."
+  efectes:
+    desbloqueja: verset
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: lul5
+  branca: prosa
+  cami: Doctrinal (lul·lià)
+  nom: Art general
+  nivell: 7
+  requereix: lul4
+  descripcio: A tota la prosa, si el teu Enginy és més alt que l'estadística del gènere, compta l'Enginy.
+  efectes:
+    estadistica_alternativa:
+      tipus: prosa
+      estadistica: eng
   natura: versemblant
 
 - id: can1
@@ -103,9 +158,37 @@
   nom: Crònica
   nivell: 4
   requereix: can2
-  descripcio: Desbloquejarà la crònica (capítol I).
+  # PROPOSTA (F3b)
+  descripcio: "Desbloqueja el gènere «crònica»: fets que has vist, amb data, lloc i testimoni."
   efectes:
     desbloqueja: cronica
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció. Obre les missions qe1, qe2 i qe3 (pnj.yaml, condició «talent»).
+- id: can4
+  branca: prosa
+  cami: Cancelleria
+  nom: Escrivà de plaça
+  nivell: 5
+  requereix: can3
+  descripcio: "Hi ha gent que et demana cartes per encàrrec: et paguen i hi posen el paper."
+  efectes: {}
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: can5
+  branca: prosa
+  cami: Cancelleria
+  nom: Cronista
+  nivell: 7
+  requereix: can4
+  descripcio: Les cròniques donen el doble de saber, i en acabar el capítol es llegeix la teva millor crònica.
+  efectes:
+    saber:
+      cronica: 2
+    cita_final:
+      genere: cronica
+      qualitat_minima: 75
   natura: versemblant
 
 - id: glo1
@@ -143,6 +226,32 @@
       glosa: 1.5
   natura: versemblant
 
+# PROPOSTA (F3b): nom i descripció. Obre la missió qd1 (pnj.yaml, condició «talent»).
+- id: glo4
+  branca: vers
+  cami: Glosador
+  nom: Desafiament
+  nivell: 5
+  requereix: glo3
+  descripcio: "Na Margalida et desafia: has de respondre la seva glosa agafant-li la rima."
+  efectes: {}
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: glo5
+  branca: vers
+  cami: Glosador
+  nom: Glosador de fama
+  nivell: 7
+  requereix: glo4
+  descripcio: Glosar no et cansa, i les gloses que fas pel teu compte donen el doble de saber.
+  efectes:
+    cost:
+      glosa: 0
+    saber_lliure:
+      glosa: 2
+  natura: versemblant
+
 - id: tro1
   branca: vers
   cami: Trobador
@@ -173,10 +282,34 @@
   requereix: tro2
   descripcio: +15% de qualitat a tot el vers.
   efectes:
-    qualitat:
-      glosa: 1.15
-      cobla: 1.15
-      goig: 1.15
+    qualitat_tipus:
+      vers: 1.15
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: tro4
+  branca: vers
+  cami: Trobador
+  nom: Estramps
+  nivell: 5
+  requereix: tro3
+  descripcio: "Desbloqueja els «estramps»: versos de deu síl·labes que no rimen."
+  efectes:
+    desbloqueja: estramps
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: tro5
+  branca: vers
+  cami: Trobador
+  nom: Mirada de trobador
+  nivell: 7
+  requereix: tro4
+  descripcio: A tot el vers, si la teva Mirada és més alta que l'estadística del gènere, compta la Mirada.
+  efectes:
+    estadistica_alternativa:
+      tipus: vers
+      estadistica: mir
   natura: versemblant
 
 - id: dev1
@@ -210,5 +343,29 @@
   efectes:
     saber:
       goig: 2
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: dev4
+  branca: vers
+  cami: Devot
+  nom: Plany
+  nivell: 5
+  requereix: dev3
+  descripcio: "Desbloqueja el «plany»: vers de dol devot, en apariats de vuit síl·labes."
+  efectes:
+    desbloqueja: plany
+  natura: versemblant
+
+# PROPOSTA (F3b): nom i descripció.
+- id: dev5
+  branca: vers
+  cami: Devot
+  nom: Goigs cantats
+  nivell: 7
+  requereix: dev4
+  descripcio: "Els goigs i els planys es canten: ja no et calen ploma, tinter ni paper."
+  efectes:
+    oral: [goig, plany]
   natura: versemblant
 

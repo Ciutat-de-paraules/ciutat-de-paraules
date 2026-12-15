@@ -25,7 +25,13 @@ export const CLAUS_TEXT = [
   'accio_fi', 'accio_cancel', 'accio_dorm', 'accio_espera', 'accio_apren', 'accio_millora',
   'vers_quasi', 'coix_narrador', 'coix_mestre', 'consell_sobra', 'consell_falta',
   'consell_final', 'consell_final_mestre', 'coix_tria', 'sobra_u', 'sobra_n', 'falta_u', 'falta_n', 'coherencia_llista', 'coherencia_repeticio',
-  'coherencia_algaravia', 'coherencia_sense_frases', 'valoracio_coherencia', 'ordre_deixa', 'accio_deixa'
+  'coherencia_algaravia', 'coherencia_sense_frases', 'valoracio_coherencia', 'ordre_deixa', 'accio_deixa',
+  // F3b · talents
+  'talent_tancat', 'talents_peu', 'talent_fitxa', 'talent_requisit', 'talent_fitxa_genere', 'talent_estat_apres',
+  'talent_estat_disponible', 'talent_estat_pots', 'talent_estat_bloquejat', 'talent_motiu_branca', 'talent_motiu_requereix',
+  'talent_motiu_nivell', 'talent_motiu_punts', 'paper_del_client', 'rima_obligada_ok', 'rima_obligada_ko', 'vers_deixat_missio',
+  'rima_sobra', 'sense_rima_ok', 'cita_final', 'conta_sense_talent', 'conta_quina', 'conta_cap_obra', 'conta_no_val',
+  'conta_no_escolta', 'conta_avui', 'conta_ja', 'conta_ningu', 'conta_escolta', 'accio_conta'
 ] as const;
 
 export type ClauText = (typeof CLAUS_TEXT)[number];

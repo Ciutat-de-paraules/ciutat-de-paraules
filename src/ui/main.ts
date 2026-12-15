@@ -7,7 +7,7 @@ import './estil.css';
 import { carregaContingut, type Contingut, type ErrorContingut, type FitxersContingut } from '../contingut/carrega.ts';
 import { validaReferencies } from '../contingut/validar.ts';
 import { analitzaVers, encaixa } from '../metrica/metrica.ts';
-import { GRUPS_ACCIO, Motor, romana, type Vista } from '../motor/motor.ts';
+import { GRUPS_ACCIO, Motor, romana, type ArbreTalents, type Vista } from '../motor/motor.ts';
 import { el, type Linia } from '../motor/sortida.ts';
 import { llocsMapa, ordreAnar, ordresPartida } from './accions-fixes.ts';
 import type { ClauInterficie } from './claus.ts';
@@ -23,7 +23,7 @@ type Tema = 'light' | 'dark' | 'auto';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const out = $('out'), inp = $<HTMLInputElement>('cmd'), form = $<HTMLFormElement>('f');
-const pimg = $<HTMLImageElement>('pimg'), pnm = $('pnm'), pcap = $('pcap'), por = $('por'), dlg = $('mapdlg');
+const pimg = $<HTMLImageElement>('pimg'), pnm = $('pnm'), pcap = $('pcap'), por = $('por'), dlg = $('mapdlg'), taldlg = $('taldlg');
 
 const llegeix = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const escriuLocal = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sense desat */ } };
@@ -86,6 +86,8 @@ function comenca(C: Contingut): void {
     escena: (id) => { escena = id; pinta(); },
     retrat: (id, nom) => { retrat = id && C.pnj[id] ? { id, nom: nom ?? C.pnj[id].nom } : null; pinta(); },
     obreMapa: () => obreMapa(),
+    // L'arbre s'obre sol només en mode assistit; en mode d'ordres, «talents» només escriu al foli.
+    obreTalents: () => { if (mode === 'assistit') obreArbre(); },
     magatzem: {
       llegeix: () => llegeix(CLAU_DESAT),
       escriu: (d) => escriuLocal(CLAU_DESAT, d),
@@ -243,6 +245,7 @@ function comenca(C: Contingut): void {
     const p = C.sales[alMapa(v, v.sala)]?.mapa;
     if (p) $('dot').setAttribute('style', posicio(p));
     if (!dlg.hidden) dibuixaMapa();
+    if (!taldlg.hidden) dibuixaArbre();
     $('place').textContent = v.nomSala;
     $('time').textContent = `${v.hora} · ${v.data}`;
     $('pad').innerHTML = v.sortides.map((e) => `<button type="button" data-c="${escapa(e.nomDir)}" title="${escapa(e.nomSala)}">${escapa(e.nomDir)}</button>`).join('');
@@ -270,12 +273,57 @@ function comenca(C: Contingut): void {
   function tancaMapa(): void { dlg.hidden = true; (focusAbans && document.contains(focusAbans) ? focusAbans : inp).focus(); }
   $('mapclose').addEventListener('click', tancaMapa);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) tancaMapa(); });
+
+  /* ---------- arbre de talents (F3b) ---------- */
+
+  /** Branca que es veu a pantalla estreta (una cada vegada) i talent del qual es mostra la fitxa. */
+  let brancaVista: string | null = null, talentVist: string | null = null;
+  function dibuixaArbre(): void {
+    const A: ArbreTalents | null = motor.arbreTalents();
+    if (!A) return;
+    brancaVista ??= A.branques.find((b) => b.oberta)?.id ?? A.branques[0].id;
+    $('talpunts').textContent = R('talents_punts', { punts: A.punts });
+    $('talpest').innerHTML = A.branques.map((b) =>
+      `<button type="button" data-branca="${escapa(b.id)}" aria-pressed="${b.id === brancaVista}">${escapa(b.titol)}</button>`).join('');
+    const estat = { apres: R('talent_estat_apres'), disponible: R('talent_estat_disponible'), bloquejat: R('talent_estat_bloquejat') };
+    $('arbre').innerHTML = A.branques.map((b) =>
+      `<section class="pagina${b.oberta ? '' : ' tancada'}${b.id === brancaVista ? ' activa' : ''}" aria-label="${escapa(b.titol)}"><h3>${escapa(b.titol)}</h3>` +
+      (b.oberta ? '' : `<p class="avis">${escapa(b.tancada)}</p>`) +
+      '<div class="camins">' + b.camins.map((c) =>
+        `<div class="cami"><p class="nomcami">${escapa(c.nom)}</p><ol class="rangs">` + c.talents.map((t) =>
+          `<li><button type="button" class="node ${t.estat}" data-talent="${escapa(t.id)}" aria-pressed="${t.id === talentVist}"` +
+          ` aria-label="${escapa(R('talent_aria', { cami: c.nom, rang: t.rang, nom: t.nom, estat: estat[t.estat] }))}">` +
+          `<span class="r">${escapa(t.rang)}</span><span class="n">${escapa(t.nom)}</span></button></li>`).join('') +
+        '</ol></div>').join('') + '</div></section>').join('');
+    const T = talentVist ? A.branques.flatMap((b) => b.camins.flatMap((c) => c.talents)).find((t) => t.id === talentVist) : undefined;
+    $('glossa').innerHTML = T ? html(T.fitxa) + (T.estat === 'disponible'
+      ? `<button type="button" class="aprendre" data-c="${escapa(`${A.ordreAprendre} ${T.id}`)}">${escapa(R('talents_aprendre'))}</button>` : '') : '';
+  }
+  function obreArbre(): void {
+    if (!taldlg.hidden) { dibuixaArbre(); return; }
+    focusAbans = document.activeElement as HTMLElement | null;
+    talentVist = null;
+    dibuixaArbre(); taldlg.hidden = false; $('talclose').focus();
+  }
+  function tancaArbre(): void { taldlg.hidden = true; (focusAbans && document.contains(focusAbans) ? focusAbans : inp).focus(); }
+  $('talclose').addEventListener('click', tancaArbre);
+  taldlg.addEventListener('click', (e) => {
+    if (e.target === taldlg) { tancaArbre(); return; }
+    const t = e.target as HTMLElement;
+    const node = t.closest<HTMLElement>('[data-talent]'), pest = t.closest<HTMLElement>('[data-branca]');
+    if (node) { talentVist = node.dataset.talent!; dibuixaArbre(); taldlg.querySelector<HTMLElement>(`[data-talent="${talentVist}"]`)?.focus(); }
+    else if (pest) { brancaVista = pest.dataset.branca!; talentVist = null; dibuixaArbre(); taldlg.querySelector<HTMLElement>(`[data-branca="${brancaVista}"]`)?.focus(); }
+  });
+
+  /** Diàleg obert ara mateix (mapa o arbre), si n'hi ha. */
+  const dialegObert = (): HTMLElement | null => (!dlg.hidden ? dlg : !taldlg.hidden ? taldlg : null);
   document.addEventListener('keydown', (e) => {
-    if (dlg.hidden) return;
-    if (e.key === 'Escape') { tancaMapa(); return; }
+    const D = dialegObert();
+    if (!D) return;
+    if (e.key === 'Escape') { if (D === dlg) tancaMapa(); else tancaArbre(); return; }
     if (e.key !== 'Tab') return;
     // El focus no surt del diàleg mentre és obert.
-    const f = [...dlg.querySelectorAll<HTMLElement>('button')].filter((b) => b.offsetParent !== null);
+    const f = [...D.querySelectorAll<HTMLElement>('button')].filter((b) => b.offsetParent !== null);
     if (!f.length) return;
     const [primer, darrer] = [f[0], f[f.length - 1]];
     if (e.shiftKey && document.activeElement === primer) { darrer.focus(); e.preventDefault(); }
@@ -292,6 +340,11 @@ function comenca(C: Contingut): void {
     let ll = motor.ordre(c);
     if (clic && c && ll[0]?.classe !== 'echo') ll = [{ classe: 'echo', f: [el('span', 'you', motor.textPla('eco', { ordre: c }))] }, ...ll];
     escriu(ll);
+    if (!taldlg.hidden) {
+      // Des de l'arbre, «aprèn» deixa el diàleg obert: el focus torna al talent (o al botó de tancar).
+      (taldlg.querySelector<HTMLElement>(`[data-talent="${talentVist}"]`) ?? $('talclose')).focus();
+      return;
+    }
     if (!dlg.hidden) return;
     if (!clic || calEscriure(motor.vista())) inp.focus();
     else document.querySelector<HTMLElement>('#accions-viu button')?.focus({ preventScroll: true });

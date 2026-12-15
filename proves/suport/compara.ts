@@ -6,7 +6,9 @@ import { partidaPrototip } from './prototip.ts';
 import { contingut, partidaNova } from './partida.ts';
 import { valoradorPrototip } from './valorador-prototip.ts';
 
-export interface Guio { llavor: number; abans?: string; ordres: (string | number)[]; final?: { missions?: Record<string, number>; sala?: string } }
+/** Estat que ha de tenir la partida en acabar un guió (scripts/partida.ts). */
+export interface Final { missions?: Record<string, number>; sala?: string; talents?: string[] }
+export interface Guio { llavor: number; abans?: string; ordres: (string | number)[]; final?: Final }
 
 /** Llegeix un guió de partida. Amb «abans: altre.yaml», les ordres d'aquell guió van primer. */
 export function llegeixGuio(cami: string): Guio {
@@ -48,6 +50,11 @@ const DIVERGENCIES_APROVADES: [prototip: RegExp, nou: RegExp][] = [
   // N17: concordança.
   [/grossa i rialler /g, /grossa i riallera /g]
 ];
+/** Ordres la sortida de les quals ha canviat de manera aprovada i ja no es compara amb el prototip (l'estat, sí).
+    F3b (proposta de talents aprovada el 15-12-2026): l'arbre de talents té rangs IV–V i un format nou, i l'ajuda
+    explica «talents <nom>» i «conta». */
+const ORDRES_DIVERGENTS_APROVADES: RegExp[] = [/^talents?$/i, /^ajuda$/i];
+
 function aplicaDivergencies(h: string, costat: 0 | 1): string {
   return DIVERGENCIES_APROVADES.reduce((t, parella, i) => t.replace(parella[costat], `⟨canvi aprovat ${i}⟩`), h);
 }
@@ -61,7 +68,7 @@ export function compara(guio: Guio): Diferencia[] {
   const linies = (l: { html: string; classe: string }[], costat: 0 | 1) => l.map((x) => `[${x.classe}] ${aplicaDivergencies(normalitza(x.html), costat)}`);
   const comprova = (pas: number, ordre: string, a: { html: string; classe: string }[], b: { html: string; classe: string }[]) => {
     const la = linies(a, 0), lb = linies(b, 1);
-    if (JSON.stringify(la) !== JSON.stringify(lb)) difs.push({ pas, ordre, que: 'sortida', prototip: la, nou: lb });
+    if (!ORDRES_DIVERGENTS_APROVADES.some((re) => re.test(ordre.trim())) && JSON.stringify(la) !== JSON.stringify(lb)) difs.push({ pas, ordre, que: 'sortida', prototip: la, nou: lb });
     const ea = estatPrototip(P.estat()), eb = estatNou(N.motor.estat());
     if (JSON.stringify(ea) !== JSON.stringify(eb)) difs.push({ pas, ordre, que: 'estat', prototip: ea, nou: eb });
     // Imatges: escena del prototip (nom d'imatge) contra sala del motor nou; retrats per nom de personatge.
