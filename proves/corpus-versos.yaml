@@ -618,7 +618,7 @@
   metrica: 7a8b7b7a
   versos:
     - { vers: "Ses mudances de sa lluna,", sillabes: 7 }
-    # VERIFICAR: la fitxa diu 8, però el vers en fa 7 en qualsevol lectura (si les me vols dir m'as·sec).
+    # La fitxa diu 8; l'escansió natural en fa 7. L'autor accepta tots dos recomptes (15-12-2026).
     - { vers: "si les me vols dir, m’assec:", sillabes: 8 }
     - { vers: "dotze, onze, deu, nou, vuit, set,", sillabes: 7 }
     - { vers: "sis, cinc, quatre, tres, dos, una.", sillabes: 7 }

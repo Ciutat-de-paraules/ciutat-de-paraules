@@ -134,7 +134,6 @@ consell_falta: "Hi {quantes}: afegeix-hi una paraula curta."
 # PROPOSTA (veu del narrador)
 consell_final: "Recorda que només es compta fins a la darrera síl·laba forta: el que ve després («{sobren}») ja no compta."
 # PROPOSTA (veu del mestre: «se compta» i «s'última», com Na Margalida a pnj.yaml)
-# VERIFICAR: «el que ve després» en boca d'un personatge popular (o «lo que»), per als filòlegs.
 consell_final_mestre: "Recorda que només se compta fins a s'última síl·laba forta: el que ve després («{sobren}») ja no compta."
 # PROPOSTA
 coix_tria: "~Torna a escriure el vers {n}, o [[deixa'l]] tal com és.~"
