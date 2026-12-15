@@ -5,10 +5,13 @@
 # Prosa: cada criteri té punts i una sola prova sobre el text plegat (minúscules, sense accents ni puntuació):
 #   comenca: el text comença amb alguna d'aquestes fórmules
 #   conte:   el text conté alguna d'aquestes seqüències
+#   acaba:   com «conte», però a les darreres paraules (regles.yaml, prosa.tancament_paraules)
 #   mots:    el text conté algun d'aquests mots sencers
 #   patrons: expressions regulars (per a casos complexos)
 #   paraules_minimes (+ parcial): llargària. Si no s'arriba al mínim ni al parcial, tota la nota es multiplica per 0,6.
 #   nomes_si: el criteri només compta quan es compleix la condició; si no, es dona per bo.
+# A més, un factor de coherència (regles.yaml, «prosa») abaixa la nota dels textos que són llistes de paraules,
+# repeticions o algaravia; i aleshores les paraules del quadern no sumen.
 # «oral: false» vol dir que cal saber de lletra, ploma, tinter i un full de paper.
 
 - id: glosa
@@ -67,7 +70,7 @@
       comenca: [aixo era i no era, una vegada, hi havia una vegada, diuen que, temps era temps, era una vegada]
       punts: 20
     - nom: Fórmula de tancament
-      conte: [conte contat, ja es acabat, ja s'es acabat, si no es ver, i aqui s'acaba]
+      acaba: [conte contat, ja es acabat, ja s'es acabat, si no es ver, i aqui s'acaba]
       punts: 20
     - nom: Motiu de meravella
       mots: [dimoni, dimonis, dimonions, fameliar, fameliars, follet, gegant, gegants, rei, reina, princesa, fada, fades, drac, bruixa, encantada, encantades, bubota, tresor, sant, mare de deu, botelleta, cabell]
@@ -88,6 +91,7 @@
   tipus: prosa
   oral: false
   estadistica: cor
+  # PROPOSTA (F3, pendent de l'autor): afegir «i, al final, la datació», perquè la datació es valora a les darreres paraules.
   norma: Salutació («Molt amat fill»), cos de més de 40 paraules, comiat («Vostra mare», «Déu vos guard») i datació («Escrita a Ciutat de Mallorca, a ... de desembre»).
   criteris:
     - nom: Salutació
@@ -105,7 +109,7 @@
       conte: [vostra mare, vostre, vostra, deu vos guard, deu vos tenga, que deu, a deu siau]
       punts: 20
     - nom: Lloc i data
-      conte: [ciutat de mallorca, de desembre, '1498', any de la nativitat, a mallorca]
+      acaba: [ciutat de mallorca, de desembre, '1498', any de la nativitat, a mallorca]
       punts: 25
   natura: versemblant
 
@@ -115,13 +119,14 @@
   oral: false
   estadistica: eng
   requereix_talent: lul1
+  # PROPOSTA (F3, pendent de l'autor): «una moralitat explícita al final», perquè es valora a les darreres paraules.
   norma: Narració breu («Un home...»), amb una moralitat explícita («E per açò...», «Així...») sobre la veritat, la virtut o Déu. Mínim 50 paraules.
   criteris:
     - nom: Inici narratiu
       comenca: [un home, una dona, un ermita, un rei, una vegada, un cavaller, un pages, un mercader]
       punts: 20
     - nom: Moralitat
-      conte: [e per aco, per aco, per co, aixi, significa]
+      acaba: [e per aco, per aco, per co, aixi, significa]
       punts: 30
     - nom: Matèria doctrinal
       conte: [deu, veritat, virtut, caritat, saviesa, humilitat, ciencia]

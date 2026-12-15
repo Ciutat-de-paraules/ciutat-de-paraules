@@ -1,8 +1,12 @@
 # Corpus de mètrica: versos amb el recompte esperat (síl·labes fins a l'última tònica, a la catalana).
-# La prova passa si el recompte esperat cau dins el marge que dona la mètrica (amb les sinalefes possibles).
-# S'amplia cada vegada que es troba un error de recompte (fita F3).
+# Dues mesures (proves/metrica.test.ts):
+#   - marge (criteri de la F3, 95%): l'esperat ha de caure entre el mínim i el màxim (totes les llicències);
+#   - recompte preferit (vigilància, 90%): el que dona la mètrica amb les sinalefes i sinèresis habituals.
+# Els versos del joc (primers poemes) han d'encertar-se tots, un a un. Els del Cançoner es mesuren en conjunt.
+# S'amplia cada vegada que es troba un error de recompte.
 #
-# rima_amb: índex (dins el mateix poema) del vers amb què ha de rimar, i el tipus esperat.
+# rimes: parells de versos (dins el mateix poema) que han de rimar, i el tipus esperat.
+# control: true → mostra presa després de calibrar la mètrica, per mesurar-la amb dades no vistes.
 
 - poema: Glosa de Na Margalida (pnj.yaml, desafiament)
   versos:
@@ -36,3 +40,1183 @@
     - { vers: "Al jorn del Judici", sillabes: 5 }
     - { vers: "parrà qui haurà fet servici.", sillabes: 7 }
   rimes: [{ versos: [1, 2], tipus: consonant }]
+
+# ---------------------------------------------------------------------------
+# Gloses del Cançoner Popular de Mallorca (Rafel Ginard), tal com les publica Mallorca Oral
+# (https://www.mallorcaoral.cat/canconer/, Fundació Mallorca Literària). Només s'hi han agafat
+# fitxes amb estat «verificada», per ordre de l'API i sense triar-les segons el resultat.
+# El recompte de cada vers és el de l'esquema «Mètrica» de la fitxa (p. ex. 7a7b7b8a). Text literal.
+# Aquest corpus només serveix per a les proves: no entra al joc ni al paquet publicat.
+# ---------------------------------------------------------------------------
+- poema: "Ginard núm. 73 · Quan se xapi el de Ternelles (Pollença)"
+  font: https://www.mallorcaoral.cat/canco/quan-se-xapi-el-de-ternelles/
+  metrica: 7a7b7a8b
+  versos:
+    - { vers: "Quan se xapi el de Ternelles", sillabes: 7 }
+    - { vers: "i el gall no sigui animal,", sillabes: 7 }
+    - { vers: "corre a cercar les corbelles", sillabes: 7 }
+    - { vers: "arriba el judici final.", sillabes: 8 }
+- poema: "Ginard vol. II, núm. 269 · El sen Cinto té un gatzoll (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/el-sen-cinto-te-un-gatzoll/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "El sen Cinto té un gatzoll", sillabes: 7 }
+    - { vers: "i no el vol deixar a ningú:", sillabes: 7 }
+    - { vers: "en trobar giró madur,", sillabes: 7 }
+    - { vers: "al taia ran de capoll.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 268 · Alt el Teix tenc una parra (Sóller)"
+  font: https://www.mallorcaoral.cat/canco/alt-el-teix-tenc-una-parra/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Alt el Teix tenc una parra", sillabes: 7 }
+    - { vers: "qui té dos mil estalons", sillabes: 7 }
+    - { vers: "i ses rates i es dragons", sillabes: 7 }
+    - { vers: "sa soca li han foradada.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 264 · Al•lotes, mirau quin tranc (Deià)"
+  font: https://www.mallorcaoral.cat/canco/allotes-mirau-quin-tranc/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Al•lotes, mirau quin tranc", sillabes: 7 }
+    - { vers: "que me té En Sebastià:", sillabes: 7 }
+    - { vers: "un reïm, rapa el fa tornar,", sillabes: 7 }
+    - { vers: "tant si és negre com si és blanc.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 254 · ¿Per què teniu s’hort tancat (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/per-que-teniu-short-tancat/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "¿Per què teniu s’hort tancat", sillabes: 7 }
+    - { vers: "de tarongers i  pomeres?", sillabes: 7 }
+    - { vers: "Posau-hi per ses voreres", sillabes: 7 }
+    - { vers: "murada, com a Ciutat.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 245 · Ets abres que vaig sembrar (Puigpunyent - Galilea)"
+  font: https://www.mallorcaoral.cat/canco/ets-abres-que-vaig-sembrar/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Ets abres que vaig sembrar", sillabes: 7 }
+    - { vers: "són que et donen valentia,", sillabes: 7 }
+    - { vers: "perque fan de cada dia", sillabes: 7 }
+    - { vers: "fruita bona per menjar.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 241 · Bruixot, no faces destrossa, (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/bruixot-no-faces-destrossa/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Bruixot, no faces destrossa,", sillabes: 7 }
+    - { vers: "que te tenen per dolent.", sillabes: 7 }
+    - { vers: "Branca petita o grossa", sillabes: 7 }
+    - { vers: "tota ha de tenir es seu vent.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 235 · Ametlers, polls i figueres, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/ametlers-polls-i-figueres/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Ametlers, polls i figueres,", sillabes: 7 }
+    - { vers: "aladerns i garrovers,", sillabes: 7 }
+    - { vers: "uiastres, pins i noguers,", sillabes: 7 }
+    - { vers: "romaní, murta i pruneres.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 227 · Sa fruita més primerenca (Artà)"
+  font: https://www.mallorcaoral.cat/canco/sa-fruita-mes-primerenca/
+  metrica: 7a7b7b7b7a
+  versos:
+    - { vers: "Sa fruita més primerenca", sillabes: 7 }
+    - { vers: "és la flor de l’ametler.", sillabes: 7 }
+    - { vers: "-No és aqueixa; una altra en sé:", sillabes: 7 }
+    - { vers: "la reina en es corral té", sillabes: 7 }
+    - { vers: "una pomera hivernenca.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 224 · Fosses sembrat ametlers, (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/fosses-sembrat-ametlers/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Fosses sembrat ametlers,", sillabes: 7 }
+    - { vers: "ara coiries metles,", sillabes: 7 }
+    - { vers: "així com molts de pics vetles", sillabes: 7 }
+    - { vers: "tasses an es taverners.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 220 · Demà vespre n’hi haurà (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/dema-vespre-nhi-haura-2/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Demà vespre n’hi haurà", sillabes: 7 }
+    - { vers: "de contents i de fellons,", sillabes: 7 }
+    - { vers: "perque d’aquests ametlons", sillabes: 7 }
+    - { vers: "d’agres i dolços n’hi ha.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 217 · A davall un ametler (Valldemossa)"
+  font: https://www.mallorcaoral.cat/canco/a-davall-un-ametler/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "A davall un ametler", sillabes: 7 }
+    - { vers: "vaig trobar un quern d’ametles.", sillabes: 7 }
+    - { vers: "¿Que el me vetles, que el me vetles?", sillabes: 7 }
+    - { vers: "Tanmateix no el te daré.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 211 · Abre  de millors profits (Algaida)"
+  font: https://www.mallorcaoral.cat/canco/abre-de-millors-profits/
+  metrica: 7a7b7b7b7a
+  versos:
+    - { vers: "Abre  de millors profits", sillabes: 7 }
+    - { vers: "com s’ametller no n’hi ha:", sillabes: 7 }
+    - { vers: "fa fuies p’es bestiar,", sillabes: 7 }
+    - { vers: "ses cloveies per cremar", sillabes: 7 }
+    - { vers: "i es bessons per fer confits.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 206 · M’agraden ets aubercocs (Sóller)"
+  font: https://www.mallorcaoral.cat/canco/magraden-ets-aubercocs/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "M’agraden ets aubercocs", sillabes: 7 }
+    - { vers: "que siguin coïts de lluna.", sillabes: 7 }
+    - { vers: "En es carrer n’hi ha una", sillabes: 7 }
+    - { vers: "portadora de llagots.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 203 · Jo me’n vaig arena arena (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/jo-men-vaig-arena-arena/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Jo me’n vaig arena arena", sillabes: 7 }
+    - { vers: "a voltar s’aubercoquer:", sillabes: 7 }
+    - { vers: "es primer que coiré", sillabes: 7 }
+    - { vers: "serà per tu, Magdalena.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 199 · Ja hi ha flor de cadernina; (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/ja-hi-ha-flor-de-cadernina/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Ja hi ha flor de cadernina;", sillabes: 7 }
+    - { vers: "de cop hi haurà aubercocs.", sillabes: 7 }
+    - { vers: "Jo no sé com ets al•lots", sillabes: 7 }
+    - { vers: "no s’enyoren, a Marina.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 196 · Ja direu an En Serena, (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/ja-direu-an-en-serena/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Ja direu an En Serena,", sillabes: 7 }
+    - { vers: "l’amo jove d’es Riquers,", sillabes: 7 }
+    - { vers: "que es nostros aubercoquers", sillabes: 7 }
+    - { vers: "enguany n’estan a la plena.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 194 · Garrida, el bon mariner (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/garrida-el-bon-mariner-3/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Garrida, el bon mariner", sillabes: 7 }
+    - { vers: "sempre pren la part i mitja.", sillabes: 7 }
+    - { vers: "Mon pare amb s’esquena pitja", sillabes: 7 }
+    - { vers: "sa terra a s’aubercoquer.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 188 · Deixa’m tocar es rebosillo, (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/deixam-tocar-es-rebosillo/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Deixa’m tocar es rebosillo,", sillabes: 7 }
+    - { vers: "veuràs si m’alegraré.", sillabes: 7 }
+    - { vers: "Jo tenc un aubercoquer", sillabes: 7 }
+    - { vers: "que fa aubercocs de marvivo.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 181 · Un pagès diu que voldria (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/un-pages-diu-que-voldria/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Un pagès diu que voldria", sillabes: 7 }
+    - { vers: "que un any prim, o dos, vengués", sillabes: 7 }
+    - { vers: "per davallar es jornalers,", sillabes: 7 }
+    - { vers: "i lo seu milloraria.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 175 · Si sembres es blat tardà, (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/si-sembres-es-blat-tarda/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Si sembres es blat tardà,", sillabes: 7 }
+    - { vers: "no te naixerà brunent.", sillabes: 7 }
+    - { vers: "Sembra’l antes de l’advent,", sillabes: 7 }
+    - { vers: "veuràs com te goixarà.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 172 · Si enguany s’anyada no muda, (Binissalem)"
+  font: https://www.mallorcaoral.cat/canco/si-enguany-sanyada-no-muda/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Si enguany s’anyada no muda,", sillabes: 7 }
+    - { vers: "omplirem tots es racons.", sillabes: 7 }
+    - { vers: "Donareu mil expressions", sillabes: 7 }
+    - { vers: "a Mestre Antoni Ventura.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 162 · Sa madona de Son Nét (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/sa-madona-de-son-net/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Sa madona de Son Nét", sillabes: 7 }
+    - { vers: "enguany tendrà bona anyada", sillabes: 7 }
+    - { vers: "perque ha sembrada civada", sillabes: 7 }
+    - { vers: "a’s sementer d’es goret.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 157 · Sa civada forastera, (Esporles)"
+  font: https://www.mallorcaoral.cat/canco/sa-civada-forastera/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Sa civada forastera,", sillabes: 7 }
+    - { vers: "saps quin mal any va tenir!", sillabes: 7 }
+    - { vers: "Quan es rovei li fugí,", sillabes: 7 }
+    - { vers: "la teníem damunt s’era.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 153 · Moreta, dins un camp ras, (Binissalem)"
+  font: https://www.mallorcaoral.cat/canco/moreta-dins-un-camp-ras/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Moreta, dins un camp ras,", sillabes: 7 }
+    - { vers: "m’han dit que feies colissos.", sillabes: 7 }
+    - { vers: "Enguany no és any de roïssos,", sillabes: 7 }
+    - { vers: "però ara veig que tu en fas.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 147 · Mon pare, jo vos duc noves (Esporles)"
+  font: https://www.mallorcaoral.cat/canco/mon-pare-jo-vos-duc-noves/
+  metrica: 7a7b7b7b7a
+  versos:
+    - { vers: "Mon pare, jo vos duc noves", sillabes: 7 }
+    - { vers: "com a pagès vertader.", sillabes: 7 }
+    - { vers: "Enguany és sortit plover", sillabes: 7 }
+    - { vers: "i serà un any graner", sillabes: 7 }
+    - { vers: "de metles i de garroves.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 142 · L’amo vei de Son Rabassa (Montuïri)"
+  font: https://www.mallorcaoral.cat/canco/lamo-vei-de-son-rabassa/
+  metrica: 7a7b7b7b7a
+  versos:
+    - { vers: "L’amo vei de Son Rabassa", sillabes: 7 }
+    - { vers: "i l’amo de Son Vermei,", sillabes: 7 }
+    - { vers: "tots dos tiraven consei:", sillabes: 7 }
+    - { vers: "diuen que un any de rovei", sillabes: 7 }
+    - { vers: "és un mal aire que passa.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 136 · Jo vaig sembrar l’any coranta (Deià)"
+  font: https://www.mallorcaoral.cat/canco/jo-vaig-sembrar-lany-coranta-3/
+  metrica: 7a7b7b7b7a
+  versos:
+    - { vers: "Jo vaig sembrar l’any coranta", sillabes: 7 }
+    - { vers: "faves a Son Peretó:", sillabes: 7 }
+    - { vers: "no hi vaig coir sa llavor,", sillabes: 7 }
+    - { vers: "i d’aquí em ve, bona amor,", sillabes: 7 }
+    - { vers: "sa meva pobresa tanta.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 131 · I si en teníem tan poc (Manacor)"
+  font: https://www.mallorcaoral.cat/canco/i-si-en-teniem-tan-poc/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "I si en teníem tan poc", sillabes: 7 }
+    - { vers: "a dins es tancat de s’era,", sillabes: 7 }
+    - { vers: "et promet, Aina Ferrera,", sillabes: 7 }
+    - { vers: "que aniria aferra qui pot.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 128 · Gloriós Patró Sant Jordi, (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/glorios-patro-sant-jordi/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Gloriós Patró Sant Jordi,", sillabes: 7 }
+    - { vers: "vós ja m’heu abandonat:", sillabes: 7 }
+    - { vers: "si sembr xeixa, és any de blat;", sillabes: 7 }
+    - { vers: "si sembr blat, és bon any d’ordi.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 117 · Enguany serà any de lli (Capdepera)"
+  font: https://www.mallorcaoral.cat/canco/enguany-sera-any-de-lli/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Enguany serà any de lli", sillabes: 7 }
+    - { vers: "i ses mantes faran pomes.", sillabes: 7 }
+    - { vers: "-Al•lota, ¿per que t’entones?", sillabes: 7 }
+    - { vers: "-¿Per que? ¿Per que? Perque sí!", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 113 · Enguany és any de rusquel•la; (Santa Margalida)"
+  font: https://www.mallorcaoral.cat/canco/enguany-es-any-de-rusquella/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Enguany és any de rusquel•la;", sillabes: 7 }
+    - { vers: "ditxós qui podrá comprar", sillabes: 7 }
+    - { vers: "i no ha d’empenyorar", sillabes: 7 }
+    - { vers: "qualque manta de franel•la.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 90 · Cançons de dobler a dobler (Bunyola)"
+  font: https://www.mallorcaoral.cat/canco/cancons-de-dobler-a-dobler/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Cançons de dobler a dobler", sillabes: 7 }
+    - { vers: "qualsevol hora en faria.", sillabes: 7 }
+    - { vers: "Gens em preocuparia", sillabes: 7 }
+    - { vers: "si s’anyada vengués bé.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 73 · A Aubarca, devora mar, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/a-aubarca-devora-mar-4/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "A Aubarca, devora mar,", sillabes: 7 }
+    - { vers: "hi tenc sa meva alegria:", sillabes: 7 }
+    - { vers: "un jove que em fa passar", sillabes: 7 }
+    - { vers: "molt de turment, vida mia.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 732 · Xineta meva garrida, (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/xineta-meva-garrida-2/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Xineta meva garrida,", sillabes: 7 }
+    - { vers: "quan no te tenc a devora,", sillabes: 7 }
+    - { vers: "lo meu cor de tristor plora;", sillabes: 7 }
+    - { vers: "per viure em manca la vida.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 730 · Vuit dies farà demà (Pollença)"
+  font: https://www.mallorcaoral.cat/canco/vuit-dies-fara-dema-4/
+  metrica: 7a7b7b7a
+  versos:
+    - { vers: "Vuit dies farà demà", sillabes: 7 }
+    - { vers: "que es meu cor no té alegria,", sillabes: 7 }
+    - { vers: "i sa que la m’ha de dar", sillabes: 7 }
+    - { vers: "no viu a la pagesia.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4753 · S’altre vespre la mirava (Bunyola)"
+  font: https://www.mallorcaoral.cat/canco/saltre-vespre-la-mirava/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "S’altre vespre la mirava", sillabes: 7 }
+    - { vers: "p’es forat d’es rentador", sillabes: 7 }
+    - { vers: "i li vaig dir: “Bona amor!”,", sillabes: 7 }
+    - { vers: "i em tirà es fregai a sa cara.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4245 · El qui dirà mal d’En Pere (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/el-qui-dira-mal-den-pere/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "El qui dirà mal d’En Pere", sillabes: 7 }
+    - { vers: "que és meu enamorat,", sillabes: 7 }
+    - { vers: "voldria que fos picat", sillabes: 7 }
+    - { vers: "d’aranya o escarabatera!", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4130 · Blanca la voleu, amor, (Santanyí)"
+  font: https://www.mallorcaoral.cat/canco/blanca-la-voleu-amor/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Blanca la voleu, amor,", sillabes: 7 }
+    - { vers: "i a mi me trobau morena.", sillabes: 7 }
+    - { vers: "¿Vos pensau que a mi em dona pena", sillabes: 7 }
+    - { vers: "no tenir acompanyador?", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4094 · A poc poc s’encèn es foc (Santanyí)"
+  font: https://www.mallorcaoral.cat/canco/a-poc-poc-sencen-es-foc/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "A poc poc s’encèn es foc", sillabes: 7 }
+    - { vers: "amb una branca  de pi.", sillabes: 7 }
+    - { vers: "Mal `gués perdut es camí", sillabes: 7 }
+    - { vers: "quan vaig venir en aquest lloc!", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4064 · Al•lota, sa teva amor (Artà)"
+  font: https://www.mallorcaoral.cat/canco/allota-sa-teva-amor/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Al•lota, sa teva amor", sillabes: 7 }
+    - { vers: "jo la compar a un ca,", sillabes: 7 }
+    - { vers: "perque, en no donar-li pa,", sillabes: 7 }
+    - { vers: "no vol seguir es caçador.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4050 · Aineta ¿vols esser meva? (Puigpunyent - Galilea)"
+  font: https://www.mallorcaoral.cat/canco/aineta-vols-esser-meva/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Aineta ¿vols esser meva?", sillabes: 7 }
+    - { vers: "Al•lota, digues que sí.", sillabes: 7 }
+    - { vers: "Faràs sa feina per mi,", sillabes: 7 }
+    - { vers: "`niràs a menjar a ca teva.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4013 · Si estaves enamorada, (Sóller)"
+  font: https://www.mallorcaoral.cat/canco/si-estaves-enamorada-2/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Si estaves enamorada,", sillabes: 7 }
+    - { vers: "estimada, d’un senyor,", sillabes: 7 }
+    - { vers: "¿que no sabies dir “no”", sillabes: 7 }
+    - { vers: "quan te vaig demanar entrada?", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4012 · Si en vols, de fonoi, n’hi ha, (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/si-en-vols-de-fonoi-nhi-ha/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Si en vols, de fonoi, n’hi ha,", sillabes: 7 }
+    - { vers: "en es torrent, una mota;", sillabes: 7 }
+    - { vers: "si estàs gelós de s’al•lota,", sillabes: 7 }
+    - { vers: "jo la’t puc anar a guardar.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3899 · Un frare damunt sa trona (Artà)"
+  font: https://www.mallorcaoral.cat/canco/un-frare-damunt-sa-trona/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Un frare damunt sa trona", sillabes: 7 }
+    - { vers: "s’explica moral moral.", sillabes: 7 }
+    - { vers: "Jo som dona de jornal", sillabes: 7 }
+    - { vers: "i tenc sa guerrera madona.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3904 · Val molt més esser soldat (Bunyola)"
+  font: https://www.mallorcaoral.cat/canco/val-molt-mes-esser-soldat/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Val molt més esser soldat", sillabes: 7 }
+    - { vers: "i viure dins un quarter", sillabes: 7 }
+    - { vers: "que haver de tenir guerrer", sillabes: 7 }
+    - { vers: "i anar encara d’amagat.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3887 · Tenc una guerrera nova (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/tenc-una-guerrera-nova/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Tenc una guerrera nova", sillabes: 7 }
+    - { vers: "que em deverteix s’estimat,", sillabes: 7 }
+    - { vers: "i com ve que està cansat", sillabes: 7 }
+    - { vers: "de rallar amb mi, amb ella hi prova.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3869 · Sa meva guerrera va (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/sa-meva-guerrera-va/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Sa meva guerrera va", sillabes: 7 }
+    - { vers: "a cercar-lo a sa taverna.", sillabes: 7 }
+    - { vers: "S’aigo d’aquesta cisterna", sillabes: 7 }
+    - { vers: "la m’he d’arribar a acabar.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3853 · Sa guerrera a mi no em fa (Banyalbufar)"
+  font: https://www.mallorcaoral.cat/canco/sa-guerrera-a-mi-no-em-fa/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Sa guerrera a mi no em fa", sillabes: 7 }
+    - { vers: "por, quan ralla amb s’estimat,", sillabes: 7 }
+    - { vers: "perque com està cansat", sillabes: 7 }
+    - { vers: "de rallar amb mi, llavò hi va.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3805 · Guerrera meva, sabràs (Porreres)"
+  font: https://www.mallorcaoral.cat/canco/guerrera-meva-sabras-2/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Guerrera meva, sabràs", sillabes: 7 }
+    - { vers: "que ho dic fort perque me sentes:", sillabes: 7 }
+    - { vers: "encara que tu rebentes,", sillabes: 7 }
+    - { vers: "si el vui, no l’alcançaràs.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3810 · ¿Guerrer fii de majoral? (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/guerrer-fii-de-majoral/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "¿Guerrer fii de majoral?", sillabes: 7 }
+    - { vers: "Ja la correràs des d’ara!", sillabes: 7 }
+    - { vers: "Ell podrá dir a son pare:", sillabes: 7 }
+    - { vers: "-Deixau-m’hi anar amb so cavall.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3760 · Com veig es sol que se pon, (Puigpunyent)"
+  font: https://www.mallorcaoral.cat/canco/com-veig-es-sol-que-se-pon/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Com veig es sol que se pon,", sillabes: 7 }
+    - { vers: "de lo que em dóna més pena.", sillabes: 7 }
+    - { vers: "Alerta, guerrera meva,", sillabes: 7 }
+    - { vers: "no t’haja de tòrcer es coll!", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2909 · Figueretes bordissots, (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/figueretes-bordissots/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Figueretes bordissots,", sillabes: 7 }
+    - { vers: "ja m’han madurat ses figues,", sillabes: 7 }
+    - { vers: "i ses al•lotes garrides", sillabes: 7 }
+    - { vers: "fan enamorar ets al•lots.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2888 · Et serviria sens paga, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/et-serviria-sens-paga/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Et serviria sens paga,", sillabes: 7 }
+    - { vers: "lleial, sense cansar-mè;", sillabes: 7 }
+    - { vers: "una fadrina ha d’esser", sillabes: 7 }
+    - { vers: "humil …com una argelaga.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2872 · Es sol ja se’n va a la posta (Santa Margalida)"
+  font: https://www.mallorcaoral.cat/canco/es-sol-ja-sen-va-a-la-posta/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Es sol ja se’n va a la posta", sillabes: 7 }
+    - { vers: "i a mi em pesa com no hi és:", sillabes: 7 }
+    - { vers: "em pesa com no us he atès,", sillabes: 7 }
+    - { vers: "amor, de venir a ca vostra.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2856 · Es fonoi més preciós (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/es-fonoi-mes-precios/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "Es fonoi més preciós", sillabes: 7 }
+    - { vers: "se fa per ses torrenteres;", sillabes: 7 }
+    - { vers: "m’han agafades quimeres,", sillabes: 7 }
+    - { vers: "bona amor, de parlar amb vós.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2809 · En Remirat se pentina (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/en-remirat-se-pentina/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "En Remirat se pentina", sillabes: 7 }
+    - { vers: "es cabeis de dos en dos", sillabes: 7 }
+    - { vers: "per aquell clavell hermós", sillabes: 7 }
+    - { vers: "que hi ha a ca Na Caramina.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 328 · T’enviaré mil besades (Artà)"
+  font: https://www.mallorcaoral.cat/canco/tenviare-mil-besades/
+  metrica: 7a7b7b8a
+  versos:
+    - { vers: "T’enviaré mil besades", sillabes: 7 }
+    - { vers: "escrites a un paper,", sillabes: 7 }
+    - { vers: "i dedins hi posaré", sillabes: 7 }
+    - { vers: "es meu cor i ses telessades.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 4383 · Ja el me comanareu molt (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/ja-el-me-comanareu-molt-2/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Ja el me comanareu molt", sillabes: 7 }
+    - { vers: "i li direu que estic bona:", sillabes: 7 }
+    - { vers: "no em publicaran dalt sa trona", sillabes: 8 }
+    - { vers: "fins que tothom serà sord.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4216 · Desditxada és la que plora (Muro)"
+  font: https://www.mallorcaoral.cat/canco/desditxada-es-la-que-plora/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Desditxada és la que plora", sillabes: 7 }
+    - { vers: "per voler bé a un fadrí.", sillabes: 7 }
+    - { vers: "No me veuran plorar a mi,", sillabes: 8 }
+    - { vers: "per bé que es facin enfora!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4169 · Com me duran nova certa (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/com-me-duran-nova-certa/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Com me duran nova certa", sillabes: 7 }
+    - { vers: "que s’és casada s’amor,", sillabes: 7 }
+    - { vers: "mos hem de menjar un moltó", sillabes: 8 }
+    - { vers: "rostit, a sa Font Coberta.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4173 · Com me veus, sa porta tanques, (Costitx)"
+  font: https://www.mallorcaoral.cat/canco/com-me-veus-sa-porta-tanques/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Com me veus, sa porta tanques,", sillabes: 7 }
+    - { vers: "i me’n torn p’es lloc mateix.", sillabes: 7 }
+    - { vers: "¿Com m’he de carregar es feix,", sillabes: 8 }
+    - { vers: "i tu encara hi afigs branques?", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4096 · Aprèn de cosir, primer, (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/apren-de-cosir-primer/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Aprèn de cosir, primer,", sillabes: 7 }
+    - { vers: "i llavò festejaràs:", sillabes: 7 }
+    - { vers: "tu, per aficar un pedaç,", sillabes: 8 }
+    - { vers: "tots es veinats has mester.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3978 · Més m’estimaria estar (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/mes-mestimaria-estar-2/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Més m’estimaria estar", sillabes: 7 }
+    - { vers: "dins un llit morta o malalta", sillabes: 7 }
+    - { vers: "que veure’t rallar amb una altra", sillabes: 8 }
+    - { vers: "i jo que hagués de mirar.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3871 · Saps que és de mala beguda, (Algaida)"
+  font: https://www.mallorcaoral.cat/canco/saps-que-es-de-mala-beguda-2/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Saps que és de mala beguda,", sillabes: 7 }
+    - { vers: "per un fadrí enamorat,", sillabes: 7 }
+    - { vers: "trobar guerrer an es costat", sillabes: 8 }
+    - { vers: "de sa prenda més volguda!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3777 · Encara no n’és sortit (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/encara-no-nes-sortit/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Encara no n’és sortit", sillabes: 7 }
+    - { vers: "i ja hi voldria tornar;", sillabes: 7 }
+    - { vers: "si guerrer hi torna trobar,", sillabes: 8 }
+    - { vers: "pren foc i diu “bona nit”.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3738 · Saps que és de mala beguda (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/saps-que-es-de-mala-beguda/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Saps que és de mala beguda", sillabes: 7 }
+    - { vers: "per un fadrí enamorat,", sillabes: 7 }
+    - { vers: "trobar guerrer an es costat", sillabes: 8 }
+    - { vers: "de s’al·lota més volguda!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3287 · S’enamoren d’una blanca (Artà)"
+  font: https://www.mallorcaoral.cat/canco/senamoren-duna-blanca/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "S’enamoren d’una blanca", sillabes: 7 }
+    - { vers: "perque fa millor paper;", sillabes: 7 }
+    - { vers: "si és blanca, té es cap lleuger,", sillabes: 8 }
+    - { vers: "i si és morena, l’assanta.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3293 · Ses al•lotes monyes, monyes, (Manacor)"
+  font: https://www.mallorcaoral.cat/canco/ses-allotes-monyes-monyes/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "Ses al•lotes monyes, monyes,", sillabes: 7 }
+    - { vers: "són qui em fan enamorar:", sillabes: 7 }
+    - { vers: "aquelles que saben ballar", sillabes: 8 }
+    - { vers: "ses enfonyes, ses enfonyes.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 2770 · El qui t’adora, m’ha dit: (Artà)"
+  font: https://www.mallorcaoral.cat/canco/el-qui-tadora-mha-dit/
+  metrica: 7a7b8b7a
+  versos:
+    - { vers: "El qui t’adora, m’ha dit:", sillabes: 7 }
+    - { vers: "-Estira’t, amor, no surtes,", sillabes: 7 }
+    - { vers: "que això és massa anar a les urtes", sillabes: 8 }
+    - { vers: "una fadrina en sa nit.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 203 · Ses mudances de sa lluna, (Son Servera)"
+  font: https://www.mallorcaoral.cat/canco/ses-mudances-de-sa-lluna/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Ses mudances de sa lluna,", sillabes: 7 }
+    # VERIFICAR: la fitxa diu 8, però el vers en fa 7 en qualsevol lectura (si les me vols dir m'as·sec).
+    - { vers: "si les me vols dir, m’assec:", sillabes: 8 }
+    - { vers: "dotze, onze, deu, nou, vuit, set,", sillabes: 7 }
+    - { vers: "sis, cinc, quatre, tres, dos, una.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4082 · -Amor, m’han dit que de tu (Marratxí - Pòrtol)"
+  font: https://www.mallorcaoral.cat/canco/amor-mhan-dit-que-de-tu/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "-Amor, m’han dit que de tu", sillabes: 7 }
+    - { vers: "si ne volen fer un penjoi.", sillabes: 8 }
+    - { vers: "-Gràcies a Déu, com tenc coll,", sillabes: 7 }
+    - { vers: "no m’he d’emprar de ningú,", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3967 · Jo voldria que, si proves (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/jo-voldria-que-si-proves/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Jo voldria que, si proves", sillabes: 7 }
+    - { vers: "de rallar amb altra fadrina,", sillabes: 8 }
+    - { vers: "tornasses pols, com farina", sillabes: 7 }
+    - { vers: "quan surt de davall ses moles.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3968 · Jo voldria que, si proves (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/jo-voldria-que-si-proves-2/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Jo voldria que, si proves", sillabes: 7 }
+    - { vers: "de rallar amb atre fadrí,", sillabes: 8 }
+    - { vers: "fesses com un trebolí", sillabes: 7 }
+    - { vers: "de vent, que no en saben noves.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3851 · Sa guerrera a mi em digué (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/sa-guerrera-a-mi-em-digue/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Sa guerrera a mi em digué", sillabes: 7 }
+    - { vers: "que el fermi en anar a sa casa.", sillabes: 8 }
+    - { vers: "Ell no és cap mul ni cap ase.", sillabes: 7 }
+    - { vers: "Que el ferm ella, si l’hi té!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3798 · Guerrera, et vui avisar (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/guerrera-et-vui-avisar/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Guerrera, et vui avisar", sillabes: 7 }
+    - { vers: "que l’apreciis, que bé fas,", sillabes: 8 }
+    - { vers: "perque només el tendràs", sillabes: 7 }
+    - { vers: "fins que jo em voldré casar.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3770 · Dos galls dins un galliner, (Algaida)"
+  font: https://www.mallorcaoral.cat/canco/dos-galls-dins-un-galliner/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Dos galls dins un galliner,", sillabes: 7 }
+    - { vers: "sempre hi ha França i Espanya.", sillabes: 8 }
+    - { vers: "Sa meva guerrera guanya", sillabes: 7 }
+    - { vers: "perque és curra i balla bé.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 2828 · Es bastiment de Corina (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/es-bastiment-de-corina/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Es bastiment de Corina", sillabes: 7 }
+    - { vers: "vol prendre aigo corredor;", sillabes: 8 }
+    - { vers: "deu esser sa teva amor", sillabes: 7 }
+    - { vers: "que ve a veure’t, Catalina.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 2808 · En passar p’es teu carrer (Artà)"
+  font: https://www.mallorcaoral.cat/canco/en-passar-pes-teu-carrer-2/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "En passar p’es teu carrer", sillabes: 7 }
+    - { vers: "tiraré un mocador a l’aire.", sillabes: 8 }
+    - { vers: "El qui t’haurà, Juana-Aina,", sillabes: 7 }
+    - { vers: "haurà de ser llambriner!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 2080 · Dona d’exsecaiador, (Sóller)"
+  font: https://www.mallorcaoral.cat/canco/dona-dexsecaiador/
+  metrica: 7a8b7b7a
+  versos:
+    - { vers: "Dona d’exsecaiador,", sillabes: 7 }
+    - { vers: "sempre ha de tenir es llit fet.", sillabes: 8 }
+    - { vers: "Jove som, i no em penet", sillabes: 7 }
+    - { vers: "d’haver mudada s’amor.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4137 · Cabal no pot anar es joc (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/cabal-no-pot-anar-es-joc-2/
+  metrica: 8a7b7b7a
+  versos:
+    - { vers: "Cabal no pot anar es joc", sillabes: 8 }
+    - { vers: "si m’anau carta tapada:", sillabes: 7 }
+    - { vers: "si estau de mi enamorada.", sillabes: 7 }
+    - { vers: "jo de vós hi estic poc.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4114 · A’s cap darrer, estimat meu, (Son Servera)"
+  font: https://www.mallorcaoral.cat/canco/as-cap-darrer-estimat-meu/
+  metrica: 8a7b7b7a
+  versos:
+    - { vers: "A’s cap darrer, estimat meu,", sillabes: 8 }
+    - { vers: "heu fet lo que jo volia:", sillabes: 7 }
+    - { vers: "pregava a Déu, cada dia,", sillabes: 7 }
+    - { vers: "que vós no fósseu es meu.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4031 · Voldria tornar oronella: (Campanet)"
+  font: https://www.mallorcaoral.cat/canco/voldria-tornar-oronella/
+  metrica: 8a7b7b7a
+  versos:
+    - { vers: "Voldria tornar oronella:", sillabes: 8 }
+    - { vers: "quin volar més generós,", sillabes: 7 }
+    - { vers: "per `ribar primer que vós", sillabes: 7 }
+    - { vers: "dins es bosc de Massanella!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4007 · Sa meva amor a l’aire va; (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/sa-meva-amor-a-laire-va/
+  metrica: 8a7b7b7a
+  versos:
+    - { vers: "Sa meva amor a l’aire va;", sillabes: 8 }
+    - { vers: "jo li cerc taiar ses ales,", sillabes: 7 }
+    - { vers: "perque ell té més estimades", sillabes: 7 }
+    - { vers: "que peixos no hi ha dins mar!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3997 · ¿Què has de fer amb un Caragol? (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/que-has-de-fer-amb-un-caragol/
+  metrica: 8a7b7b7a
+  versos:
+    - { vers: "¿Què has de fer amb un Caragol?", sillabes: 8 }
+    - { vers: "De bo només té una mica.", sillabes: 7 }
+    - { vers: "Si estàs per una musica,", sillabes: 7 }
+    - { vers: "ja la’t faré jo tot sol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 2914 · Fumant un xigarro havano (Porreres)"
+  font: https://www.mallorcaoral.cat/canco/fumant-un-xigarro-havano/
+  metrica: 8a7b7b7a
+  versos:
+    - { vers: "Fumant un xigarro havano", sillabes: 8 }
+    - { vers: "vaig ‘prendre de festejar", sillabes: 7 }
+    - { vers: "amb una jove que hi ha", sillabes: 7 }
+    - { vers: "qui habita dins Son Xotano.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 4524 · Mal faça ui el qui t’adora, (Maria de la Salut)"
+  font: https://www.mallorcaoral.cat/canco/mal-faca-ui-el-qui-tadora/
+  metrica: 8a7b7b7b7a
+  versos:
+    - { vers: "Mal faça ui el qui t’adora,", sillabes: 8 }
+    - { vers: "moreno, i el qui te vol!", sillabes: 7 }
+    - { vers: "Voldria veure’t tot sol", sillabes: 7 }
+    - { vers: "dins un avenc sense sòl,", sillabes: 7 }
+    - { vers: "amb un llamp per tapadora!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3957 · Jo me faré fer una ermita (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/jo-me-fare-fer-una-ermita/
+  metrica: 8a7b7b7b7a
+  versos:
+    - { vers: "Jo me faré fer una ermita", sillabes: 8 }
+    - { vers: "i llavò m’hi tancaré,", sillabes: 7 }
+    - { vers: "i així almanco no veuré", sillabes: 7 }
+    - { vers: "persona ane qui vui bé", sillabes: 7 }
+    - { vers: "que un altre se n’aprofita.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3843 · No em doneu guerrer, estimada, (Campos)"
+  font: https://www.mallorcaoral.cat/canco/no-em-doneu-guerrer-estimada/
+  metrica: 8a7b7b7b7a
+  versos:
+    - { vers: "No em doneu guerrer, estimada,", sillabes: 8 }
+    - { vers: "enc que vai’ vestit de rei,", sillabes: 7 }
+    - { vers: "perque, en encontrar-me amb ell,", sillabes: 7 }
+    - { vers: "m’hauré de treure es capell", sillabes: 7 }
+    - { vers: "per fer-li una barretada.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3837 · La rosa primer és poncella (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/la-rosa-primer-es-poncella/
+  metrica: 8a7b7b7b7a
+  versos:
+    - { vers: "La rosa primer és poncella", sillabes: 8 }
+    - { vers: "com floreixen es rosers.", sillabes: 7 }
+    - { vers: "Jo no tenc por de guerrers:", sillabes: 7 }
+    - { vers: "a mi em basta cada mes", sillabes: 7 }
+    - { vers: "un quart per rallar amb ella.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 3817 · Ja diràs a sa guerrera, (Sant Llorenç des Cardassar)"
+  font: https://www.mallorcaoral.cat/canco/ja-diras-a-sa-guerrera-3/
+  metrica: 7a7b7b7b8a
+  versos:
+    - { vers: "Ja diràs a sa guerrera,", sillabes: 7 }
+    - { vers: "que de venir et vol privar,", sillabes: 7 }
+    - { vers: "si tan gelosa n’està", sillabes: 7 }
+    - { vers: "i t’ho deixes comportar,", sillabes: 7 }
+    - { vers: "que et ferm, en anar a ca seva.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 3794 · Es meu guerrer té cavall, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/es-meu-guerrer-te-cavall/
+  metrica: 7a7b7b7b8a
+  versos:
+    - { vers: "Es meu guerrer té cavall,", sillabes: 7 }
+    - { vers: "animal de fantasia,", sillabes: 7 }
+    - { vers: "i jo no n’hi donaria,", sillabes: 7 }
+    - { vers: "un dia de bona fira,", sillabes: 7 }
+    - { vers: "a tot estirar, un real.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2872 · Estimat, això està enrere, (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/estimat-aixo-esta-enrere/
+  metrica: 7a7b7b7b8a
+  versos:
+    - { vers: "Estimat, això està enrere,", sillabes: 7 }
+    - { vers: "de voler-me comandar!", sillabes: 7 }
+    - { vers: "Com es vicari dirà", sillabes: 7 }
+    - { vers: "“Tocau, donau-vos sa mà”,", sillabes: 7 }
+    - { vers: "jo encara puc tornar arrere.", sillabes: 8 }
+- poema: "Ginard vol. I, núm. 2206 · Un temps, quan tu em veies trista, (Calvià)"
+  font: https://www.mallorcaoral.cat/canco/un-temps-quan-tu-em-veies-trista/
+  metrica: 7a7b7b7b8a
+  versos:
+    - { vers: "Un temps, quan tu em veies trista,", sillabes: 7 }
+    - { vers: "em tenies voluntat;", sillabes: 7 }
+    - { vers: "i ara que tant has mudat,", sillabes: 7 }
+    - { vers: "si m’enquantres, estimat,", sillabes: 7 }
+    - { vers: "p’es carrer, acales sa vista.", sillabes: 8 }
+
+# Mostra de control: les 40 fitxes verificades següents per ordre de l'API (7 i 8 síl·labes),
+# afegides després de calibrar la mètrica amb les anteriors, per mesurar-la amb dades que no havia vist.
+- poema: "Ginard vol. II, núm. 248 · Mata, pi, poll i figuera, (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/mata-pi-poll-i-figuera/
+  metrica: 7a7b7b7a7a7b7b7b7a7a7b7b7b7a
+  control: true
+  versos:
+    - { vers: "Mata, pi, poll i figuera,", sillabes: 7 }
+    - { vers: "auzina, uiastra i noguer,", sillabes: 7 }
+    - { vers: "aladern i romeguer,", sillabes: 7 }
+    - { vers: "romaní, estepa, prunera,", sillabes: 7 }
+    - { vers: "aubercoquer i servera,", sillabes: 7 }
+    - { vers: "perera i codonyer.", sillabes: 7 }
+    - { vers: "Més avall un ponciner", sillabes: 7 }
+    - { vers: "i un polit lledoner", sillabes: 7 }
+    - { vers: "i parres per sa vorera.", sillabes: 7 }
+    - { vers: "Tu ja seràs sa darrera,", sillabes: 7 }
+    - { vers: "de dona, que miraré,", sillabes: 7 }
+    - { vers: "i de ningú fiaré;", sillabes: 7 }
+    - { vers: "només de Déu, perque té", sillabes: 7 }
+    - { vers: "sa paraula vertadera.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 169 · Si Déu mos proveïgués (Inca)"
+  font: https://www.mallorcaoral.cat/canco/si-deu-mos-proveigues/
+  metrica: 7a7b7b7a7a7c7a7b7b7a7a7b7b7a7a7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si Déu mos proveïgués", sillabes: 7 }
+    - { vers: "de blat una bona anyada,", sillabes: 7 }
+    - { vers: "d’ordi, de xeixa i civada,", sillabes: 7 }
+    - { vers: "també que doble mos fes,", sillabes: 7 }
+    - { vers: "i faves que n’hi hagués", sillabes: 7 }
+    - { vers: "més que caramull de paia.", sillabes: 7 }
+    - { vers: "Ametlers i garrovers,", sillabes: 7 }
+    - { vers: "que en pegar-los espolsada,", sillabes: 7 }
+    - { vers: "en caigués una solada", sillabes: 7 }
+    - { vers: "que sa terra no se ves.", sillabes: 7 }
+    - { vers: "I, en estar en flor es cirerers,", sillabes: 7 }
+    - { vers: "que no hi hagués cap boirada,", sillabes: 7 }
+    - { vers: "i a sa vinya, sa cendrada,", sillabes: 7 }
+    - { vers: "Déu que no n’hi prometés.", sillabes: 7 }
+    - { vers: "Es batistes, vinaters,", sillabes: 7 }
+    - { vers: "en es trescolar vos fes", sillabes: 7 }
+    - { vers: "a cent quartins per somada.", sillabes: 7 }
+    - { vers: "I sa fia de la casa", sillabes: 7 }
+    - { vers: "un estimat nou tengués!", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 166 · Sant Pere cridava es jai (Artà)"
+  font: https://www.mallorcaoral.cat/canco/sant-pere-cridava-es-jai/
+  metrica: 7a7b7a7b
+  control: true
+  versos:
+    - { vers: "Sant Pere cridava es jai", sillabes: 7 }
+    - { vers: "i es jai Sant Pere cridava.", sillabes: 7 }
+    - { vers: "No havia vist cap lloc mai", sillabes: 7 }
+    - { vers: "que tengués tan bona fava.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 121 · Es molins no fan rotlet; (Santa Margalida)"
+  font: https://www.mallorcaoral.cat/canco/es-molins-no-fan-rotlet/
+  metrica: 7a7b7b7b7a
+  control: true
+  versos:
+    - { vers: "Es molins no fan rotlet;", sillabes: 7 }
+    - { vers: "jo d’això en duia la prima:", sillabes: 7 }
+    - { vers: "es qui sembra terra prima", sillabes: 7 }
+    - { vers: "i tardà se determina,", sillabes: 7 }
+    - { vers: "no pot coir gros esplet.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 106 · El món a cop de romana (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/el-mon-a-cop-de-romana/
+  metrica: 7a7b7b7b7b7a
+  control: true
+  versos:
+    - { vers: "El món a cop de romana", sillabes: 7 }
+    - { vers: "jo el te daria pesat,", sillabes: 7 }
+    - { vers: "si tu em daves destriat", sillabes: 7 }
+    - { vers: "es compte d’es grans de blat", sillabes: 7 }
+    - { vers: "que cuien dins un reinat", sillabes: 7 }
+    - { vers: "any que hi hagi bona anyada.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 5110 · El meu cor té un mirai (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/el-meu-cor-te-un-mirai/
+  metrica: 7a7b7b7b7a
+  control: true
+  versos:
+    - { vers: "El meu cor té un mirai", sillabes: 7 }
+    - { vers: "cada  punt i desiara.", sillabes: 7 }
+    - { vers: "Jo en ’via vista de clara,", sillabes: 7 }
+    - { vers: "emperò sense cap fava", sillabes: 7 }
+    - { vers: "jo no en `via vista mai.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 95 · Com he vist es sementer, (Capdepera)"
+  font: https://www.mallorcaoral.cat/canco/com-he-vist-es-sementer/
+  metrica: 7a7b7a7a7b
+  control: true
+  versos:
+    - { vers: "Com he vist es sementer,", sillabes: 7 }
+    - { vers: "he pres una gran volada:", sillabes: 7 }
+    - { vers: "jo crec que no hi coiré", sillabes: 7 }
+    - { vers: "per una loca que té", sillabes: 7 }
+    - { vers: "sa meva dona, posada.", sillabes: 7 }
+- poema: "Ginard vol. II, núm. 73 · Aquest temps, a poc a poc, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/aquest-temps-a-poc-a-poc-3/
+  metrica: 7a7b7b7b7a
+  control: true
+  versos:
+    - { vers: "Aquest temps, a poc a poc,", sillabes: 7 }
+    - { vers: "mos farà acopar ses ales.", sillabes: 7 }
+    - { vers: "Jornaleres estufades,", sillabes: 7 }
+    - { vers: "ses mantes que us heu comprades", sillabes: 7 }
+    - { vers: "ja le sporeu llevar es floc.", sillabes: 7 }
+- poema: "Ginard núm. 73 · La coca de marihuana (Santa Margalida)"
+  font: https://www.mallorcaoral.cat/canco/la-coca-de-marihuana/
+  metrica: 7a7b7b7a7a7c7c7d7d7c7e7f7e7f
+  control: true
+  versos:
+    - { vers: "La coca de marihuana", sillabes: 7 }
+    - { vers: "fa joves als vells d’Artà", sillabes: 7 }
+    - { vers: "que varen alucinar", sillabes: 7 }
+    - { vers: "fins que acabaren la gana.", sillabes: 7 }
+    - { vers: "Els porcs els veien amb llana,", sillabes: 7 }
+    - { vers: "camilles amb moviment,", sillabes: 7 }
+    - { vers: "qualcun amb el so potent,", sillabes: 7 }
+    - { vers: "l’altre sense cloure boca.", sillabes: 7 }
+    - { vers: "Per una estona la coca", sillabes: 7 }
+    - { vers: "se’n va du l’enteniment", sillabes: 7 }
+    - { vers: "Amb tantes barbaritats", sillabes: 7 }
+    - { vers: "De política sarenca", sillabes: 7 }
+    - { vers: "veig polítics afuats", sillabes: 7 }
+    - { vers: "engulint coca artanenca.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 730 · Vuit dies farà demà (Costitx)"
+  font: https://www.mallorcaoral.cat/canco/vuit-dies-fara-dema-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vuit dies farà demà", sillabes: 7 }
+    - { vers: "que es meu cor no té alegria,", sillabes: 7 }
+    - { vers: "i sa que la m’ha de dar", sillabes: 7 }
+    - { vers: "viu lluny de la pagesia.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 275 · Vuit dies és campador (Artà)"
+  font: https://www.mallorcaoral.cat/canco/vuit-dies-es-campador-2/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vuit dies és campador", sillabes: 7 }
+    - { vers: "s’estar de vós departat;", sillabes: 7 }
+    - { vers: "però quinze ja és sobrat", sillabes: 7 }
+    - { vers: "i em causa pena i tristor.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 275 · Vuit dies trob campador (Santanyí)"
+  font: https://www.mallorcaoral.cat/canco/vuit-dies-trob-campador/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vuit dies trob campador", sillabes: 7 }
+    - { vers: "estar de l’amor apartat;", sillabes: 7 }
+    - { vers: "però quinze ja és sobrat", sillabes: 7 }
+    - { vers: "de tenir enfora s’amor.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 274 · Vos ne sou anat a estar (Estellencs)"
+  font: https://www.mallorcaoral.cat/canco/vos-ne-sou-anat-a-estar-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vos ne sou anat a estar", sillabes: 7 }
+    - { vers: "enfora perque no us ves.", sillabes: 7 }
+    - { vers: "De lo que he passat no en rés.", sillabes: 7 }
+    - { vers: "Just de lo que he de passar!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 274 · Vos ne sou anat a estar (Sa Pobla)"
+  font: https://www.mallorcaoral.cat/canco/vos-ne-sou-anat-a-estar-2/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vos ne sou anat a estar", sillabes: 7 }
+    - { vers: "enfora perque no us ves.", sillabes: 7 }
+    - { vers: "De lo que he passat no en rés.", sillabes: 7 }
+    - { vers: "És de lo que he de passar!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 274 · Vós vos n’heu anat a estar (Santa Margalida)"
+  font: https://www.mallorcaoral.cat/canco/vos-vos-nheu-anat-a-estar/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vós vos n’heu anat a estar", sillabes: 7 }
+    - { vers: "enfora perque no us ves.", sillabes: 7 }
+    - { vers: "De lo que he passat no en rés.", sillabes: 7 }
+    - { vers: "De lo que he de passar!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 724 · -¿Vols-me dir com has campat (Pollença)"
+  font: https://www.mallorcaoral.cat/canco/vols-me-dir-com-has-campat-4/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "-¿Vols-me dir com has campat", sillabes: 7 }
+    - { vers: "aquest temps que no t’he vista?", sillabes: 7 }
+    - { vers: "–Pas una vida molt trista", sillabes: 7 }
+    - { vers: "ausent de tu, estimat.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 724 · -¿Vols-me dir com has campat (Muro)"
+  font: https://www.mallorcaoral.cat/canco/vols-me-dir-com-has-campat-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "-¿Vols-me dir com has campat", sillabes: 7 }
+    - { vers: "aquest temps que no us he vista?", sillabes: 7 }
+    - { vers: "– Jo pas la vida molt trista", sillabes: 7 }
+    - { vers: "ausent de vós, estimat.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 724 · -¿Vols-me dir com has campat (Muro)"
+  font: https://www.mallorcaoral.cat/canco/vols-me-dir-com-has-campat-2/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "-¿Vols-me dir com has campat", sillabes: 7 }
+    - { vers: "aquest temps que no us he vista?", sillabes: 7 }
+    - { vers: "–Pas una vida molt trista", sillabes: 7 }
+    - { vers: "ausent de vós, estimat.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 724 · -¿Voleu dir com heu campat (Muro)"
+  font: https://www.mallorcaoral.cat/canco/voleu-dir-com-heu-campat/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "-¿Voleu dir com heu campat", sillabes: 7 }
+    - { vers: "aquest temps que no t’he vista?", sillabes: 7 }
+    - { vers: "–Pas una vida molt trista", sillabes: 7 }
+    - { vers: "ausent de vós, estimat.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 268 · Vida trista i penosa (Son Servera)"
+  font: https://www.mallorcaoral.cat/canco/vida-trista-i-penosa-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vida trista i penosa", sillabes: 7 }
+    - { vers: "passa el qui està en el desert;", sillabes: 7 }
+    - { vers: "també la hi pas jo, de cert,", sillabes: 7 }
+    - { vers: "ausent de ta cara hermosa.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 268 · Vida trista i penosa (Lloseta)"
+  font: https://www.mallorcaoral.cat/canco/vida-trista-i-penosa-2/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Vida trista i penosa", sillabes: 7 }
+    - { vers: "passa el qui està en el desert;", sillabes: 7 }
+    - { vers: "jo la hi pas, i ho sé cert,", sillabes: 7 }
+    - { vers: "ausent de vós, cara hermosa.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 718 · Una setmana no és res, (Estellencs)"
+  font: https://www.mallorcaoral.cat/canco/una-setmana-no-es-res-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Una setmana no és res,", sillabes: 7 }
+    - { vers: "departida de s’amor.", sillabes: 7 }
+    - { vers: "Què n’he de fer jo, Senyor,", sillabes: 7 }
+    - { vers: "Que n’està dues o tres!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 718 · Una setmana no és res, (Sa Pobla)"
+  font: https://www.mallorcaoral.cat/canco/una-setmana-no-es-res-2/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Una setmana no és res,", sillabes: 7 }
+    - { vers: "estar ausent de s’amor.", sillabes: 7 }
+    - { vers: "Què n’he de fer jo, Senyor,", sillabes: 7 }
+    - { vers: "si ja en fa dues o tres!", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 717 · M’enviares a dir així (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/menviares-a-dir-aixi/
+  metrica: 7a7b7a7b
+  control: true
+  versos:
+    - { vers: "M’enviares a dir així", sillabes: 7 }
+    - { vers: "que venies, i no véns.", sillabes: 7 }
+    - { vers: "Jo em pens que t’ho hauré de dir:", sillabes: 7 }
+    - { vers: "Poca és s’amor que me tens.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 254 · Si t’ha agafada enyorança (Lloret de Vistalegre)"
+  font: https://www.mallorcaoral.cat/canco/si-tha-agafada-enyoranca-2/
+  metrica: 7a7b7b7b7a
+  control: true
+  versos:
+    - { vers: "Si t’ha agafada enyorança", sillabes: 7 }
+    - { vers: "i amb ell vols conversar,", sillabes: 7 }
+    - { vers: "envia’l a demanar,", sillabes: 7 }
+    - { vers: "o si no, ves-lo a cercar,", sillabes: 7 }
+    - { vers: "que ara ha entrat aquesta usança.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 254 · Si t’ha pegat s’enyorança (Artà)"
+  font: https://www.mallorcaoral.cat/canco/si-tha-pegat-senyoranca/
+  metrica: 7a7b7b7b7a
+  control: true
+  versos:
+    - { vers: "Si t’ha pegat s’enyorança", sillabes: 7 }
+    - { vers: "i amb ell vols conversar,", sillabes: 7 }
+    - { vers: "envia’l a demanar,", sillabes: 7 }
+    - { vers: "o si no, ves-lo a cercar,", sillabes: 7 }
+    - { vers: "que és entrada aqueixa usança.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-11/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "solament perque conega", sillabes: 7 }
+    - { vers: "que es meu cor d’altra no en vol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Santanyí)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-10/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "jo hi som perque ella conega", sillabes: 7 }
+    - { vers: "que som seu, si ella em vol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Capdepera)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-9/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "jo hi som perque ella conega", sillabes: 7 }
+    - { vers: "que la vui, si ella em vol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Sineu)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-8/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "perque certament conega", sillabes: 7 }
+    - { vers: "que en no veurer-la duc dol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Artà)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-7/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "solament perque conega", sillabes: 7 }
+    - { vers: "que en no veurer-la duc dol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Capdepera)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-6/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "serà perque ella conega", sillabes: 7 }
+    - { vers: "que en no veurer-la duc dol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-5/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "perque clarament conega", sillabes: 7 }
+    - { vers: "que en no veurer-la duc dol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Esporles)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-4/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo me vestiré de negre:", sillabes: 7 }
+    - { vers: "la mar qui per terra frega", sillabes: 7 }
+    - { vers: "de lluny fa lluir es sol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 253 · Si sa meva amor du dol, (Felanitx)"
+  font: https://www.mallorcaoral.cat/canco/si-sa-meva-amor-du-dol-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si sa meva amor du dol,", sillabes: 7 }
+    - { vers: "jo em posaré capa negra:", sillabes: 7 }
+    - { vers: "solament que ella conega", sillabes: 7 }
+    - { vers: "que en no veure-la duc dol.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 702 · Si no venia, jo hi ‘nava, (Santa Margalida)"
+  font: https://www.mallorcaoral.cat/canco/si-no-venia-jo-hi-nava-4/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si no venia, jo hi ‘nava,", sillabes: 7 }
+    - { vers: "no poria més estar:", sillabes: 7 }
+    - { vers: "tan fort era el meu penar", sillabes: 7 }
+    - { vers: "com lluny d’ella me trobava.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 702 · Si no venia, jo hi ‘nava, (Sant Joan)"
+  font: https://www.mallorcaoral.cat/canco/si-no-venia-jo-hi-nava-3/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si no venia, jo hi ‘nava,", sillabes: 7 }
+    - { vers: "no poria més estar:", sillabes: 7 }
+    - { vers: "tan fort era el meu penar", sillabes: 7 }
+    - { vers: "com lluny de vós em trobava.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 702 · Si no venia, jo hi ‘nava, (Llucmajor)"
+  font: https://www.mallorcaoral.cat/canco/si-no-venia-jo-hi-nava-2/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si no venia, jo hi ‘nava,", sillabes: 7 }
+    - { vers: "no poria més estar:", sillabes: 7 }
+    - { vers: "tan fort era mon penar", sillabes: 7 }
+    - { vers: "com lluny de vós habitava.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 700 · Si m’embarquen i no torn, (Ariany)"
+  font: https://www.mallorcaoral.cat/canco/si-membarquen-i-no-torn-2/
+  metrica: 7a7b7a7b
+  control: true
+  versos:
+    - { vers: "Si m’embarquen i no torn,", sillabes: 7 }
+    - { vers: "s’enyorança serà poca;", sillabes: 7 }
+    - { vers: "jo no planc ningú en el món.", sillabes: 7 }
+    - { vers: "sinó mu mare i s’al•lota.", sillabes: 7 }
+- poema: "Ginard vol. I, núm. 248 · Si tu tenies la vista (Puigpunyent - Galilea)"
+  font: https://www.mallorcaoral.cat/canco/si-tu-tenies-la-vista/
+  metrica: 7a7b7b7a
+  control: true
+  versos:
+    - { vers: "Si tu tenies la vista", sillabes: 7 }
+    - { vers: "llarga com el pensament,", sillabes: 7 }
+    - { vers: "no passaria turment", sillabes: 7 }
+    - { vers: "ni tampoc la vida trista.", sillabes: 7 }

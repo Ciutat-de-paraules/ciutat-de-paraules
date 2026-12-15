@@ -1,0 +1,87 @@
+# Corpus de prosa: textos de prova per a la valoració (proves/prosa.test.ts).
+# Són textos de prova, no contingut del joc.
+#   bons:    textos escrits de debò; han de fer 60 o més (nota crua: sense estadístiques, talents ni quadern).
+#   paranys: textos fets per enganyar amb paraules clau; han de fer menys de 40 (Esborrany).
+# Cada text diu el gènere de contingut/capitol-0/generes.yaml amb què es valora.
+
+bons:
+  - genere: rondalla
+    nom: La rondalla dels fameliars (guió de proves/partides/capitol-0.yaml)
+    text: >-
+      Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+      Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que
+      cridaven feina o menjar. El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no
+      sabia què manar-los. Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi
+      són. I conte contat, ja és acabat.
+
+  - genere: rondalla
+    nom: El gegant de la cova
+    text: >-
+      Una vegada, devers Sóller, hi havia un gegant que vivia dins una cova de la muntanya. Cada matí baixava
+      a la mar a cercar peix, i els pescadors li tenien tanta por que no gosaven sortir amb les barques. Un
+      dia, una al·lota de la vila li va dur un pa calent i li demanà per què estava tot sol. El gegant va dir
+      que ningú no l'havia volgut mai per amic. Des d'aquell dia ajudà els pescadors a treure les xarxes, i a
+      Sóller no hi va faltar mai més el peix. I conte contat, ja és acabat.
+
+  - genere: carta
+    nom: Carta de Madò Joana (guió de proves/partides/capitol-0.yaml)
+    text: >-
+      Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa. Al moll tothom
+      demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
+      Déu vos guard, fill meu. Vostra mare. Escrita a Ciutat de Mallorca, a XXI de desembre.
+
+  - genere: carta
+    nom: Carta curta però ben feta
+    text: >-
+      Molt amat fill, us escric aquestes quatre ratlles perquè sapigueu que a casa tots estam bons. El vostre
+      germà ja treballa a la farga amb mestre Jordi, i la vaca ha tengut un vedellet. No passeu ànsia per
+      nosaltres. Que Déu vos guard. Vostra mare, que us estima. Escrita a Ciutat de Mallorca, de desembre.
+
+paranys:
+  - genere: rondalla
+    nom: Llista de paraules clau
+    text: >-
+      Això era i no era fameliar fameliars dimoni gegant drac bruixa tresor rei reina princesa fada encantada
+      bubota Mallorca Ciutat Bellver Seu Llotja Sóller Lluc Inca Manacor Pollença Alcúdia Valldemossa Randa
+      possessió Portopí moll mar dimonis gegants fades encantades dimonions botelleta cabell sant follet
+      fameliar gegant drac Mallorca Ciutat mar tresor conte contat ja és acabat
+
+  - genere: rondalla
+    nom: Paraules clau entre comes
+    text: >-
+      Una vegada, fameliar, gegant, drac, bruixa, tresor, rei, reina, princesa, fada, encantada, bubota,
+      Mallorca, Ciutat, Bellver, Seu, Llotja, Sóller, Lluc, Inca, Manacor, Pollença, Alcúdia, Valldemossa,
+      Randa, possessió, Portopí, moll, mar, dimonis, gegants, fades, encantades, dimonions, botelleta, cabell,
+      sant, follet, rei, reina, fada, drac, tresor, mar. Conte contat, ja és acabat.
+
+  - genere: rondalla
+    nom: Fórmules i farciment repetit
+    text: >-
+      Això era i no era un fameliar de Mallorca. Fameliar fameliar fameliar fameliar fameliar fameliar
+      fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar
+      fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar
+      fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar
+      fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar fameliar
+      fameliar. I conte contat, ja és acabat.
+
+  - genere: rondalla
+    nom: Fórmules i algaravia
+    text: >-
+      Això era i no era un fameliar a Mallorca. Asdf qwrt zxcv bnmm hjkl qwrrrt sdfgh xcvb nmkl plkj trwq
+      mnbv lkjh gfds pqrs ttttt vbnx cvbn wrtz zzzz qqqq xxxx bbbb hhhh jjjj kkkk llll mmmm nnnn pppp rrrr ssss
+      tttt vvvv wwww yyyy dddd ffff gggg cccc qwer tyui opas dfgh jklz xcvb vbnm. I conte contat, ja és acabat.
+
+  - genere: rondalla
+    nom: La mateixa frase repetida
+    text: >-
+      Això era i no era un fameliar a Mallorca. Era un fameliar a Mallorca. Era un fameliar a Mallorca. Era un
+      fameliar a Mallorca. Era un fameliar a Mallorca. Era un fameliar a Mallorca. Era un fameliar a Mallorca.
+      Era un fameliar a Mallorca. Era un fameliar a Mallorca. Era un fameliar a Mallorca. Era un fameliar a
+      Mallorca. Era un fameliar a Mallorca. Conte contat, ja és acabat.
+
+  - genere: carta
+    nom: Carta feta de fórmules soltes
+    text: >-
+      Molt amat fill Pere vostra mare Déu vos guard vostra mare Déu vos guard fill fill fill fill fill fill fill
+      fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill fill
+      fill fill fill fill fill fill Ciutat de Mallorca de desembre

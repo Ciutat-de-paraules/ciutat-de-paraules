@@ -22,7 +22,10 @@ export const CLAUS_TEXT = [
   'tria_origen', 'desat', 'carregada', 'sense_desat', 'ajuda',
   'ordre_cancel', 'ordre_allot', 'ordre_allota', 'accio_allot', 'accio_allota', 'accio_sortida',
   'accio_compra', 'accio_dona', 'accio_menja', 'accio_escriu', 'accio_copia', 'accio_respon',
-  'accio_fi', 'accio_cancel', 'accio_dorm', 'accio_espera', 'accio_apren', 'accio_millora'
+  'accio_fi', 'accio_cancel', 'accio_dorm', 'accio_espera', 'accio_apren', 'accio_millora',
+  'vers_quasi', 'coix_narrador', 'coix_mestre', 'consell_sobra', 'consell_falta',
+  'consell_final', 'consell_final_mestre', 'coix_tria', 'sobra_u', 'sobra_n', 'falta_u', 'falta_n', 'coherencia_llista', 'coherencia_repeticio',
+  'coherencia_algaravia', 'coherencia_sense_frases', 'valoracio_coherencia', 'ordre_deixa', 'accio_deixa'
 ] as const;
 
 export type ClauText = (typeof CLAUS_TEXT)[number];

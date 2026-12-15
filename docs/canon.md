@@ -92,6 +92,8 @@ Personatges històrics que només s'esmenten i mai no apareixen en escena: Ramon
 
 Ordre: q1 primer; q2, q3, q4 i q5 en qualsevol ordre (q5 requereix q4); quan q2–q5 són fetes, s'activa q6. qj (requereix q3) i qt són secundàries.
 
+Mestres de l'escriptura assistida (F3): mentre es compon la glosa de q3, Na Margalida explica els versos que no compten bé; a la de qj, ho fa en Miquel. Sense missió, ho explica el narrador.
+
 ## 5. Gèneres d'escriptura
 
 | id | Tipus | Oral | Requereix | Estadística | Norma |
@@ -105,6 +107,8 @@ Ordre: q1 primer; q2, q3, q4 i q5 en qualsevol ordre (q5 requereix q4); quan q2�
 | `cronica` | prosa | no | can3 | — | pendent (fase de talents) |
 
 Els gèneres escrits (no orals) requereixen haver completat q4, ploma, tinter i un full de paper.
+
+Valoració (F3): la fórmula de tancament de la rondalla, el lloc i la data de la carta i la moralitat de l'exemple han de ser al final del text (darreres 25 paraules). Un text que és una llista de paraules, repeteix sempre el mateix o conté algaravia rep un factor de coherència (regles.yaml, `prosa`), i aleshores les paraules del quadern no sumen; un text sense pauses rep una penalització petita, però les paraules del quadern hi sumen. Un vers deixat amb una síl·laba de més o de menys compta la meitat.
 
 ## 6. Orígens i estadístiques
 

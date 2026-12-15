@@ -4,6 +4,7 @@
 #
 # Regles de missió (opcionals):
 #   escriptura: quan s'acaba una composició del gènere indicat (i a la sala, si n'hi ha) amb la missió en curs.
+#               «mestre»: PNJ que explica el vers coix mentre es compon (escriptura assistida).
 #               «exit» s'executa si la qualitat és 55 o més i el text conté algun mot de «requisit»; si no, «fracas».
 #   copia:      exercici de còpia a una sala.
 #   endevinalla: ordre «respon <paraula>» a una sala.
@@ -45,6 +46,7 @@
   escriptura:
     genere: glosa
     sala: horts
+    mestre: margalida
     exit:
       - diu:
           - "{pnj:margalida} riu i respon:"
@@ -121,6 +123,7 @@
   escriptura:
     genere: glosa
     sala: farga
+    mestre: miquel
     requisit: [ferro, foc, enclusa, fornal, martell, farga]
     exit:
       - diu: "{pnj:miquel}: «Ha! Aquesta la cantaré a sa Festa! Té, un diner, que no tenc res més.»"

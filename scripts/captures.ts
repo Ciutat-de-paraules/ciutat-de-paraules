@@ -31,6 +31,8 @@ const PASSOS: { nom: string; fes?: (p: Page) => Promise<void>; pagina?: boolean 
   { nom: '05-mapa', fes: async (p) => { await p.click('#mini'); await p.waitForSelector('#mapdlg:not([hidden])'); } },
   { nom: '06-moll', fes: async (p) => { await p.click('#pins .pin[aria-label="El Moll"]'); await p.waitForSelector('#mapdlg[hidden]', { state: 'attached' }); } },
   { nom: '07-horts-glosa', fes: async (p) => { await anarAmbMapa(p, 'Horts i possessions'); await accio(p, 'parla margalida'); await accio(p, 'escriu glosa'); } },
+  // Escriptura assistida (F3): el vers coix l'explica Na Margalida, i el comptador segueix el vers que s'escriu.
+  { nom: '07b-vers-coix', fes: async (p) => { await p.fill('#cmd', 'Infant que véns de la Ciutat de Mallorca'); await p.press('#cmd', 'Enter'); await p.type('#cmd', 'Infant que véns de Ciutat'); } },
   { nom: '08-fitxa', fes: async (p) => { await accio(p, 'cancel·la'); await p.click('#quick [data-c="fitxa"]'); } },
   { nom: '09-mode-ordres', fes: async (p) => { await p.click('[data-mode="ordres"]'); await p.fill('#cmd', 'mira'); await p.press('#cmd', 'Enter'); } }
 ];

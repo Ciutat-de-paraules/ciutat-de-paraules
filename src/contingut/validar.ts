@@ -146,6 +146,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     if (M.escriptura) {
       existeix(C.generes, M.escriptura.genere, f, on + ' → escriptura', 'gènere');
       existeix(C.sales, M.escriptura.sala, f, on + ' → escriptura', 'sala');
+      existeix(C.pnj, M.escriptura.mestre, f, on + ' → escriptura.mestre', 'PNJ');
       efectes(M.escriptura.exit, f, on + ' → escriptura.exit'); efectes(M.escriptura.fracas, f, on + ' → escriptura.fracas');
     }
     if (M.copia) { existeix(C.sales, M.copia.sala, f, on + ' → copia', 'sala'); efectes(M.copia.exit, f, on + ' → copia.exit'); efectes(M.copia.fracas, f, on + ' → copia.fracas'); }

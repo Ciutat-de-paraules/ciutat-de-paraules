@@ -9,7 +9,7 @@ comu/          compartit per tots els capítols
   textos.yaml      missatges del sistema (el motor els demana per clau)
   interficie.yaml  rètols de fora del foli (marge, mapa, camp d'ordres)
   ordres.yaml      vocabulari de les ordres del jugador
-  regles.yaml      nivells, estadístiques, hores i campanes, nit, graus
+  regles.yaml      nivells, estadístiques, hores i campanes, nit, graus, llindars de la prosa
 capitol-0/     el pròleg
   capitol.yaml     dades d'inici i textos d'obertura
   sales.yaml       llocs
@@ -131,3 +131,16 @@ Cada capítol té dues partides automàtiques, que `npm run partida` juga de pri
 - `proves/partides-clics/<capítol>.yaml`: només clics (`passos:`). Cada pas és `clic: <ordre>`, que la
   interfície ha d'oferir en aquell moment, o `text: <línia>`, que només s'accepta quan el jugador ha
   d'escriure (el nom, els versos o la prosa, la còpia, o per completar un botó com «respon»).
+
+## Escriptura assistida i valoració (F3)
+
+- Mentre el jugador escriu un vers, la interfície en mostra el recompte i l'escansió en directe
+  (rètols `comptador*` de `comu/interficie.yaml`). La mètrica és a `src/metrica/metrica.ts`.
+- Si un vers no compta bé, el motor no el desa: l'explica (textos `coix_*`, `consell_*`, `sobra_*`, `falta_*`)
+  i el jugador el torna a escriure o el deixa amb l'ordre `ordre_deixa` («deixa'l»), que també és un botó.
+  Qui l'explica és el `mestre` de la missió d'escriptura en curs (`missions.yaml`, `escriptura.mestre`);
+  sense mestre, el narrador.
+- Un vers deixat amb una síl·laba de més o de menys compta la meitat a la valoració.
+- Prosa: el criteri `acaba` (generes.yaml) busca la fórmula a les darreres paraules del text. La secció
+  `prosa` de `comu/regles.yaml` fixa els mots funcionals i els llindars del factor de coherència
+  (llista de paraules, repetició, algaravia, text sense pauses). Les proves són a `proves/corpus-prosa.yaml`.

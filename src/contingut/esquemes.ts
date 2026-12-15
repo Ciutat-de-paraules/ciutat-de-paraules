@@ -159,6 +159,8 @@ export const Missio = z.strictObject({
   id: Id, nom: Text, objectiu: Text, ...Comu,
   escriptura: z.strictObject({
     genere: Id, sala: Id.optional(), requisit: z.array(z.string().min(1)).optional(),
+    /** PNJ que explica el vers coix mentre es compon (escriptura assistida). */
+    mestre: Id.optional(),
     exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1)
   }).optional(),
   copia: z.strictObject({
@@ -194,14 +196,16 @@ export const Criteri = z.strictObject({
   punts: z.number(),
   comenca: LlistaMots.optional(),
   conte: LlistaMots.optional(),
+  /** Com «conte», però només a les darreres paraules del text (regles.prosa.tancament_paraules). */
+  acaba: LlistaMots.optional(),
   mots: LlistaMots.optional(),
   patrons: LlistaMots.optional(),
   paraules_minimes: z.number().int().optional(),
   parcial: z.strictObject({ paraules: z.number().int(), punts: z.number() }).optional(),
   nomes_si: Condicio.optional()
 }).superRefine((c, ctx) => {
-  const n = ['comenca', 'conte', 'mots', 'patrons', 'paraules_minimes'].filter((k) => (c as Record<string, unknown>)[k] !== undefined).length;
-  if (n !== 1) ctx.addIssue({ code: 'custom', message: 'cada criteri té una sola prova: comenca, conte, mots, patrons o paraules_minimes' });
+  const n = ['comenca', 'conte', 'acaba', 'mots', 'patrons', 'paraules_minimes'].filter((k) => (c as Record<string, unknown>)[k] !== undefined).length;
+  if (n !== 1) ctx.addIssue({ code: 'custom', message: 'cada criteri té una sola prova: comenca, conte, acaba, mots, patrons o paraules_minimes' });
   if (c.parcial && c.paraules_minimes === undefined) ctx.addIssue({ code: 'custom', message: '«parcial» només per a criteris de llargària' });
 });
 
@@ -247,7 +251,19 @@ export const Regles = z.strictObject({
   estadistiques: z.record(Id, z.strictObject({ nom: Text, descripcio: Text })),
   hores: z.array(z.strictObject({ minut: z.number().int(), nom: Text, campana: Text })).min(1),
   nit: z.strictObject({ des_de: z.number().int(), fins_a: z.number().int() }),
-  graus: z.array(z.strictObject({ fins_a: z.number(), nom: Text })).min(1)
+  graus: z.array(z.strictObject({ fins_a: z.number(), nom: Text })).min(1),
+  /** Llindars de la valoració de prosa contra els textos fets per enganyar (src/metrica/valoracio.ts). */
+  prosa: z.strictObject({
+    mots_funcionals: z.array(z.string().min(1)).min(10),
+    proporcio_funcionals: z.number().min(0).max(1),
+    diversitat_minima: z.number().min(0).max(1),
+    repeticions_maximes: z.number().int().min(1),
+    algaravia_maxima: z.number().min(0).max(1),
+    paraules_per_frase: z.number().int().min(1),
+    tancament_paraules: z.number().int().min(1),
+    factor_minim: z.number().min(0).max(1),
+    penalitzacions: z.strictObject({ llista: z.number(), repeticio: z.number(), algaravia: z.number(), sense_frases: z.number() })
+  }).optional()
 });
 
 export const Ordres = z.strictObject({

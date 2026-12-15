@@ -2,7 +2,8 @@
 
 export type Mode =
   | { t: 'crea'; pas: 0 | 1 | 2 }
-  | { t: 'escriu'; genere: string; linies: string[]; cost: number }
+  /** «pendent»: vers que no compta bé i espera que el jugador el reescrigui o el deixi (escriptura assistida). */
+  | { t: 'escriu'; genere: string; linies: string[]; cost: number; pendent?: string }
   | { t: 'copia' };
 
 export interface Obra { genere: string; text: string; qualitat: number; dia: number }

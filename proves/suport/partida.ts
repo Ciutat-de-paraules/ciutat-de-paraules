@@ -5,6 +5,7 @@ import type { Linia } from '../../src/motor/sortida.ts';
 import { html } from '../../src/ui/html.ts';
 import { llegeixFitxersContingut } from '../../scripts/llegeix-contingut.ts';
 import { generadorAleatori } from './aleatori.ts';
+import type { Valorador } from '../../src/metrica/valoracio.ts';
 
 let cache: Contingut | undefined;
 export function contingut(): Contingut {
@@ -18,10 +19,14 @@ export function contingut(): Contingut {
 
 export interface Esdeveniment { tipus: 'escena' | 'retrat'; valor: string | null; nom?: string | null }
 
-export function partidaNova(llavor: number, C: Contingut = contingut()) {
+/** Opcions per a la prova diferencial: el valorador del prototip i sense escriptura assistida. */
+export interface OpcionsPartida { valorador?: Valorador; assistida?: boolean }
+
+export function partidaNova(llavor: number, C: Contingut = contingut(), opcions: OpcionsPartida = {}) {
   const memoria = new Map<string, string>();
   const esdeveniments: Esdeveniment[] = [];
   const motor = new Motor(C, {
+    ...opcions,
     aleatori: generadorAleatori(llavor),
     magatzem: { llegeix: () => memoria.get('p') ?? null, escriu: (d) => { memoria.set('p', d); }, esborra: () => { memoria.delete('p'); } },
     escena: (id) => { esdeveniments.push({ tipus: 'escena', valor: id }); },

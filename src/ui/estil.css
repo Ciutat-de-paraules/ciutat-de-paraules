@@ -44,6 +44,15 @@ body{margin:0;color:var(--ink);font:18px/1.6 Cardo,Georgia,serif;overflow-x:clip
 .lvl{text-align:center;padding:8px 6px;border:1px solid var(--or);outline:1px solid var(--or);outline-offset:3px;margin:16px 6px!important;background:color-mix(in srgb,var(--or) 10%,transparent)}
 .hint{font-size:16px;color:var(--dim);font-style:italic}
 .hint::before{content:"☞ ";font-style:normal;color:var(--verm)}
+.comptador{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:4px 16px 6px 46px;font-size:17px;color:var(--dim);border-top:1px solid var(--rule);background:color-mix(in srgb,var(--vel2) 40%,transparent)}
+.comptador[hidden]{display:none}
+.comptador #comptador-n{font-variant:small-caps;letter-spacing:.02em}
+.comptador #comptador-esc{font-style:italic;overflow-wrap:anywhere}
+.comptador.ok #comptador-n{color:var(--atz)}
+.comptador.ok #comptador-n::before{content:"✓ "}
+.comptador.ko #comptador-n{color:var(--verm)}
+.comptador.ko #comptador-n::before{content:"✗ "}
+@media(max-width:600px){.comptador{padding:4px 12px 6px 26px}}
 .tale,.verse{margin:12px 0;padding:10px 18px;border-left:2px solid var(--verm);font-style:italic;background:color-mix(in srgb,var(--vel2) 50%,transparent)}
 .verse{font-size:20px;line-height:1.55}
 .vl{font-style:italic;color:var(--atz)}

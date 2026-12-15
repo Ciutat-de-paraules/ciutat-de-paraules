@@ -41,3 +41,21 @@ graus:
   - { fins_a: 75, nom: Correcte }
   - { fins_a: 90, nom: Bo }
   - { fins_a: 101, nom: Excel·lent }
+
+# Valoració de prosa: llindars contra els textos fets per enganyar amb paraules clau (src/metrica/valoracio.ts).
+# PROPOSTA (F3): valors calibrats amb proves/corpus-prosa.yaml.
+prosa:
+  # Mots que lliguen les frases (plegats: sense accents). Un text de debò en té molts; una llista de claus, gairebé cap.
+  mots_funcionals: [de, del, dels, la, les, el, els, lo, los, es, sa, ses, so, sos, l, s, d, n, m, t,
+    un, una, uns, unes, i, o, ni, que, qui, a, al, als, en, amb, per, pel, pels, no, li, hi, ho,
+    se, me, te, ens, vos, us, com, quan, si, mes, pero, tot, tota, tots, totes, ja, era, eren, va, varen,
+    ha, han, havia, son, mon, ma, seu, seva, sense, fins, molt, molta, on, perque, ido, tan, tant, cada,
+    aquell, aquella, aquest, aquesta, aixo, alla, aqui, mai, sempre, encara, tambe, nomes, sobre, dins, devers]
+  proporcio_funcionals: 0.2     # per sota d'aquesta proporció, el text sembla una llista de paraules
+  diversitat_minima: 0.4        # mots de contingut diferents / mots de contingut
+  repeticions_maximes: 4        # a partir d'aquí, un mateix mot de contingut no compta per a la llargària
+  algaravia_maxima: 0.15        # proporció de «mots» sense vocal, amb tres lletres iguals o massa llargs
+  paraules_per_frase: 25        # si no hi ha ni una pausa (punt, punt i coma...) cada 50 paraules, costa de llegir
+  tancament_paraules: 25        # «acaba»: la fórmula ha de ser dins les darreres 25 paraules (una moralitat pot ser llarga)
+  factor_minim: 0.25
+  penalitzacions: { llista: 0.4, repeticio: 0.4, algaravia: 0.4, sense_frases: 0.85 }

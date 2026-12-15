@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { partidaPrototip } from './prototip.ts';
 import { contingut, partidaNova } from './partida.ts';
+import { valoradorPrototip } from './valorador-prototip.ts';
 
 export interface Guio { llavor: number; abans?: string; ordres: (string | number)[]; final?: { missions?: Record<string, number>; sala?: string } }
 
@@ -54,7 +55,7 @@ function aplicaDivergencies(h: string, costat: 0 | 1): string {
 export interface Diferencia { pas: number; ordre: string; que: string; prototip: unknown; nou: unknown }
 
 export function compara(guio: Guio): Diferencia[] {
-  const P = partidaPrototip(guio.llavor, true), N = partidaNova(guio.llavor);
+  const P = partidaPrototip(guio.llavor, true), N = partidaNova(guio.llavor, contingut(), { valorador: valoradorPrototip, assistida: false });
   const IMGS = P.intern.IMGS as Record<string, string>;
   const difs: Diferencia[] = [];
   const linies = (l: { html: string; classe: string }[], costat: 0 | 1) => l.map((x) => `[${x.classe}] ${aplicaDivergencies(normalitza(x.html), costat)}`);

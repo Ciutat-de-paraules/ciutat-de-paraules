@@ -85,6 +85,12 @@ grup_tu: Tu
 # PROPOSTA
 escriu_tu: Això ho escrius tu, al camp de sota.
 
+# Comptador de síl·labes en directe, sota el camp, mentre s'escriu un vers (F3).
+# PROPOSTA
+comptador_buit: "Vers {vers} de {de} · {objectiu} síl·labes"
+# PROPOSTA
+comptador: "Vers {vers} de {de} · {sillabes} de {objectiu} síl·labes"
+
 # Fitxa al marge.
 # PROPOSTA
 duus: "Duus: {objectes}"

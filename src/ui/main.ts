@@ -6,6 +6,7 @@
 import './estil.css';
 import { carregaContingut, type Contingut, type ErrorContingut, type FitxersContingut } from '../contingut/carrega.ts';
 import { validaReferencies } from '../contingut/validar.ts';
+import { analitzaVers, encaixa } from '../metrica/metrica.ts';
 import { GRUPS_ACCIO, Motor, romana, type Vista } from '../motor/motor.ts';
 import { el, type Linia } from '../motor/sortida.ts';
 import { llocsMapa, ordreAnar, ordresPartida } from './accions-fixes.ts';
@@ -195,6 +196,24 @@ function comenca(C: Contingut): void {
     out.scrollTop = out.scrollHeight;
   }
 
+  /** Comptador de síl·labes en directe mentre s'escriu un vers (F3). Guia, però no escriu res (D09). */
+  let anunciat = '';
+  function comptador(): void {
+    const E = motor.vista()?.escriptura, caixa = $('comptador');
+    if (!E || E.tipus !== 'vers') { caixa.hidden = true; anunciat = ''; return; }
+    caixa.hidden = false;
+    const txt = inp.value.trim(), a = txt ? analitzaVers(txt) : null;
+    const ok = !!a && encaixa(a, E.objectiu);
+    const n = !a || !a.max
+      ? R('comptador_buit', { vers: E.vers, de: E.de, objectiu: E.objectiu })
+      : R('comptador', { vers: E.vers, de: E.de, sillabes: ok ? E.objectiu : a.metric, objectiu: E.objectiu });
+    caixa.classList.toggle('ok', ok);
+    caixa.classList.toggle('ko', !!a?.max && !ok);
+    // Només s'anuncia quan canvia el recompte, no a cada tecla.
+    if (n !== anunciat) { $('comptador-n').textContent = n; anunciat = n; }
+    $('comptador-esc').textContent = a?.max ? a.escansio.text : '';
+  }
+
   const pct = (a: number, b: number) => Math.max(0, Math.min(100, b ? (a / b) * 100 : 100)).toFixed(0) + '%';
   const posicio = (p: [number, number]) => `left:${(p[0] / MIDA_MAPA[0]) * 100}%;top:${(p[1] / MIDA_MAPA[1]) * 100}%`;
   /** Sala que es marca al mapa (els interiors es marquen a la sala de fora). */
@@ -203,6 +222,7 @@ function comenca(C: Contingut): void {
   function actualitza(): void {
     const v = motor.vista();
     pinta();
+    comptador();
     if (!v) return;
     const S = v.estat;
     inp.placeholder = R(preparada ? 'placeholder_resposta' : S.mode?.t === 'crea' && S.mode.pas === 0 ? 'placeholder_nom'
@@ -282,7 +302,10 @@ function comenca(C: Contingut): void {
     preparada = null;
     executa(c);
   });
-  inp.addEventListener('input', () => { if (preparada && !inp.value.startsWith(preparada)) { preparada = null; actualitza(); } });
+  inp.addEventListener('input', () => {
+    if (preparada && !inp.value.startsWith(preparada)) { preparada = null; actualitza(); }
+    comptador();
+  });
   inp.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp' && hi > 0) { hi--; inp.value = historial[hi]; e.preventDefault(); }
     else if (e.key === 'ArrowDown') { hi = Math.min(historial.length, hi + 1); inp.value = historial[hi] ?? ''; e.preventDefault(); }

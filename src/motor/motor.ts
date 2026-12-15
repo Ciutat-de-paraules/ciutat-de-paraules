@@ -1,8 +1,9 @@
 /* Motor de regles. Port de referencia/prototip/game.js amb el text tret a contingut/.
    No depèn del DOM: rep ordres en text i torna línies de sortida (src/motor/sortida.ts). */
 import type { Contingut } from '../contingut/carrega.ts';
-import type { Condicio, CondicioSimple, Criteri, Efecte, Genere, ReglaDialeg, Sala, TextRic } from '../contingut/esquemes.ts';
-import { analitzaVers, encaixa, rimen, treuAccents } from '../metrica/metrica.ts';
+import type { Condicio, CondicioSimple, Efecte, Genere, ReglaDialeg, Sala, TextRic } from '../contingut/esquemes.ts';
+import type { AnalisiVers } from '../metrica/metrica.ts';
+import { alternativa, desviacio, plega, type ReglesProsa, valoradorF3, type Valorador } from '../metrica/valoracio.ts';
 import type { ClauText } from './claus.ts';
 import type { Estat, Mode } from './estat.ts';
 import { el, enllac, type Linia, type Node, textPla, uneix } from './sortida.ts';
@@ -19,6 +20,10 @@ export interface Entorn {
   obreMapa?(): void;
   magatzem?: Magatzem;
   aleatori?: () => number;
+  /** Com es valoren les obres. Per defecte, el de la fase F3 (src/metrica/valoracio.ts). */
+  valorador?: Valorador;
+  /** Escriptura assistida: el vers coix s'explica i es pot reescriure. Per defecte, sí. */
+  assistida?: boolean;
 }
 
 export interface Vista {
@@ -39,6 +44,8 @@ export interface Vista {
   mode: Mode['t'] | null;
   missio: string | null;
   totalParaules: number;
+  /** Mentre es compon un vers: quin vers toca, de quants, i quantes síl·labes ha de fer. */
+  escriptura: { tipus: 'vers' | 'prosa'; vers: number; de: number; objectiu: number; pendent: boolean } | null;
 }
 
 /** Grups d'accions del mode assistit (la interfície en posa la rúbrica). */
@@ -52,10 +59,7 @@ export interface Accio { ordre: string; etiqueta: string; grup: GrupAccio; prepa
 type Vars = Record<string, Node[] | string | number>;
 interface CtxCond { qualitat?: number; fidelitat?: number; text?: string }
 
-/** Plega un text per comparar-lo: minúscules, sense accents ni puntuació. */
-export function plega(s: string): string {
-  return treuAccents(String(s).toLowerCase()).replace(/·/g, '').replace(/[^a-zç0-9 ']/g, ' ').replace(/\s+/g, ' ').trim();
-}
+export { plega };
 
 export function romana(n: number): string {
   let r = '';
@@ -65,7 +69,6 @@ export function romana(n: number): string {
 }
 
 const escapaRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const alternativa = (l: string[]) => '(' + l.map(escapaRe).join('|') + ')';
 
 export class Motor {
   private S: Estat | null = null;
@@ -77,11 +80,15 @@ export class Motor {
   private readonly verbs: Record<string, string[]>;
   private readonly dirs: Record<string, string>;
   private readonly re: Record<string, RegExp>;
+  private readonly V: Valorador;
+  private readonly assistida: boolean;
 
   constructor(contingut: Contingut, entorn: Entorn = {}) {
     this.C = contingut;
     this.E = entorn;
     this.rnd = entorn.aleatori ?? Math.random;
+    this.V = entorn.valorador ?? valoradorF3;
+    this.assistida = entorn.assistida ?? true;
     const O = contingut.ordres;
     this.verbs = {};
     for (const [k, l] of Object.entries(O.verbs)) this.verbs[k] = l.map((x) => (x.includes(' ') ? x : plega(x))).filter(Boolean);
@@ -145,7 +152,8 @@ export class Motor {
       estadistiques: Object.fromEntries(Object.entries(this.C.regles.estadistiques).map(([k, v]) => [k, v.nom])),
       mode: S.mode ? S.mode.t : null,
       missio: Object.values(this.C.missions).find((m) => this.qs(m.id) === 1)?.nom ?? null,
-      totalParaules: Object.keys(this.C.vocabulari).length
+      totalParaules: Object.keys(this.C.vocabulari).length,
+      escriptura: this.vistaEscriptura()
     };
   }
 
@@ -170,6 +178,7 @@ export class Motor {
     }
     if (S.mode && S.mode.t === 'escriu') {
       if (this.C.generes[S.mode.genere].tipus !== 'vers') posa('composicio', O.fi_prosa, this.textPla('accio_fi'));
+      if (S.mode.pendent !== undefined) posa('composicio', this.textPla('ordre_deixa'), this.textPla('accio_deixa'));
       posa('composicio', this.textPla('ordre_cancel'), this.textPla('accio_cancel'));
       return a;
     }
@@ -468,14 +477,63 @@ export class Motor {
     const M = this.S!.mode as Extract<Mode, { t: 'escriu' }>, G = this.C.generes[M.genere];
     if (this.re.cancel.test(plega(txt))) { this.S!.mode = null; this.E.escena?.(this.S!.sala); this.diu(this.T('composicio_cancel'), 'sys'); return; }
     if (G.tipus === 'vers') {
-      M.linies.push(txt);
-      this.diu([el('span', 'vl', M.linies.length + '. ' + txt)], 'echo');
+      const n = M.linies.length + 1;
+      if (M.pendent !== undefined && this.esDeixa(txt)) {
+        // El jugador deixa el vers coix tal com és.
+        this.diu([el('span', 'you', ...this.T('eco', { ordre: txt }))], 'echo');
+        M.linies.push(M.pendent); delete M.pendent;
+      } else {
+        this.diu([el('span', 'vl', n + '. ' + txt)], 'echo');
+        delete M.pendent;
+        const a = this.V.vers(txt);
+        if (this.assistida && !this.V.encaixa(a, G.sillabes!)) { M.pendent = txt; this.explicaVers(a, G.sillabes!, n); return; }
+        M.linies.push(txt);
+      }
       if (M.linies.length >= G.versos!) this.acabaEscriure();
     } else {
       if (plega(txt) === plega(this.C.ordres.fi_prosa)) { this.acabaEscriure(); return; }
       M.linies.push(txt);
       this.diu([el('span', 'vl', txt)], 'echo');
     }
+  }
+
+  private esDeixa(txt: string): boolean {
+    // Els teclats dels mòbils posen sovint l'apòstrof corbat (deixa’l).
+    const net = (x: string) => plega(x.replace(/[\u2018\u2019\u00b4\u0060]/g, "'")).replace(/['-]/g, '');
+    return net(txt) === net(this.textPla('ordre_deixa'));
+  }
+
+  /** Missió que valoraria ara una obra del gènere (la mateixa regla que acabaEscriure). */
+  private missioEscriptura(genere: string) {
+    return Object.values(this.C.missions).find((m) => {
+      const E = m.escriptura;
+      return E && E.genere === genere && this.qs(m.id) === 1 && (!E.sala || this.S!.sala === E.sala);
+    });
+  }
+
+  /** El mestre (o el narrador) explica per què el vers no compta bé i què s'hi pot fer. */
+  private explicaVers(a: AnalisiVers, objectiu: number, n: number): void {
+    const quantes = (k: number, que: 'sobra' | 'falta') => (k === 1 ? this.textPla(`${que}_u`) : this.textPla(`${que}_n`, { n: k }));
+    const mestre = this.missioEscriptura((this.S!.mode as Extract<Mode, { t: 'escriu' }>).genere)?.escriptura?.mestre;
+    const sobren = a.escansio.sobren.join('·'), post = a.escansio.sobren.length;
+    let consell: Node[];
+    if (a.max < objectiu && post && objectiu >= a.min + post && objectiu <= a.max + post) {
+      // Hi cabria si comptàs també les síl·labes de després de la tònica: és l'error més comú.
+      consell = this.T(mestre ? 'consell_final_mestre' : 'consell_final', { sobren });
+    } else if (a.min > objectiu) {
+      // Ni amb totes les sinalefes possibles no hi cap: cal llevar-hi paraules.
+      consell = this.T('consell_sobra', { quantes: quantes(a.min - objectiu, 'sobra') });
+    } else consell = this.T('consell_falta', { quantes: quantes(objectiu - a.max, 'falta') });
+    const vars = { escansio: a.escansio.text, sillabes: a.metric, objectiu, consell };
+    this.diu(mestre ? this.T('coix_mestre', { ...vars, pnj: [this.np(mestre)] }) : this.T('coix_narrador', vars), 'npc');
+    this.diu(this.T('coix_tria', { n }), 'hint');
+  }
+
+  private vistaEscriptura(): Vista['escriptura'] {
+    const M = this.S?.mode;
+    if (!M || M.t !== 'escriu') return null;
+    const G = this.C.generes[M.genere];
+    return { tipus: G.tipus, vers: M.linies.length + 1, de: G.versos ?? 0, objectiu: G.sillabes ?? 0, pendent: M.pendent !== undefined };
   }
 
   private multEstad(st: string): number { return 0.8 + this.S!.estad[st] * 0.04; }
@@ -493,52 +551,39 @@ export class Motor {
     return usat;
   }
 
-  private valoraVers(G: Genere, linies: string[]): { score: number; rep: Node[][] } {
-    const rep: Node[][] = [], A = linies.map(analitzaVers);
+  private valoraVers(G: Genere, linies: string[]): { score: number; rep: Node[][]; coherent: boolean } {
+    const V = this.V, rep: Node[][] = [], A = linies.map((l) => V.vers(l));
     let okL = 0;
     A.forEach((a, i) => {
-      const ok = encaixa(a, G.sillabes!);
-      if (ok) okL++;
-      const cnt = a.min === a.max ? String(a.max) : a.min + '–' + a.max;
-      rep.push(this.T(ok ? 'vers_ok' : 'vers_ko', { n: i + 1, sillabes: cnt, objectiu: G.sillabes!, rima: a.rhyme }));
+      const ok = V.encaixa(a, G.sillabes!);
+      // En escriptura assistida, un vers que el jugador ha deixat amb una síl·laba de més o de menys compta la meitat.
+      const quasi = !ok && this.assistida && desviacio(a, G.sillabes!) === 1;
+      okL += ok ? 1 : quasi ? 0.5 : 0;
+      const cnt = !this.assistida ? (a.min === a.max ? String(a.max) : a.min + '–' + a.max) : String(ok ? G.sillabes! : a.metric);
+      rep.push(this.T(ok ? 'vers_ok' : quasi ? 'vers_quasi' : 'vers_ko', { n: i + 1, sillabes: cnt, objectiu: G.sillabes!, rima: a.rhyme }));
     });
     let rs = 0;
     for (const [p0, p1] of G.rimes!) {
-      let r = rimen(A[p0 - 1], A[p1 - 1]);
+      let r = V.rimen(A[p0 - 1], A[p1 - 1]);
       if (r === 0.6 && Object.keys(this.S!.talents).some((k) => this.C.talents[k].efectes.rima_assonant_plena?.includes(G.id))) r = 1;
       rs += r;
       rep.push(this.T(r >= 1 ? 'rima_consonant' : r === 0.6 ? 'rima_assonant' : r === 0.4 ? 'rima_repetida' : 'rima_cap', { a: p0, b: p1 }));
     }
-    return { score: 45 * okL / G.versos! + 45 * rs / G.rimes!.length + 10, rep };
+    return { score: 45 * okL / G.versos! + 45 * rs / G.rimes!.length + 10, rep, coherent: true };
   }
 
-  private te1(f: string, mots: string[]): boolean {
-    return mots.some((x) => (' ' + f + ' ').indexOf(' ' + x + ' ') >= 0 || (x.indexOf(' ') > 0 && f.indexOf(x) >= 0));
-  }
-
-  private valoraProsa(G: Genere, text: string): { score: number; rep: Node[][] } {
-    const f = plega(text), nw = f.split(' ').filter(Boolean).length;
-    const checks: { c: Criteri; ok: boolean; parcial: number }[] = [];
-    for (const c of G.criteris!) {
-      let ok = false, parcial = 0;
-      if (c.comenca) ok = new RegExp('^' + alternativa(c.comenca)).test(f);
-      else if (c.conte) ok = new RegExp(alternativa(c.conte)).test(f);
-      else if (c.mots) ok = this.te1(f, c.mots);
-      else if (c.patrons) ok = c.patrons.some((p) => new RegExp(p).test(f));
-      else if (c.paraules_minimes !== undefined) { ok = nw >= c.paraules_minimes; parcial = c.parcial && nw >= c.parcial.paraules ? c.parcial.punts : 0; }
-      if (c.nomes_si && !this.compleix(c.nomes_si)) ok = true;
-      checks.push({ c, ok, parcial });
-    }
-    let score = 0;
-    const rep: Node[][] = [];
-    for (const k of checks) {
-      const pts = k.ok ? k.c.punts : k.parcial;
-      score += pts;
-      rep.push(this.T(k.ok ? 'criteri_ok' : pts ? 'criteri_parcial' : 'criteri_ko', { nom: this.R(k.c.nom, { paraules: nw }) }));
-    }
-    const llarg = checks.find((k) => k.c.paraules_minimes !== undefined);
-    if (llarg && !llarg.ok && !llarg.parcial) { score *= 0.6; rep.push(this.T('massa_curta')); }
-    return { score, rep };
+  private valoraProsa(G: Genere, text: string): { score: number; rep: Node[][]; coherent: boolean } {
+    const C = G.criteris!;
+    const R = this.V.prosa(text, C, (i) => !C[i].nomes_si || this.compleix(C[i].nomes_si!), this.C.regles.prosa as ReglesProsa | undefined);
+    const rep: Node[][] = C.map((c, i) => {
+      const k = R.criteris[i];
+      return this.T(k.ok ? 'criteri_ok' : k.punts ? 'criteri_parcial' : 'criteri_ko', { nom: this.R(c.nom, { paraules: R.paraules }) });
+    });
+    if (R.massaCurta) rep.push(this.T('massa_curta'));
+    for (const m of R.coherencia.motius) rep.push(this.T(`coherencia_${m}`));
+    if (R.coherencia.factor < 1) rep.push(this.T('valoracio_coherencia', { factor: R.coherencia.factor.toFixed(2) }));
+    // Un text sense pauses es llegeix pitjor, però no és un engany: les paraules del quadern hi sumen.
+    return { score: R.score, rep, coherent: R.coherencia.motius.every((m) => m === 'sense_frases') };
   }
 
   private acabaEscriure(): void {
@@ -552,7 +597,8 @@ export class Motor {
       R.rep.push(this.T(dv ? 'criteri_ok' : 'criteri_ko', { nom: G.materia.nom }));
       if (!dv) R.score *= G.materia.penalitzacio;
     }
-    const voc = this.vocabulariUsat(text), vb = Math.min(15, voc.length * 5);
+    // Les paraules del quadern només sumen dins un text que lliga (no en una llista de paraules).
+    const voc = R.coherent ? this.vocabulariUsat(text) : [], vb = Math.min(15, voc.length * 5);
     const st = G.estadistica!;
     const score = Math.round(Math.min(100, (R.score + vb) * this.multEstad(st) * this.multTalent(G.id)));
     S.anim -= M.cost; this.passa(G.tipus === 'vers' ? 30 : 60);

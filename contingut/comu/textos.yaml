@@ -119,6 +119,43 @@ criteri_ok: ✓ {nom}
 criteri_parcial: ≈ {nom}
 criteri_ko: ✗ {nom}
 massa_curta: "✗ Massa curta: la resta de la valoració queda reduïda"
+
+# --- Escriptura assistida (F3): el vers coix s'explica en lloc de castigar-lo ---
+# PROPOSTA
+vers_quasi: "≈ v.{n}: {sillabes} síl·labes (en volies {objectiu}) · final «-{rima}» · val la meitat"
+# PROPOSTA (veu del narrador, quan no hi ha cap mestre a prop)
+coix_narrador: "Comptes les síl·labes amb els dits: *{escansio}*. Te'n surten {sillabes}, i n'han de ser {objectiu}. {consell}"
+# PROPOSTA (veu del personatge de la missió, amb article salat com a missions.yaml, q3)
+coix_mestre: "{pnj}: «Compta ses síl·labes amb es dits: *{escansio}*. Te'n surten {sillabes}, i n'han de ser {objectiu}. {consell}»"
+# PROPOSTA
+consell_sobra: "Hi {quantes}: lleva-hi una paraula, o canvia'n una de llarga per una de curta."
+# PROPOSTA
+consell_falta: "Hi {quantes}: afegeix-hi una paraula curta."
+# PROPOSTA (veu del narrador)
+consell_final: "Recorda que només es compta fins a la darrera síl·laba forta: el que ve després («{sobren}») ja no compta."
+# PROPOSTA (veu del mestre: «se compta» i «s'última», com Na Margalida a pnj.yaml)
+# VERIFICAR: «el que ve després» en boca d'un personatge popular (o «lo que»), per als filòlegs.
+consell_final_mestre: "Recorda que només se compta fins a s'última síl·laba forta: el que ve després («{sobren}») ja no compta."
+# PROPOSTA
+coix_tria: "~Torna a escriure el vers {n}, o [[deixa'l]] tal com és.~"
+# PROPOSTA (variants de nombre per als consells)
+sobra_u: sobra una síl·laba
+# PROPOSTA
+sobra_n: "sobren {n} síl·labes"
+# PROPOSTA
+falta_u: falta una síl·laba
+# PROPOSTA
+falta_n: "falten {n} síl·labes"
+# PROPOSTA (prosa: per què baixa la nota d'un text que no lliga)
+coherencia_llista: "✗ Sembla una llista de paraules: hi falten les paraules que les lliguen (de, que, i, la…)"
+# PROPOSTA
+coherencia_repeticio: "✗ Hi ha massa paraules repetides"
+# PROPOSTA
+coherencia_algaravia: "✗ Hi ha paraules que no existeixen"
+# PROPOSTA
+coherencia_sense_frases: "≈ Costa de llegir: hi falten punts o comes que separin les frases"
+# PROPOSTA
+valoracio_coherencia: "Coherència ×{factor}"
 valoracio_titol: "**Valoració de la {genere}**"
 valoracio_paraules: "❧ Paraules del quadern: {paraules} (+{punts})"
 valoracio_estadistica: "{estadistica} ×{factor}"
@@ -201,6 +238,10 @@ accio_respon: Respon l'endevinalla…
 accio_fi: Acaba el text
 # PROPOSTA
 accio_cancel: Deixa-ho per a més tard
+# PROPOSTA
+ordre_deixa: deixa'l
+# PROPOSTA
+accio_deixa: Deixa el vers així
 # PROPOSTA
 accio_dorm: Dorm
 # PROPOSTA
