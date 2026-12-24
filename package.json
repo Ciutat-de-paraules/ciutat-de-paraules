@@ -11,7 +11,8 @@
     "test": "tsc -p tsconfig.json && tsc -p tsconfig.motor.json && vitest run",
     "partida": "node scripts/partida.ts",
     "imatges": "node scripts/importar-imatges.ts",
-    "captures": "node scripts/captures.ts"
+    "captures": "node scripts/captures.ts",
+    "pilot": "node scripts/art/pilot.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

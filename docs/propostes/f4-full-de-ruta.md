@@ -1,7 +1,8 @@
 # Proposta F4 · Full de ruta i decisions D21–D27
 
 > **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5); l'autor les va donar per bones el 24 de desembre. La F4.2 (escriptori) és feta a la branca
-> `f4.2-escriptori` i espera aprovació (§6). De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
+> `f4.2-escriptori` i l'autor la va donar per bona el 24 de desembre (§6). De la F4.3 n'hi ha el pilot, a la branca `f4.3-art`,
+> pendent d'aprovació (`f4.3-pilot-art.md`). De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
 
 ## 1. Què es proposa, en curt
 
@@ -43,7 +44,7 @@ també els errors. Falta que consti al registre.
 ### 3.1 Pilot d'art (primer pas de F4.3)
 
 El mercat de dia i de nit, N'Aina i Na Margalida de cos sencer, el mapa portolà i un gravat dels fameliars.
-Mapa i gravat, els dibuix en SVG. El fons i les figures els generes tu amb les indicacions que t'escriuré, i jo els munt per capes.
+Tot és dibuixat en SVG, també el fons i les figures; els prompts per generar-los amb una altra eina són a `f4.3-pilot-art.md` §4.
 Si l'estil no et convenç, s'ajusta abans de produir la resta.
 
 Imatges actuals que convé no reutilitzar: la de Bellver (badia edificada moderna, sense murada ni Seu), la dels

@@ -26,6 +26,7 @@ Si dos documents es contradiuen, aplica l'ordre de prioritat de `docs/decisions.
 - `npm run partida`  → juga cada capítol de principi a fi
 - `npm run captures` → captures de pantalla (escriptori i 390 px, tema clar i fosc)
 - `npm run imatges`  → publica a `public/img` les imatges del manifest i els retalls del mapa
+- `npm run pilot`    → dibuixa el pilot d'art (F4.3) a `imatges/pilot`, sense tocar el joc
 - `npm run dev`      → joc al navegador (http://localhost:5173)
 - `npm run build`    → valida i construeix el paquet estàtic a `dist/`
 

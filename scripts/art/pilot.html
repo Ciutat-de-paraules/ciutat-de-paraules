@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot d'art · Ciutat de Paraules</title>
+<style>
+@font-face{font-family:Texturina;src:url(../../public/lletra/texturina-latin-opsz-normal.woff2);font-weight:100 900}
+@font-face{font-family:Cardo;src:url(../../public/lletra/cardo-latin-400-normal.woff2)}
+@font-face{font-family:Cardo;font-style:italic;src:url(../../public/lletra/cardo-latin-400-italic.woff2)}
+@font-face{font-family:Cardo;font-weight:700;src:url(../../public/lletra/cardo-latin-700-normal.woff2)}
+:root{--paper:#efe2c2;--full:#f6ecd3;--tinta:#2b1a14;--fluix:#6a4d3a;--vermello:#a8321f;--or:#b98a2e;--ombra:#2b1a1433}
+@media (prefers-color-scheme:dark){:root{--paper:#1b1512;--full:#261d18;--tinta:#eddfc2;--fluix:#c2a98a;--vermello:#ec8468;--or:#d8a945;--ombra:#0008}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--tinta);font:19px/1.55 Cardo,serif}
+main{max-width:1120px;margin:auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:Texturina,serif;font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,54px);margin:0 0 8px}
+h2{font-size:clamp(25px,4vw,34px);color:var(--vermello);margin:56px 0 6px}
+h3{font-size:22px;margin:0 0 8px}
+p{max-width:68ch;margin:6px 0 14px}
+.fluix{color:var(--fluix)}
+.tria{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.tria button{min-height:44px;padding:6px 18px;background:var(--full);border:1.5px solid var(--or);border-radius:3px}
+.tria button[aria-pressed=true]{background:var(--vermello);border-color:var(--vermello);color:var(--paper)}
+:focus-visible{outline:3px solid var(--vermello);outline-offset:2px}
+.escena,.mapa{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden}
+.escena{box-shadow:0 8px 26px var(--ombra)}
+.escena img,.mapa>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.escena img{transition:transform .35s ease-out}
+.punt{position:absolute;background:none;border:0;padding:0;border-radius:8px}
+.punt span,.lloc span{font:600 17px/1.2 Texturina,serif;background:#f6ecd3;color:#2b1a14;border:1.5px solid #a87a26;padding:2px 9px;border-radius:2px;white-space:nowrap}
+.punt span{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%)}
+.punt:hover,.punt[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f6dc8f}
+.nota{min-height:3.2em;margin-top:12px;padding:10px 14px;border-left:4px solid var(--vermello);background:var(--full);max-width:none}
+.gent{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}
+.fitxa{background:var(--full);padding:18px;border-top:4px solid var(--or)}
+.cossos{display:flex;gap:16px;align-items:flex-end}
+.cossos>img{width:62%;max-width:300px}
+.bust{flex:1;aspect-ratio:4/5;background:#d9ac4c;border:4px solid #a87a26;overflow:hidden;position:relative;outline:1.5px solid #2b1a14}
+.bust img{position:absolute;width:186%;left:-43%;top:-4%}
+.lloc{position:absolute;transform:translate(-50%,0);min-width:44px;min-height:44px;background:none;border:0;padding:4px 0}
+.lloc span{font-size:15px;padding:1px 6px;display:inline-block}
+.lloc[aria-pressed=true] span{background:#a8321f;color:#f6ecd3}
+.gravat{background:#ecdcb4;box-shadow:0 8px 26px var(--ombra)}
+.gravat img{width:100%;display:block}
+.parella{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.parella figure{margin:0}.parella img{width:100%;display:block}
+figcaption{font-style:italic;color:var(--fluix);margin-top:4px}
+ol li{margin:8px 0;max-width:68ch}
+@media (max-width:760px){.gent{grid-template-columns:1fr}main{padding:20px 12px 50px}.lloc:not(.gran){display:none}.lloc span{font-size:14px;padding:0 4px}.punt span{font-size:15px;padding:1px 5px}.fitxa{padding:12px}}
+@media (max-width:460px){.lloc span{font-size:13px;line-height:1.1;padding:0 3px}}
+@media (prefers-reduced-motion:reduce){.escena img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Pilot d'art</h1>
+<p>Quatre mostres per decidir si el joc canvia de cara. Res d'això no és encara dins el joc, i les imatges no porten text: els noms els hi posa la pàgina.</p>
+
+<h2>La Plaça del Mercat</h2>
+<p>Una taula gòtica. De dia, el cel és d'or treballat a punxó; de nit, blau d'atzurita amb estels. Clica una persona, o mou el punter damunt l'escena.</p>
+<div class="tria" id="hores" role="group" aria-label="Hora del dia"></div>
+<div class="escena" id="escena"></div>
+<p class="nota" id="nota" aria-live="polite"></p>
+
+<h2>N'Aina i Na Margalida</h2>
+<p>Són de cos sencer i retallades, amb tres expressions. La mateixa figura serveix per a l'escena i per al retrat de les converses.</p>
+<div class="gent" id="gent"></div>
+
+<h2>El mapa portolà</h2>
+<p>Pergamí, línies de rumb i rosa dels vents, com les cartes mallorquines. Els llocs segueixen les sortides del joc: anar al nord és anar amunt.</p>
+<div class="mapa" id="mapa"><img src="mapa-portola.webp" alt="Mapa de Ciutat amb la murada, la riera, La Seu, Bellver, La Real i la badia"></div>
+<p class="nota" id="nota-mapa" aria-live="polite"></p>
+
+<h2>Els fameliars</h2>
+<p>Tot el que és fantàstic es veu en gravat de fusta, a dues tintes. Així es distingeix del món real sense cap rètol.</p>
+<div class="gravat"><img src="gravat-fameliars.webp" alt="Gravat: d'una botella destapada surten dimonions vermells amb una porta, una biga i una caixa; el fuster s'espanta i la seva dona els mostra un cabell arrissat"></div>
+
+<h2>Abans i ara</h2>
+<div class="parella">
+<figure><img src="../brut/escena-mercat.jpg" alt="El mercat que hi ha ara al joc"><figcaption>El mercat d'ara</figcaption></figure>
+<figure><div class="escena" id="mini"></div><figcaption>El mercat del pilot</figcaption></figure>
+</div>
+</main>
+<script>
+/*DADES*/
+const $ = (s) => document.querySelector(s);
+const CAPES = ['1-cel', '2-ciutat', '3-gent', '4-davant', '5-marc'];
+const MOU = [0.35, 0.12, 0.3, 0.75, 0];
+const HORES = { dia: 'Dia', capvespre: 'Capvespre', nit: 'Nit' };
+const ALT = { dia: 'La plaça de dia, amb parades, gent i La Seu al fons', capvespre: 'La plaça al capvespre, amb les primeres finestres enceses', nit: 'La plaça buida, de nit, amb un ca i un infant que du una llanterna' };
+const boto = (text, fa) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fa; return b; };
+
+const PUNTS = [['francina', 16.5, 52, 14, 35], ['fornera', 70.5, 50, 14, 36]];
+let hora = '';
+function pinta(h) {
+  hora = h;
+  const e = $('#escena');
+  e.innerHTML = '';
+  CAPES.forEach((c, i) => { const m = new Image(); m.src = `mercat-${h}-${c}.webp`; m.alt = i ? '' : ALT[h]; e.append(m); });
+  if (h !== 'nit') for (const [id, x, y, w, a] of PUNTS) {
+    const b = boto('', () => { document.querySelectorAll('.punt').forEach((p) => p.setAttribute('aria-pressed', p === b)); $('#nota').textContent = `${GENT[id].nom}. ${GENT[id].text}`; });
+    b.className = 'punt'; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${a}%`;
+    b.innerHTML = '<span></span>'; b.firstChild.textContent = GENT[id].nom; b.setAttribute('aria-pressed', 'false');
+    e.append(b);
+  }
+  [...$('#hores').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.h === h));
+  $('#nota').textContent = h === 'nit' ? 'De nit no hi ha parades ni venedores: només les taules, un ca i el llum que du qui juga.' : 'Clica N\'Aina o la fornera.';
+}
+for (const h in HORES) { const b = boto(HORES[h], () => pinta(h)); b.dataset.h = h; $('#hores').append(b); }
+pinta('dia');
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  $('#escena').onpointermove = (ev) => {
+    if (ev.pointerType === 'touch') return;
+    const r = $('#escena').getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width - 0.5;
+    document.querySelectorAll('#escena>img').forEach((m, i) => { m.style.transform = `translateX(${(-x * MOU[i]).toFixed(3)}%) scale(${i < 4 ? 1.008 : 1})`; });
+  };
+  $('#escena').onpointerleave = () => document.querySelectorAll('#escena>img').forEach((m) => { m.style.transform = ''; });
+}
+$('#mini').innerHTML = CAPES.map((c, i) => `<img src="mercat-dia-${c}.webp" alt="${i ? '' : ALT.dia}">`).join('');
+
+for (const [id, nom] of [['francina', 'aina'], ['margalida', 'margalida']]) {
+  const f = document.createElement('section'); f.className = 'fitxa';
+  f.innerHTML = '<h3></h3><p></p><div class="cossos"><img class="cos"><div class="bust"><img alt=""></div></div><div class="tria" role="group"></div>';
+  f.querySelector('h3').textContent = GENT[id].nom; f.querySelector('p').textContent = GENT[id].text;
+  const t = f.querySelector('.tria'); t.setAttribute('aria-label', 'Expressió');
+  const posa = (e) => { f.querySelectorAll('img').forEach((m) => { m.src = `figura-${nom}-${e}.webp`; }); f.querySelector('.cos').alt = `${GENT[id].nom}, de cos sencer`; [...t.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.e === e)); };
+  for (const [e, x] of [['neutre', 'Neutra'], ['content', 'Contenta'], ['contrariat', 'Contrariada']]) { const b = boto(x, () => posa(e)); b.dataset.e = e; t.append(b); }
+  $('#gent').append(f); posa('neutre');
+}
+
+// Desplaçament dels rètols que es taparien entre ells, en unitats del dibuix (1600 × 1200).
+const D = { almudaina: [0, 36], porta_sc: [-76, 6], cami_bellver: [-60, 0], cami_real: [92, -34], bellver: [0, 78], horts: [-40, 26], la_real: [0, 16], port: [-60, 40], llotja: [0, 8], porta_pintada: [0, 0], ca_nostra: [0, 6], taller: [0, 6] };
+for (const l of LLOCS) {
+  const b = boto('', () => { document.querySelectorAll('.lloc').forEach((p) => p.setAttribute('aria-pressed', p === b)); $('#nota-mapa').textContent = `${l.nom}. Al joc, clicar-hi escriurà «vés a ${l.nom}» al foli.`; });
+  const [dx, dy] = D[l.id] ?? [0, 8];
+  b.className = l.gran ? 'lloc gran' : 'lloc'; b.innerHTML = '<span></span>'; b.firstChild.textContent = l.nom; b.setAttribute('aria-pressed', 'false');
+  b.style.left = `${(l.x + dx) / 16}%`; b.style.top = `${(l.y + dy) / 12}%`;
+  $('#mapa').append(b);
+}
+$('#nota-mapa').textContent = 'Clica un lloc.';
+// Cap rètol damunt un altre: es prova el lloc natural i després els del voltant. Primer, els noms principals.
+function reparteix() {
+  const M = $('#mapa').getBoundingClientRect(); const fets = [];
+  const bs = [...document.querySelectorAll('.lloc')].sort((a, b) => b.classList.contains('gran') - a.classList.contains('gran'));
+  for (const b of bs) { b.style.translate = ''; b.style.visibility = ''; }
+  for (const b of bs) {
+    if (!b.offsetWidth) continue;
+    const r = b.firstChild.getBoundingClientRect(); const [w, h] = [r.width, r.height + 3];
+    const vora = Math.max(0, M.left + 2 - r.left) - Math.max(0, r.right - M.right + 2);
+    const prova = [[0, 0], [0, h], [0, -h], [w * 0.55, 0], [-w * 0.55, 0], [w * 0.5, h], [-w * 0.5, h], [w * 0.5, -h], [-w * 0.5, -h], [0, 2 * h], [w * 0.8, h], [-w * 0.8, h]];
+    const bo = prova.map(([x, y]) => ({ l: r.left + vora + x, t: r.top + y, x: x + vora, y })).find((q) => q.l >= M.left && q.l + w <= M.right && !fets.some((f) => q.l < f.l + f.w + 3 && q.l + w + 3 > f.l && q.t < f.t + f.h && q.t + h > f.t));
+    if (!bo) { b.style.visibility = 'hidden'; continue; }
+    b.style.translate = `${bo.x}px ${bo.y}px`; fets.push({ l: bo.l, t: bo.t, w, h });
+  }
+}
+document.fonts.ready.then(reparteix); addEventListener('resize', reparteix);
+</script>
+</body>
+</html>
