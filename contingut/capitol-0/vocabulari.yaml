@@ -5,157 +5,143 @@
   text: al·lot / al·lota
   definicio: Noi, noia; també fill o filla. Mot general a Mallorca.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «al·lot»
+  font: "DCVB, s.v. «al·lot»: https://dcvb.iec.cat/results.asp?Word=al%B7lot"
 
 - id: mado
   text: madò
   definicio: Tractament de respecte per a una dona casada o gran de condició popular (de «madona»).
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «madò»
+  font: "DCVB, s.v. «madò»: https://dcvb.iec.cat/results.asp?Word=mad%F2"
 
 - id: dema
   text: dematí
   definicio: Les primeres hores del dia, el matí.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «dematí»
+  font: "DCVB, s.v. «dematí»: https://dcvb.iec.cat/results.asp?Word=demat%ED"
 
 - id: horabaixa
   text: horabaixa
   definicio: La tarda, sobretot quan el sol ja baixa.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «horabaixa»
+  font: "DCVB, s.v. «horabaixa»: https://dcvb.iec.cat/results.asp?Word=horabaixa"
 
 - id: moix
   text: moix
   definicio: Gat.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «moix»
+  font: "DCVB, s.v. «moix»: https://dcvb.iec.cat/results.asp?Word=moix"
 
 - id: paraire
   text: paraire
   definicio: Artesà que prepara i adoba la llana abans i després de teixir-la. Ofici clau de la
     Ciutat medieval.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «paraire»
+  font: "DCVB, s.v. «paraire»: https://dcvb.iec.cat/results.asp?Word=paraire"
 
 - id: possessio
   text: possessió
   definicio: Finca rural gran, amb cases, terres i missatges.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «possessió»
+  font: "DCVB, s.v. «possessió»: https://dcvb.iec.cat/results.asp?Word=possessi%F3"
 
 - id: missatge
   text: missatge
   definicio: A Mallorca, treballador assalariat d'una possessió (no «missatge» com a recado).
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «missatge»
+  font: "DCVB, s.v. «missatge»: https://dcvb.iec.cat/results.asp?Word=missatge"
 
 - id: enclusa
   text: enclusa
   definicio: Bloc de ferro on el ferrer bat el metall calent.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «enclusa»
+  font: "DCVB, s.v. «enclusa»: https://dcvb.iec.cat/results.asp?Word=enclusa"
 
 - id: fornal
   text: fornal
   definicio: Fogar de la farga, on s'escalfa el ferro.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «fornal»
+  font: "DCVB, s.v. «fornal»: https://dcvb.iec.cat/results.asp?Word=fornal"
 
 - id: rondalla
   text: rondalla
   definicio: Narració popular de transmissió oral, de meravelles, de por o d'enginy.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «rondalla»
+  font: "DCVB, s.v. «rondalla»: https://dcvb.iec.cat/results.asp?Word=rondalla"
 
 - id: fameliar
   text: fameliar
-  definicio: "Dimoniet servidor del folklore mallorquí: fa qualsevol feina, però no s'atura mai de
-    demanar-ne més."
+  # PROPOSTA (F4.1b): abans, «folklore mallorquí». Els fameliars són sobretot d'Eivissa i Formentera; a Mallorca, l'ésser que
+  # demana feina és el dimoni boiet. El mot «familiar» amb aquest sentit surt a Sóller el 1735 (DCVB).
+  definicio: "Esperit servidor del folklore de les illes, sobretot d'Eivissa: fa qualsevol feina, però no
+    s'atura mai de demanar-ne més. A Mallorca, els qui demanen feina són els dimonis boiets."
   natura: fantastica
+  font:
+    - "DCVB, s.v. «familiar»: https://dcvb.iec.cat/results.asp?Word=familiar"
+    - "Viquipèdia, «Fameliar»: https://ca.wikipedia.org/wiki/Fameliar"
+    - "Tradicionari, «Les llegendes en el folklore»: https://www.enciclopedia.cat/tradicionari/les-llegendes-en-el-folklore"
 
 - id: glosa
   text: glosa
   definicio: Composició popular improvisada; a Mallorca, sovint una quarteta de set síl·labes que
     rima el 2n i el 4t vers.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «glosa»
+  font: "DCVB, s.v. «glosa»: https://dcvb.iec.cat/results.asp?Word=glosa"
 
 - id: sinia
   text: sínia
   definicio: Roda per treure aigua d'un pou, moguda per un animal.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «sínia»
+  font: "DCVB, s.v. «sènia»: https://dcvb.iec.cat/results.asp?Word=s%E8nia"
 
 - id: comanda
   text: comanda
   definicio: "Contracte mercantil: un inversor confia mercaderia o diners a un mercader que
     viatja, i es parteixen el guany."
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «comanda»
+  # El DCVB no recull aquest sentit mercantil; l'Enciclopèdia, sí.
+  font: "Gran Enciclopèdia Catalana, «comanda (dret mercantil)»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/comanda-1"
 
 - id: nolit
   text: nòlit
   definicio: Preu del transport de mercaderies per mar.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «nòlit»
+  font: "DCVB, s.v. «noli»: https://dcvb.iec.cat/results.asp?Word=noli"
 
 - id: llaut
   text: llaüt
   definicio: Embarcació petita de pesca o de cabotatge, de vela llatina.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «llaüt»
+  font: "DCVB, s.v. «llaüt»: https://dcvb.iec.cat/results.asp?Word=lla%FCt"
 
 - id: llebeig
   text: llebeig
   definicio: "Vent del sud-oest. La rosa dels vents: tramuntana, gregal, llevant, xaloc, migjorn,
     llebeig, ponent, mestral."
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «llebeig»
+  font: "DCVB, s.v. «llebeig»: https://dcvb.iec.cat/results.asp?Word=llebeig"
 
 - id: sibilla
   text: Sibil·la
   definicio: Cant de les matines de Nadal sobre els senyals del Judici, posat en boca de la
     sibil·la Eritrea.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «Sibil·la»
+  font: "DCVB, s.v. «sibil·la»: https://dcvb.iec.cat/results.asp?Word=sibil%B7la"
 
 - id: endevinalla
   text: endevinalla
   definicio: Joc de paraules en què s'ha d'endevinar una cosa a partir d'una descripció enganyosa.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «endevinalla»
+  font: "DCVB, s.v. «endevinalla»: https://dcvb.iec.cat/results.asp?Word=endevinalla"
 
 - id: creu
   text: creu de terme
   definicio: Creu de pedra que marca l'entrada d'una ciutat o vila, o un encreuament de camins.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «creu»
+  font: "DCVB, s.v. «creu»: https://dcvb.iec.cat/results.asp?Word=creu"
 
 - id: escriva
   text: escrivà
   definicio: Qui té per ofici escriure documents, actes o cartes per encàrrec.
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: DCVB, s.v. «escrivà»
+  font: "DCVB, s.v. «escrivà»: https://dcvb.iec.cat/results.asp?Word=escriv%E0"
 

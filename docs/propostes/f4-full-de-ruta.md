@@ -1,6 +1,6 @@
 # Proposta F4 · Full de ruta i decisions D21–D27
 
-> **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`.
+> **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5).
 > De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
 
 ## 1. Què es proposa, en curt
@@ -21,7 +21,7 @@ Redactades per copiar-les tal qual a `docs/decisions.md`, si les aproves. «Quan
 | D22 | Mapa base dibuixat en SVG a la manera de les cartes portolanes, amb noms i punts clicables posats pel joc i ordre «vés a <lloc>». | substitueix D12 | F4.3 |
 | D23 | L'escriptura es fa en un escriptori amb editor de diverses línies, i es valora en quatre eixos visibles: mesura, rima o forma, originalitat i ofici. En mode d'ordres es conserva l'escriptura línia a línia. | amplia D08 i D09 | F4.2 |
 | D24 | Les obres copiades dels personatges o repetides no donen saber ni completen missions. | nova | F4.2 |
-| D25 | El joc té calendari real. L'any canvia el 25 de desembre (estil de la Nativitat) si els filòlegs ho confirmen; si no, l'1 de gener. | precisa D16 | F4.5 |
+| D25 | El joc té calendari real. L'any canvia el 25 de desembre (estil de la Nativitat). | precisa D16 | ja aplicada, amb la teva resposta |
 | D26 | El prototip deixa de ser la referència de comportament del motor. Ho són les proves i les instantànies dels guions. `referencia/prototip/` es conserva com a document. | precisa el punt 7 de l'ordre de prioritat | ja aplicada |
 | D27 | La fase F4 es divideix en F4.1–F4.5, segons §3. | precisa D19 | F4.2 |
 
@@ -73,14 +73,62 @@ i no els has vist:
 | `missions.yaml` · segona còpia a Santa Clara | Sor Caterina: «Una altra pàgina ben copiada. Té un full, que te l'has guanyat.» |
 | `missions.yaml` · còpia ja feta avui | Sor Caterina: «Per avui ja n'hi ha prou. Torna un altre dia, que la mà també ha de reposar.» |
 
-## 5. Preguntes per a tu i per als filòlegs
+## 5. Les teves respostes (24 de desembre) i què se n'ha fet
 
-1. **Any de la Nativitat.** El 25 de desembre, la data del joc hauria de passar de MCCCCXCVIII a MCCCCXCIX? Ara canvia
-   l'1 de gener. Si és que sí, només s'ha de posar `any_comenca: { mes: 12, dia: 25 }` a `contingut/comu/regles.yaml`.
-   `# VERIFICAR`
-2. **Rima abab.** El joc en diu «rimes encreuades (1-3, 2-4)». Dels temes que m'has passat, el 33 en diu *encadenada* i el 43, *creuada*.
-   Quin terme preferiu?
-3. **Els temes adjunts** m'han servit com a mapa de gèneres i recursos, no com a `font`: són apunts sense citació precisa i amb
-   alguna data equivocada (el 04 situa l'arribada islàmica al segle XVIII; el 36, la caiguda de Constantinoble el 1456).
-4. **Documents d'altres èpoques que m'anirien bé**, per ordre: edició crítica de la Sibil·la mallorquina; gloses i rondalles amb
-   procedència; documents datats de Ciutat entre 1480 i 1520; Germanies (1521–1523).
+| Pregunta | Resposta | Aplicat a la branca `f4.1b-fonts` |
+|---|---|---|
+| Any de la Nativitat | coherent amb l'època | L'any canvia el 25 de desembre. Un pergamí de Ciutat del 18 d'abril de 1498 ja es data «a. a nat. Dni. MCCCCXCVIII». El pròleg acaba el dia de Nadal, ja dins MCCCCXCIX. |
+| Rima abab | encadenada | Canviat a la norma de la cobla i al talent. L'Enciclopèdia en diu igual; de la cobla abab cdcd, *cadenoencadenada*. |
+| Fonts | Viquipèdia, Enciclopèdia Catalana i documents en línia | Totes les fonts «proposades i no consultades» s'han substituït per fonts obertes i llegides, amb l'adreça. La llista és a `docs/canon.md` §11. |
+| Sibil·la | cercar-la en línia | El final del pròleg en canta dues cobles més, de la versió mallorquina més antiga amb música (segle XV). |
+
+### 5.1 Errors històrics que han sortit en comprovar les fonts
+
+| El joc deia | Les fonts diuen | Ara |
+|---|---|---|
+| La rosassa de La Seu és «un ull de vidre de colors» | bastida el 1370, no tingué vidres fins al 1599 | «una flor de pedra» |
+| Les lletres de l'àngel de La Llotja són llatines | hi diu, en català, «Defenedor de la mercaderia» | el jugador les pot llegir quan ja sap de lletra |
+| La Festa de l'Estendard és «es darrer dia de l'any» | és el 31 de desembre, però l'any canviava per Nadal | «es dia de Sant Silvestre» |
+| A la Porta Pintada hi ha «escuts i figures» | creus vermelles, en record de la Conquesta | creus vermelles |
+| Santa Clara és entre l'Almudaina i la Calatrava | és a llevant de La Seu | «entre La Seu i el barri de Calatrava» |
+| La torre de Portopí avisa amb «foc o fum» | no s'ha trobat documentat; la cadena del port i el far, sí | cadena i far |
+| Els fameliars són «folklore mallorquí» | són sobretot d'Eivissa i Formentera; a Mallorca hi ha els dimonis boiets | corregit al quadern i a la conversa d'en Tomeu |
+| Fa 269 anys de la Conquesta | s'hi compleixen el 31 de desembre, deu dies després de l'inici | «D'aquí a deu dies farà…» |
+
+### 5.2 Text nou de F4.1b per aprovar
+
+Tot és marcat `# PROPOSTA (F4.1b)` al YAML. A més de les correccions de §5.1:
+
+| On | Text |
+|---|---|
+| Mercat · detall «crida» | Un vell encara parla de la crida del setembre: cinc trompetes, i un home que llegia la pau entre els nostres reis i el rei de França. «I la llegí en castellà! Aquí, això no s'havia sentit mai.» |
+| Mercat · «parades» | Un espicier rifa torrons entre els qui passen. |
+| La Seu · «bastides» | Des del juliol caven els fonaments d'un portal nou, a la banda de tramuntana. El mestre també es diu Sagrera, com el que va fer La Llotja. |
+| Dins La Seu | Cap a ponent encara no és acabada, i de vegades hi sents els picapedrers. |
+| Dins La Seu · detall «orgue» | L'orgue és nou. Els mestres l'acabaren per Reis de l'any passat, i encara hi ha gent que ve només per sentir-lo. |
+| Taller · «caixa», sense saber de lletra | Tu tampoc no les saps llegir, però les has vistes moltes vegades a l'església. |
+| La Llotja · «angel», quan saps de lletra | Ara en pots llegir les lletres: «Defenedor de la mercaderia». No és llatí: és la teva llengua, escrita a la pedra. |
+| Barri Mercantil · «magatzem», quan saps de lletra | En una etiqueta hi llegeixes un nom: «Alexandria». El món és més a prop, quan es pot llegir. |
+| Scriptorium · «faristol», quan saps de lletra | Hi llegeixes un nom, a poc a poc: «Ramon». |
+| Santa Clara · Sor Caterina | Qui demanà la llicència al papa fou una abadessa que nomia Caterina, com jo. |
+| Dins La Seu · final del pròleg | Quan l'ofici s'acaba, ja és el dia de Nadal, i amb el Nadal comença l'any. A partir d'avui, els notaris de Ciutat escriuran MCCCCXCIX. |
+
+### 5.3 Fets documentats de 1498–1499 per a la «ciutat viva» (F4.4) i el Capítol I
+
+Surten del Cronicó de Mallorca ([1498](https://cronicodemallorca.cat/h1498/), [1499](https://cronicodemallorca.cat/h1499/)),
+que reprodueix Campaner, Rosselló Vaquer i altres. Encara no són al joc.
+
+- **Febrer de 1498:** dol reial. Es prohibeix ballar, tirar aigua o taronges i disfressar-se per Carnestoltes.
+- **Juliol de 1498:** un «sonador d'arpa», mestre Antoni Ramis, fa prendre un home.
+- **Gener de 1499:** a La Seu preparen els motlles del portal nou. La traça és d'un prevere, Francesc Sagrera.
+- **Captius:** contractes de venda i un cas de fuita. Si el joc en parla, que no sigui com a decorat.
+
+### 5.4 Què queda per als filòlegs i els folkloristes
+
+1. Sibil·la: «que mai no fo» (al manuscrit, «quant may non fo») i «tremirà» (la transcripció consultada diu «terminarà»).
+   No he pogut veure cap edició crítica.
+2. L'infant que canta: un afegit de 1463–1468 ja l'admet; el DCVB situa el cant per infants al 1575.
+3. El cabell arrissat que venç els fameliars: no l'he trobat en cap versió recollida a les illes.
+4. Preus de la coca i del full de paper el 1498.
+5. Residència del lloctinent general a l'Almudaina abans del 1520.
+6. Les quartetes de Na Margalida i la forma «Respòs».

@@ -26,7 +26,7 @@ El rang IV de cada camí obre contingut (un gènere o una missió); el rang V é
 | `glo3` | vers | Glosador | 3 | Glosador de possessió | 4 | glo2 | Les gloses donen un 50% més de saber. |
 | `glo4` | vers | Glosador | 4 | Desafiament | 5 | glo3 | Na Margalida et desafia: has de respondre la seva glosa agafant-li la rima. |
 | `glo5` | vers | Glosador | 5 | Glosador de fama | 7 | glo4 | Glosar no et cansa, i les gloses que fas pel teu compte donen el doble de saber. |
-| `tro1` | vers | Trobador | 1 | Cobla | 2 | — | Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encreuades. |
+| `tro1` | vers | Trobador | 1 | Cobla | 2 | — | Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encadenades. |
 | `tro2` | vers | Trobador | 2 | Amor de lluny | 3 | tro1 | +1 Mirada. |
 | `tro3` | vers | Trobador | 3 | Gai Saber | 4 | tro2 | +15% de qualitat a tot el vers. |
 | `tro4` | vers | Trobador | 4 | Estramps | 5 | tro3 | Desbloqueja els «estramps»: versos de deu síl·labes que no rimen. |

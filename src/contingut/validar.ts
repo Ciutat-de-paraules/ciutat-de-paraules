@@ -90,6 +90,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     for (const [k, D] of Object.entries(S.detalls ?? {})) {
       existeix(C.vocabulari, D.paraula, f, `${on} → detalls.${k}`, 'paraula'); ensenyades.add(D.paraula);
       text(D.text, f, `${on} → detalls.${k}`);
+      if (D.llegit) text(D.llegit, f, `${on} → detalls.${k}.llegit`);
       natura(D, f, `${on} → detalls.${k}`);
     }
     (S.ven ?? []).forEach((A, i) => {

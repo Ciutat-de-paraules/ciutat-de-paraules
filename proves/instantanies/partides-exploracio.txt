@@ -13,7 +13,7 @@
 › 5
   [sys] Tria 1, 2 o 3.
 › mariners
-  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. D'aquí a deu dies farà dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
     
     Tens onze anys. Et dius Tòfol i ets fill de mariners. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
   [hint] Escriu ajuda per veure els comandaments. Comença parlant amb sa mare. Pots clicar les paraules subratllades.
@@ -318,7 +318,7 @@
   = porta_sc · dia 21 · minut 897 · saber 18 · nivell 1 · ànim 7 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
 › e
   [bell] ✠ Toquen a Nona; l'horabaixa comença.
-  [room] La LlotjaLa llotja dels mercaders, acabada fa mig segle per mestre Guillem Sagrera. Dins, les columnes es retorcen com troncs de palmera i obren voltes altíssimes. Mercaders i corredors hi tanquen tractes en veu baixa. En Bernat Sureda, mercader, té una taula prop d'un finestral.Hi ha: En Bernat Sureda.Pots examinar: columnes, angel.Sortides: est (Barri Mercantil) · sud (El Moll) · oest (Porta de Santa Caterina)
+  [room] La LlotjaLa llotja dels mercaders, obra de mestre Guillem Sagrera, acabada fa mig segle. Dins, les columnes es retorcen com troncs de palmera i obren voltes altíssimes. Mercaders i corredors hi tanquen tractes en veu baixa. En Bernat Sureda, mercader, té una taula prop d'un finestral.Hi ha: En Bernat Sureda.Pots examinar: columnes, angel.Sortides: est (Barri Mercantil) · sud (El Moll) · oest (Porta de Santa Caterina)
   (imatges: retrat null, escena llotja)
   = llotja · dia 21 · minut 907 · saber 18 · nivell 1 · ànim 7 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
 › examina columnes
@@ -388,7 +388,7 @@
   (imatges: retrat joana)
   = port · dia 21 · minut 968 · saber 43 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell] · missions [q1:1]
 › n
-  [room] La LlotjaLa llotja dels mercaders, acabada fa mig segle per mestre Guillem Sagrera. Dins, les columnes es retorcen com troncs de palmera i obren voltes altíssimes. Mercaders i corredors hi tanquen tractes en veu baixa. En Bernat Sureda, mercader, té una taula prop d'un finestral.Hi ha: En Bernat Sureda.Pots examinar: columnes, angel.Sortides: est (Barri Mercantil) · sud (El Moll) · oest (Porta de Santa Caterina)
+  [room] La LlotjaLa llotja dels mercaders, obra de mestre Guillem Sagrera, acabada fa mig segle. Dins, les columnes es retorcen com troncs de palmera i obren voltes altíssimes. Mercaders i corredors hi tanquen tractes en veu baixa. En Bernat Sureda, mercader, té una taula prop d'un finestral.Hi ha: En Bernat Sureda.Pots examinar: columnes, angel.Sortides: est (Barri Mercantil) · sud (El Moll) · oest (Porta de Santa Caterina)
   (imatges: retrat null, escena llotja)
   = llotja · dia 21 · minut 978 · saber 43 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell] · missions [q1:1]
 › e
@@ -447,23 +447,23 @@
   (imatges: retrat guarda)
   = almudaina · dia 21 · minut 1027 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › e
-  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Al voltant encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
   (imatges: retrat null, escena seu)
   = seu · dia 21 · minut 1037 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › examina portal
   [sys] Ho mires, però no hi veus res que et cridi l'atenció. (Amb més Mirada potser hi descobriries qualque cosa: necessites 6.)
 › examina bastides
-  [sys] Uns picapedrers pugen pedres amb una grua de fusta moguda per una roda. Les obres no s'acaben mai.
+  [sys] Uns picapedrers pugen pedres amb una grua de fusta moguda per una roda. Des del juliol caven els fonaments d'un portal nou, a la banda de tramuntana. El mestre també es diu Sagrera, com el que va fer La Llotja. Les obres no s'acaben mai.
   = seu · dia 21 · minut 1039 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › examina mar
   [sys] Davall la murada, la badia brilla. Hi ha galeres ancorades i llaüts que tornen de pescar.
   = seu · dia 21 · minut 1041 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › dins
-  [room] Dins La SeuUna nau immensa, amb columnes primes com palmeres de pedra. La llum entra pels vitralls i taca el terra de colors. Al cor, els canonges canten; al costat d'una trona, un escolà prepara ciris. Tot fa olor de cera i d'encens.Hi ha: Un canonge.Pots examinar: roseto, trona, columnes.Sortides: fora (Davant La Seu)
+  [room] Dins La SeuUna nau altíssima, amb columnes primes com palmeres de pedra. Cap a ponent encara no és acabada, i de vegades hi sents els picapedrers. Al cor, els canonges canten; al costat d'una trona, un escolà prepara ciris. Tot fa olor de cera i d'encens.Hi ha: Un canonge.Pots examinar: roseto, orgue, trona, columnes.Sortides: fora (Davant La Seu)
   (imatges: retrat null, escena seu_int)
   = seu_int · dia 21 · minut 1051 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › examina roseto
-  [sys] La gran rosassa de llevant és un ull de vidre de colors. Quan hi toca el sol, la nau s'omple de llum.
+  [sys] La gran rosassa de llevant és una flor de pedra. Encara no té vidres de colors, i el sol del dematí en dibuixa les fulles a terra.
   = seu_int · dia 21 · minut 1053 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › examina trona
   [sys] La trona de fusta. Diuen que la nit de Nadal hi puja un infant a cantar la Sibil·la.
@@ -476,16 +476,16 @@
   (imatges: retrat canonge)
   = seu_int · dia 21 · minut 1060 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › pregunta canonge sobre sibil·la
-  [npc] Un canonge: «El Cant de la Sibil·la el cantam a matines de Nadal des de fa segles. Profetitza la fi del món i l'arribada del Senyor.»
+  [npc] Un canonge: «El Cant de la Sibil·la? Fa més de cent anys que el cantam, a matines de Nadal. Profetitza la fi del món i l'arribada del Senyor.»
   (imatges: retrat canonge)
   = seu_int · dia 21 · minut 1065 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › surt
-  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Al voltant encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
   (imatges: retrat null, escena seu)
   = seu · dia 21 · minut 1075 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › e
   [bell] ✠ Toquen a Vespres. El cel es tenyeix de color de codony.
-  [room] Convent de Santa ClaraUn carrer estret de la parròquia de Santa Eulàlia, entre l'Almudaina i el barri de Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro. Pel torn surten dolços i, de vegades, lliçons.Hi ha: Sor Caterina.Pots examinar: reixa, torn, retaule.Sortides: oest (Davant La Seu)
+  [room] Convent de Santa ClaraUn carrer estret de la parròquia de Santa Eulàlia, entre La Seu i el barri de Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro. Pel torn surten dolços i, de vegades, lliçons.Hi ha: Sor Caterina.Pots examinar: reixa, torn, retaule.Sortides: oest (Davant La Seu)
   (imatges: retrat null, escena santa_clara)
   = santa_clara · dia 21 · minut 1085 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2]
 › examina reixa
@@ -502,7 +502,7 @@
   (imatges: retrat caterina)
   = santa_clara · dia 21 · minut 1092 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2 q4:1]
 › pregunta caterina sobre clara
-  [npc] Sor Caterina: «Aquesta casa la fundaren clarisses vengudes de Tarragona, fa més de dos-cents quaranta anys, amb l'ajuda del rei en Jaume. De llavors ençà, no ha parat de pregar ni de copiar.»
+  [npc] Sor Caterina: «Aquesta casa la fundaren clarisses vengudes de Tarragona, en temps del rei en Jaume. Qui demanà la llicència al papa fou una abadessa que nomia Caterina, com jo. De llavors ençà, la casa no ha parat de pregar ni de copiar.»
   (imatges: retrat caterina)
   = santa_clara · dia 21 · minut 1097 · saber 93 · nivell 1 · ànim 7 · diners 0 · paper 1 · duu [fardell, tauleta] · missions [q1:1 qt:2 q4:1]
 › copia
@@ -534,15 +534,15 @@
   [lvl] ❦ Has pujat a nivell II: Escoltador de rondalles. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
   = santa_clara · dia 21 · minut 1157 · saber 227 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2]
 › o
-  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Al voltant encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
   (imatges: retrat null, escena seu)
   = seu · dia 21 · minut 1167 · saber 227 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2]
 › n
-  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
+  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent, crida.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
   (imatges: retrat null, escena mercat)
   = mercat · dia 21 · minut 1177 · saber 227 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2]
 › examina parades
-  [sys] Cebes, cols, naps, taronges agres, gerres d'oli i, a una taula, teles de Flandes que ningú del barri no es pot permetre.
+  [sys] Cebes, cols, naps, taronges agres, gerres d'oli i, a una taula, teles de Flandes que ningú del barri no es pot permetre. Un espicier rifa torrons entre els qui passen.
   = mercat · dia 21 · minut 1179 · saber 227 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2]
 › examina gent
   [sys] Ho mires, però no hi veus res que et cridi l'atenció. (Amb més Mirada potser hi descobriries qualque cosa: necessites 6.)
@@ -597,7 +597,7 @@
   (imatges: retrat miquel)
   = farga · dia 21 · minut 1223 · saber 247 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2]
 › pregunta miquel sobre festa
-  [npc] En Miquel: «Sa Festa de l'Estendard, es darrer dia de l'any: es recorda s'entrada del rei en Jaume. Tota Ciutat surt al carrer!»
+  [npc] En Miquel: «Sa Festa de l'Estendard, es dia de Sant Silvestre: es recorda s'entrada del rei en Jaume. Tota Ciutat surt al carrer!»
   (imatges: retrat miquel)
   = farga · dia 21 · minut 1228 · saber 247 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2]
 › n
@@ -620,12 +620,12 @@
   [npc] En Tomeu: «Seu, seu, que te'n contaré una.» Deixa la garlopa i comença:Això era i no era, bon viatge faci la cadernera... Hi havia un fuster de Ciutat que mai no tenia prou mans per a la feina. Una nit de Sant Joan, un vell li vengué una botelleta amb fameliars dedins. «Destapa-la i faran tota sa feina que vulguis», li digué. El fuster la destapà i en sortiren dotzenes de dimonions vermells cridant: «Feina o menjar! Feina o menjar!» En una hora li feren les portes, les caixes i les bigues de tot un any. Però no s'aturaven mai: «Feina o menjar!» El fuster, desesperat, ja no sabia què manar-los. Aleshores sa dona, que era més llesta que ell, s'arrabassà un cabell arrissat i els digué: «Posau-me aquest cabell ben dret.» Els fameliars s'hi posaren, l'estiraren, el banyaren, el planxaren... i encara hi són. I conte contat, ja és acabat.«Ara tu. Torna-me-la a contar, amb ses teves paraules, i no te deixis es fameliars. Comença amb una fórmula d'obertura i acaba amb una de tancament.» (escriu rondalla)
   [quest] ¶ Missió nova: La rondalla del fuster. Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
   [gain] ❧ Paraula nova al teu quadern: rondalla — Narració popular de transmissió oral, de meravelles, de por o d'enginy.
-  [gain] ❧ Paraula nova al teu quadern: fameliar — Dimoniet servidor del folklore mallorquí: fa qualsevol feina, però no s'atura mai de demanar-ne més.
+  [gain] ❧ Paraula nova al teu quadern: fameliar — Esperit servidor del folklore de les illes, sobretot d'Eivissa: fa qualsevol feina, però no s'atura mai de demanar-ne més. A Mallorca, els qui demanen feina són els dimonis boiets.
   [hint] Pots preguntar-li sobre: fameliars, rondalles, bellver.
   (imatges: retrat llorenc)
   = taller · dia 21 · minut 1257 · saber 257 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2 q2:1]
 › pregunta tomeu sobre fameliars
-  [npc] En Tomeu: «Es fameliars se diu que es compren sa nit de Sant Joan. Són dimonions: et fan sa feina, però s'han de tenir sempre ocupats, o te fan mal.»
+  [npc] En Tomeu: «Es fameliars se diu que es compren sa nit de Sant Joan. Són dimonions: et fan sa feina, però s'han de tenir sempre ocupats, o te fan mal. Es mariners diuen que a Eivissa n'hi ha pertot. Sa meva padrina, dels d'aquí, en deia dimonis boiets.»
   [bell] ✠ Toquen a Completes. Les portes de la muralla es tanquen fins a l'alba.
   (imatges: retrat llorenc)
   = taller · dia 21 · minut 1262 · saber 257 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2 q2:1]
@@ -722,7 +722,7 @@
   (imatges: retrat null, escena farga)
   = farga · dia 22 · minut 752 · saber 267 · nivell 2 · ànim 9 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2 q2:1]
 › s
-  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
+  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent, crida.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
   (imatges: retrat null, escena mercat)
   = mercat · dia 22 · minut 762 · saber 267 · nivell 2 · ànim 9 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2 q2:1]
 › parla aina
@@ -801,7 +801,7 @@
     2. Filla de mariners (+2 Cortesia, +1 Memòria)
     3. Filla d'hortolans (+2 Mirada, +1 Memòria)
 › 3
-  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. D'aquí a deu dies farà dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
     
     Tens onze anys. Et dius Bel i ets filla d'hortolans. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
   [hint] Escriu ajuda per veure els comandaments. Comença parlant amb sa mare. Pots clicar les paraules subratllades.

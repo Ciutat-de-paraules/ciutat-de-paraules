@@ -122,8 +122,10 @@
           gegants i d'encantades.»
   temes:
     fameliars:
+      # PROPOSTA (F4.1b): les dues darreres frases.
       text: "«Es fameliars se diu que es compren sa nit de Sant Joan. Són dimonions: et fan sa feina,
-        però s'han de tenir sempre ocupats, o te fan mal.»"
+        però s'han de tenir sempre ocupats, o te fan mal. Es mariners diuen que a Eivissa n'hi ha
+        pertot. Sa meva padrina, dels d'aquí, en deia dimonis boiets.»"
       paraula: fameliar
       natura: fantastica
     rondalles:
@@ -181,11 +183,11 @@
       text: «Es ferro s'ha de batre calent. Si s'enfreda, s'esquerda. Com ses paraules, diu mestre
         Jordi.»
     festa:
-      text: "«Sa Festa de l'Estendard, es darrer dia de l'any: es recorda s'entrada del rei en Jaume.
+      # PROPOSTA (F4.1b): «es dia de Sant Silvestre» (31 de desembre): l'any ja canviava per Nadal.
+      text: "«Sa Festa de l'Estendard, es dia de Sant Silvestre: es recorda s'entrada del rei en Jaume.
         Tota Ciutat surt al carrer!»"
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Festa de l'Estendard»
+      font: "Viquipèdia, «Festa de l'Estendard»: https://ca.wikipedia.org/wiki/Festa_de_l%27Estendard"
 
 - id: francina
   nom: N'Aina
@@ -221,7 +223,7 @@
       diu: «Sa carta des paraire, que no la veig! Que hi surti sa llana, eh?» ([[escriu carta]])
     - altrament:
         - «Sa roba diu qui ets abans que obris sa boca. Sa paraula, en canvi, diu qui vols ser.»
-        # VERIFICAR: el paper de Xàtiva com el més preuat (cànon §11, font pendent).
+        # Ho diu en Sureda, que en ven: Xàtiva era famosa pel paper, però al segle XV el d'Itàlia ja li feia la competència (cànon §11).
         - «Si vols paper, en Sureda en ven a La Llotja. De Xàtiva, diu, que és es millor.»
         - «En Tomeu, es fuster, sap rondalles de fameliars que fan posar sa pell de gallina.»
   temes:
@@ -268,7 +270,7 @@
   natura: versemblant
   dialeg:
     - altrament:
-        # VERIFICAR: el paper de Xàtiva com el més preuat i el preu (cànon §11, font pendent).
+        # Paraula de mercader (cànon §11). VERIFICAR: el preu del full.
         - "«Paper de Xàtiva, el millor de la Corona: dos diners es full.» ([[compra paper]])"
         - «Una lletra mal escrita pot costar una nau. Recorda-ho.»
         - «Saps què és una comanda? Jo pos es diners, tu poses es viatge, i ens partim es guany.
@@ -278,8 +280,7 @@
       text: "«La va bastir mestre Guillem Sagrera. Va costar més del que deien, com totes ses obres.
         Però mira-la: pareix un bosc de pedra.»"
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Llotja de Palma»
+      font: "Viquipèdia, «Llotja de Palma»: https://ca.wikipedia.org/wiki/Llotja_de_Palma"
     comanda:
       text: "«Comanda: un posa es capital, s'altre fa es viatge. Si sa nau arriba, tots rics. Si
         no...»"
@@ -327,7 +328,6 @@
         estat: 1
       diu: «Sa carta, {g:fill|filla}, sa carta...» ([[escriu carta]])
     - altrament:
-        # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
         - "«Sa nit de Nadal, a La Seu, canta sa Sibil·la. Jo la sé de memòria: Al jorn del
           Judici, parrà qui haurà fet servici...»"
         - «Sa mar dona i sa mar pren. Per això li cantam.»
@@ -338,8 +338,8 @@
         temps de mon besavi i de molt abans.»
       paraula: sibilla
       natura: historica
-      # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
       font:
+        - "Gran Enciclopèdia Catalana, «Cant de la Sibil·la»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/cant-de-la-sibilla"
         - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
         - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
     pere:
@@ -460,8 +460,7 @@
         llengua, perquè volia convèncer tothom. Va fer novel·les, poesia, filosofia... i un Art
         per trobar la veritat.»
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Ramon Llull»
+      font: "Viquipèdia, «Ramon Llull»: https://ca.wikipedia.org/wiki/Ramon_Llull"
     lletres:
       text: «Vint-i-tantes lletres, i amb elles pots escriure tot el que existeix i tot el que no. És
         un miracle petit.»
@@ -507,12 +506,12 @@
           encara que ningú no ho digui.»
   temes:
     clara:
-      text: «Aquesta casa la fundaren clarisses vengudes de Tarragona, fa més de dos-cents quaranta
-        anys, amb l'ajuda del rei en Jaume. De llavors ençà, no ha parat de pregar ni de
-        copiar.»
+      # PROPOSTA (F4.1b): l'abadessa Caterina i la llicència del papa són documentades (1256).
+      text: «Aquesta casa la fundaren clarisses vengudes de Tarragona, en temps del rei en Jaume. Qui
+        demanà la llicència al papa fou una abadessa que nomia Caterina, com jo. De llavors ençà, la
+        casa no ha parat de pregar ni de copiar.»
       natura: historica
-      # VERIFICAR o treure (cànon §11): «clarisses vengudes de Tarragona» no té font. La fundació (1256) sí: vegeu la sala santa_clara.
-      font: Enciclopèdia Catalana, entrada «Santa Clara de Palma (convent)»
+      font: "Viquipèdia, «Convent de Santa Clara (Palma)»: https://ca.wikipedia.org/wiki/Convent_de_Santa_Clara_(Palma)"
     lletres:
       text: «Vint-i-tantes lletres, i amb elles pots escriure tot el que existeix i tot el que no. És
         un miracle petit.»
@@ -520,8 +519,7 @@
       text: «Mestre Ramon Llull, ciutadà d'aquesta illa. Escriví en llatí, en àrab i en la nostra
         llengua, perquè volia convèncer tothom.»
       natura: historica
-      # VERIFICAR: referència general proposada, no consultada.
-      font: Enciclopèdia Catalana, entrada «Ramon Llull»
+      font: "Viquipèdia, «Ramon Llull»: https://ca.wikipedia.org/wiki/Ramon_Llull"
 
 - id: guillem
   nom: En Guillem
@@ -653,12 +651,13 @@
   temes:
     sibil·la:
       # PROPOSTA (F4.1): article literari (els clergues cultes no salen).
-      text: «El Cant de la Sibil·la el cantam a matines de Nadal des de fa segles. Profetitza la fi
+      # PROPOSTA (F4.1b): a La Seu, la primera notícia és del 1360–1363: menys d'un segle i mig.
+      text: «El Cant de la Sibil·la? Fa més de cent anys que el cantam, a matines de Nadal. Profetitza la fi
         del món i l'arribada del Senyor.»
       paraula: sibilla
       natura: historica
-      # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
       font:
+        - "Gran Enciclopèdia Catalana, «Cant de la Sibil·la»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/cant-de-la-sibilla"
         - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
         - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
 

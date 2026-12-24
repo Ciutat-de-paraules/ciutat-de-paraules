@@ -66,6 +66,7 @@ o feu servir un bloc `|-`.
 | on | camp | què fa |
 |---|---|---|
 | `sales.yaml` | `interior: true` | lloc sota sostre: de nit no hi surt la frase dels carrers foscos |
+| `sales.yaml` | `detalls.<clau>.llegit` | el text del detall quan el personatge ja sap de lletra: rètols i inscripcions que abans no podia llegir |
 | `generes.yaml` | `formes: { un, el, del }` | el nom amb article («uns estramps», «l'exemple», «del goig»). Els textos del sistema el demanen amb `{un_genere}`, `{el_genere}` i `{del_genere}`; no hi poseu mai un article fix |
 | `generes.yaml` | `alies` | altres noms que accepta l'ordre «escriu» (plurals) |
 | `missions.yaml` | `escriptura.si_no_te: objecte` | amb l'objecte a les mans, la missió no vol una altra obra |

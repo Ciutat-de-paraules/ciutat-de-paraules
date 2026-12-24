@@ -105,7 +105,10 @@ export const Objecte = z.strictObject({
 });
 
 export const Detall = z.strictObject({
-  text: Text, mirada: z.number().int().optional(), paraula: Id.optional(), saber: z.number().int().optional(),
+  text: Text,
+  /** El mateix detall quan el personatge ja sap de lletra (condició «lletra» del capítol). */
+  llegit: Text.optional(),
+  mirada: z.number().int().optional(), paraula: Id.optional(), saber: z.number().int().optional(),
   natura: Natura.optional(), font: Font.optional()
 });
 

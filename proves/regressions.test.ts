@@ -161,9 +161,15 @@ describe('E10 i E11 · el calendari', () => {
     expect(p.S().dia).toBe(23);
     expect(p.diu('hora')).toContain('dia XXIII de desembre de MCCCCXCVIII');
   });
-  it('després, el calendari canvia de mes i d\'any', () => {
+  it('l\'any canvia el dia de Nadal (estil de la Nativitat)', () => {
+    const p = partida({ dia: 24, minut: 1200, missions: { q6: 1 } });
+    expect(p.diu('hora')).toContain('dia XXIV de desembre de MCCCCXCVIII');
+    p.fes('dorm');
+    expect(p.diu('hora')).toContain('dia XXV de desembre de MCCCCXCIX');
+  });
+  it('després, el calendari canvia de mes i l\'any no torna a canviar', () => {
     const p = partida({ dia: 31, minut: 1200, missions: { q6: 2 } });
-    expect(p.diu('hora')).toContain('dia XXXI de desembre de MCCCCXCVIII');
+    expect(p.diu('hora')).toContain('dia XXXI de desembre de MCCCCXCIX');
     p.fes('dorm');
     expect(p.diu('hora')).toContain('dia I de gener de MCCCCXCIX');
     expect(p.motor.vista()!.data).toContain('dia I de gener');
@@ -249,5 +255,25 @@ describe('text · personatges i llocs que recorden el que ha passat', () => {
     const t = partida().T('nit_carrers');
     expect(partida({ minut: 1300 }).diu('mira')).not.toContain(t);
     expect(partida({ minut: 1300, sala: 'seu' }).diu('mira')).toContain(t);
+  });
+});
+
+describe('F4.1b · el temps i la lletra', () => {
+  it('la nit de la Sibil·la acaba el dia de Nadal, ja dins l\'any nou', () => {
+    const p = partida({ sala: 'seu', dia: 24, minut: 1330, missions: { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 1 } });
+    const text = p.diu('dins');
+    expect(text).toContain('parrà qui haurà fet servici');
+    expect(text).toContain('escriuran MCCCCXCIX');
+    expect(p.S().missions.q6).toBe(2);
+    expect(p.S().dia).toBe(25);
+    expect(p.diu('hora')).toContain('dia XXV de desembre de MCCCCXCIX');
+  });
+  it('un rètol només es pot llegir quan se sap de lletra, i el saber es guanya un sol cop', () => {
+    const p = partida({ sala: 'llotja', estad: { mem: 4, eng: 4, oid: 4, mir: 6, cor: 4 } });
+    expect(p.diu('examina angel')).toContain('encara no les saps llegir');
+    const saber = p.S().saber;
+    p.S().missions.q4 = 2;
+    expect(p.diu('examina angel')).toContain('Defenedor de la mercaderia');
+    expect(p.S().saber).toBe(saber);
   });
 });

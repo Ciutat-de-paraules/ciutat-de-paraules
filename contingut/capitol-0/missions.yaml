@@ -21,8 +21,11 @@
   nom: La rondalla del fuster
   objectiu: Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
   natura: fantastica
-  # Segons el document de disseny v0.1 §11. VERIFICAR: rondalla concreta de l'Aplec.
-  font: Reescriptura pròpia del motiu tradicional dels fameliars, recollit per Antoni M. Alcover a l'Aplec de rondaies mallorquines.
+  # Rondalla pròpia del joc. L'ésser i el crit «feina o menjar» són tradicionals d'Eivissa i Formentera; a Mallorca, la feina la
+  # demanen els dimonis boiets. VERIFICAR (folkloristes): el motiu del cabell arrissat en una versió recollida a les illes.
+  font:
+    - "Viquipèdia, «Fameliar»: https://ca.wikipedia.org/wiki/Fameliar"
+    - "Tradicionari, «Les llegendes en el folklore»: https://www.enciclopedia.cat/tradicionari/les-llegendes-en-el-folklore"
   escriptura:
     genere: rondalla
     sala: taller
@@ -69,7 +72,8 @@
   copia:
     sala: santa_clara
     # Començament del Llibre de meravelles de Ramon Llull.
-    # VERIFICAR: grafia exacta de l'edició de referència («home» o «hom», «tristícia» o «trestícia»).
+    # Edició de Galmés: «En tristícia e en languiment stava un home en stranya terra». Aquí, amb la grafia regularitzada.
+    # Text regularitzat: https://magpoesia.mallorcaweb.com/llull/altresobres.html
     text: En tristícia e en llanguiment estava un home en estranya terra.
     # Fidelitat necessària: base − (Mirada − mirada_ref) × per_mirada, i mai menys de «minima».
     exigencia: { base: 0.92, per_mirada: 0.03, mirada_ref: 4, minima: 0.7 }

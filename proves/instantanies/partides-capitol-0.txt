@@ -7,7 +7,7 @@
     2. Filla de mariners (+2 Cortesia, +1 Memòria)
     3. Filla d'hortolans (+2 Mirada, +1 Memòria)
 › 1
-  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. D'aquí a deu dies farà dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
     
     Tens onze anys. Et dius Aina i ets filla de paraires. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
   [hint] Escriu ajuda per veure els comandaments. Comença parlant amb sa mare. Pots clicar les paraules subratllades.
@@ -24,7 +24,7 @@
   (imatges: retrat null, escena farga)
   = farga · dia 21 · minut 435 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
 › s
-  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
+  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent, crida.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
   (imatges: retrat null, escena mercat)
   = mercat · dia 21 · minut 445 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
 › dona fardell a aina
@@ -50,7 +50,7 @@
   [npc] En Tomeu: «Seu, seu, que te'n contaré una.» Deixa la garlopa i comença:Això era i no era, bon viatge faci la cadernera... Hi havia un fuster de Ciutat que mai no tenia prou mans per a la feina. Una nit de Sant Joan, un vell li vengué una botelleta amb fameliars dedins. «Destapa-la i faran tota sa feina que vulguis», li digué. El fuster la destapà i en sortiren dotzenes de dimonions vermells cridant: «Feina o menjar! Feina o menjar!» En una hora li feren les portes, les caixes i les bigues de tot un any. Però no s'aturaven mai: «Feina o menjar!» El fuster, desesperat, ja no sabia què manar-los. Aleshores sa dona, que era més llesta que ell, s'arrabassà un cabell arrissat i els digué: «Posau-me aquest cabell ben dret.» Els fameliars s'hi posaren, l'estiraren, el banyaren, el planxaren... i encara hi són. I conte contat, ja és acabat.«Ara tu. Torna-me-la a contar, amb ses teves paraules, i no te deixis es fameliars. Comença amb una fórmula d'obertura i acaba amb una de tancament.» (escriu rondalla)
   [quest] ¶ Missió nova: La rondalla del fuster. Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
   [gain] ❧ Paraula nova al teu quadern: rondalla — Narració popular de transmissió oral, de meravelles, de por o d'enginy.
-  [gain] ❧ Paraula nova al teu quadern: fameliar — Dimoniet servidor del folklore mallorquí: fa qualsevol feina, però no s'atura mai de demanar-ne més.
+  [gain] ❧ Paraula nova al teu quadern: fameliar — Esperit servidor del folklore de les illes, sobretot d'Eivissa: fa qualsevol feina, però no s'atura mai de demanar-ne més. A Mallorca, els qui demanen feina són els dimonis boiets.
   [hint] Pots preguntar-li sobre: fameliars, rondalles, bellver.
   (imatges: retrat llorenc)
   = taller · dia 21 · minut 480 · saber 65 · nivell 1 · ànim 10 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:1]
@@ -189,7 +189,7 @@
   = barri · dia 21 · minut 720 · saber 485 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [tauleta] · missions [q1:2 q2:2 q3:2 qj:2 qt:2]
 › vés a santa clara
   [sys] Camines: Plaça del Mercat → Davant La Seu → Convent de Santa Clara.
-  [room] Convent de Santa ClaraUn carrer estret de la parròquia de Santa Eulàlia, entre l'Almudaina i el barri de Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro. Pel torn surten dolços i, de vegades, lliçons.Hi ha: Sor Caterina.Pots examinar: reixa, torn, retaule.Sortides: oest (Davant La Seu)
+  [room] Convent de Santa ClaraUn carrer estret de la parròquia de Santa Eulàlia, entre La Seu i el barri de Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro. Pel torn surten dolços i, de vegades, lliçons.Hi ha: Sor Caterina.Pots examinar: reixa, torn, retaule.Sortides: oest (Davant La Seu)
   (imatges: retrat null, retrat null, retrat null, escena santa_clara)
   = santa_clara · dia 21 · minut 750 · saber 485 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [tauleta] · missions [q1:2 q2:2 q3:2 qj:2 qt:2]
 › parla caterina
@@ -261,14 +261,21 @@
   = ca_nostra · dia 24 · minut 1290 · saber 798 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:1]
 › vés a la seu
   [sys] Camines: Carrer de la Farga → Plaça del Mercat → Davant La Seu.
-  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit. Els carrers són foscos, i qui hi passa du el seu llum.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Al voltant encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit. Els carrers són foscos, i qui hi passa du el seu llum.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
   (imatges: retrat null, retrat null, retrat null, escena seu)
   = seu · dia 24 · minut 1320 · saber 798 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:1]
 › entra
   [room] Dins La Seu — Matines de NadalLa nau és plena de gent i de fred. Hi ha la teva família, en Tomeu el fuster, N'Aina, en Miquel amb la cara neta per una vegada, Madò Joana amb un mocador nou. Fins i tot en Guillem, que fa veure que no et veu. Sor Caterina no hi és, perquè les clarisses viuen en clausura, però t'ha promès que resaria per tu. Els ciris fan tremolar les ombres a les columnes.
   [npc] Llavors, de la foscor, surt un infant vestit amb una túnica i amb una espasa nua a les mans. Puja a la trona. Silenci. I canta, amb una veu que sembla venir de molt lluny:Al jorn del Judici
-    parrà qui haurà fet servici.
+    parrà qui haurà fet servici.Un rei vendrà perpetual
+    del cel, que mai no fo aital;
+    en carn vendrà certanament
+    per far del segle jutjament.Ans del Judici, tot anant,
+    apparrà un senyal molt gran:
+    la terra gitarà suor
+    e tremirà de gran pavor.
   [sys] Escoltes cada síl·laba. Comptes, sense voler, els accents. Entens que aquelles paraules han passat de boca en boca durant segles, com les rondalles d'en Tomeu, com les gloses de Na Margalida. I que ara també passen per tu.
+  [sys] Quan l'ofici s'acaba, ja és el dia de Nadal, i amb el Nadal comença l'any. A partir d'avui, els notaris de Ciutat escriuran MCCCCXCIX.
   [quest] ¶ Missió completada: La nit de la Sibil·la.
   [gain] +150 de saber.
   [lvl] ❦ Has pujat a nivell V: Escrivana. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
@@ -277,9 +284,9 @@
     Capítol I (en disseny): L'Estudi General — la Festa de l'Estendard, el lul·lisme i la primera crònica.
     Pots continuar explorant Ciutat.
   (imatges: escena null, retrat null, retrat null, escena seu_int)
-  = seu_int · dia 24 · minut 1325 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
+  = seu_int · dia 25 · minut 60 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › aprèn tro1
-  [lvl] ❧ Aprens Cobla (Trobador): Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encreuades.
+  [lvl] ❧ Aprens Cobla (Trobador): Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encadenades.
 › missions
   [sys] Diari
     ✓ Un encàrrec de ca nostra

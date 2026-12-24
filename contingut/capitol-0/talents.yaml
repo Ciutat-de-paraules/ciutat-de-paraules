@@ -257,7 +257,7 @@
   cami: Trobador
   nom: Cobla
   nivell: 2
-  descripcio: "Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encreuades."
+  descripcio: "Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encadenades."
   efectes:
     desbloqueja: cobla
   natura: versemblant

@@ -36,10 +36,9 @@ calendari:
     - { de: d'octubre, dies: 31 }
     - { de: de novembre, dies: 30 }
     - { de: de desembre, dies: 31 }
-  # VERIFICAR: amb l'estil de la Nativitat, l'any canviava el 25 de desembre. Si l'autor ho confirma per a la
-  # Mallorca de 1498 (Alomar, «L'expressió de la data en català a Mallorca al llarg de la història», Revista de
-  # Llengua i Dret 52, vist només en extracte), aquí hi ha d'anar { mes: 12, dia: 25 } i res més.
-  any_comenca: { mes: 1, dia: 1 }
+  # Estil de la Nativitat: l'any comença el 25 de desembre. A Ciutat, un pergamí del 18 d'abril de 1498 es data «a. a nat.
+  # Dni. MCCCCXCVIII» (https://cronicodemallorca.cat/04885-18-04-1498/). Més fonts a docs/canon.md §11.
+  any_comenca: { mes: 12, dia: 25 }
   anys: [MCCCCXCVIII, MCCCCXCIX]
 
 # Hores canòniques (minut des de mitjanit en què comencen) i el toc de campanes.

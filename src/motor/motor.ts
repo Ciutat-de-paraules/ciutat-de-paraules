@@ -1170,7 +1170,7 @@ export class Motor {
     if (!clau) { this.diu(this.T('res_especial'), 'err'); return; }
     const D = R.detalls![clau];
     if (D.mirada && S.estad.mir < D.mirada) { this.diu(this.T('manca_mirada', { mirada: D.mirada }), 'sys'); return; }
-    this.diu(this.R(D.text), 'sys'); this.passa(2);
+    this.diu(this.R(D.llegit && this.compleix(this.C.capitol.lletra) ? D.llegit : D.text), 'sys'); this.passa(2);
     const tag = S.sala + ':' + clau;
     if (!S.trobats[tag]) { S.trobats[tag] = 1; if (D.paraula) this.apren(D.paraula); if (D.saber) this.guanyaSaber(D.saber); }
   }

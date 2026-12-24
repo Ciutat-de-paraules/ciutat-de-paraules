@@ -30,8 +30,9 @@
   estadistica: oid
   norma: "Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t."
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «glosa»
+  font:
+    - "DCVB, s.v. «glosa»: https://dcvb.iec.cat/results.asp?Word=glosa"
+    - "Gran Enciclopèdia Catalana, «glosador»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/glosador"
 
 - id: cobla
   nom: cobla
@@ -44,10 +45,10 @@
   rimes: [[1, 3], [2, 4], [5, 7], [6, 8]]
   estadistica: oid
   requereix_talent: tro1
-  norma: 8 versos de 8 síl·labes amb rimes encreuades (1-3, 2-4, 5-7, 6-8).
+  norma: 8 versos de 8 síl·labes amb rimes encadenades (1-3, 2-4, 5-7, 6-8).
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «cobla (literatura)»
+  # L'Enciclopèdia en diu «cobla cadenoencadenada»: abab cdcd.
+  font: "Gran Enciclopèdia Catalana, «cobla (literatura)»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/cobla-2"
 
 - id: goig
   nom: goig
@@ -66,8 +67,7 @@
     conte: [mare de deu, verge, maria, sant, santa, senyor, jesus, deu]
     penalitzacio: 0.6
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «goigs»
+  font: "Gran Enciclopèdia Catalana, «goigs»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/goigs"
 
 - id: estramps
   nom: estramps
@@ -82,8 +82,10 @@
   # PROPOSTA (F3b): norma. La cesura (4a síl·laba) no es valora.
   norma: 6 versos de 10 síl·labes (fins a l'última tònica) que no rimen entre ells.
   natura: historica
-  # VERIFICAR: l'ús d'estramps (decasíl·labs sense rima) per Jordi de Sant Jordi al segle XV.
-  font: Enciclopèdia Catalana, entrada «estramp»
+  # Jordi de Sant Jordi en compongué al segle XV («Jus lo front port vostra bella semblança»).
+  font:
+    - "Gran Enciclopèdia Catalana, «estramp»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/estramp"
+    - "Gran Enciclopèdia Catalana, «cobla (literatura)»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/cobla-2"
 
 - id: plany
   nom: plany
@@ -103,8 +105,8 @@
     conte: [creu, dolor, plor, plora, plorava, llagrimes, mort, morir, dol, mare de deu, verge, passio]
     penalitzacio: 0.6
   natura: historica
-  # VERIFICAR: font per als planys de la Mare de Déu en català medieval.
-  font: Enciclopèdia Catalana, entrada «plany»
+  # El plany «Augats, seyós, qui credets Déu lo Payre», del segle XIII, és un dels poemes catalans més antics.
+  font: "Wikipedia, «Augats, seyós qui credets Déu lo Payre»: https://en.wikipedia.org/wiki/Augats,_sey%C3%B3s_qui_credets_D%C3%A9u_lo_Payre"
 
 - id: rondalla
   nom: rondalla
@@ -122,7 +124,7 @@
       acaba: [conte contat, ja es acabat, ja s'es acabat, si no es ver, i aqui s'acaba]
       punts: 20
     - nom: Motiu de meravella
-      mots: [dimoni, dimonis, dimonions, fameliar, fameliars, follet, gegant, gegants, rei, reina, princesa, fada, fades, drac, bruixa, encantada, encantades, bubota, tresor, sant, mare de deu, botelleta, cabell]
+      mots: [dimoni, dimonis, dimonions, fameliar, fameliars, boiet, boiets, follet, gegant, gegants, rei, reina, princesa, fada, fades, drac, bruixa, encantada, encantades, bubota, tresor, sant, mare de deu, botelleta, cabell]
       punts: 20
     - nom: Situada a l'illa
       mots: [ciutat, mallorca, bellver, seu, llotja, real, almudaina, soller, lluc, inca, manacor, pollenca, alcudia, valldemossa, randa, possessio, portopi, moll, mar]
@@ -132,8 +134,7 @@
       punts: 25
       parcial: { paraules: 30, punts: 12 }
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «rondalla»
+  font: "DCVB, s.v. «rondalla»: https://dcvb.iec.cat/results.asp?Word=rondalla"
 
 - id: carta
   nom: carta
@@ -160,7 +161,7 @@
       conte: [vostra mare, vostre, vostra, deu vos guard, deu vos tenga, que deu, a deu siau]
       punts: 20
     - nom: Lloc i data
-      acaba: [ciutat de mallorca, de desembre, '1498', any de la nativitat, a mallorca]
+      acaba: [ciutat de mallorca, de desembre, '1498', '1499', any de la nativitat, a mallorca]
       punts: 25
   natura: versemblant
 
@@ -189,8 +190,7 @@
       punts: 30
       parcial: { paraules: 25, punts: 15 }
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada (els exemples de Ramon Llull, p. ex. al Llibre de meravelles).
-  font: Enciclopèdia Catalana, entrada «exemple (literatura)»
+  font: "Gran Enciclopèdia Catalana, «exemple»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/exemple"
 
 - id: cronica
   nom: crònica
@@ -227,8 +227,7 @@
       punts: 20
       parcial: { paraules: 40, punts: 10 }
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada (les quatre grans cròniques catalanes: Jaume I, Desclot, Muntaner, Pere el Cerimoniós).
-  font: Enciclopèdia Catalana, entrada «crònica»
+  font: "Gran Enciclopèdia Catalana, «crònica»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/cronica"
 
 - id: llegenda
   nom: llegenda
@@ -258,8 +257,8 @@
       punts: 20
       parcial: { paraules: 30, punts: 10 }
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada. Una llegenda que escriu el jugador no es presenta mai com a fet.
-  font: Enciclopèdia Catalana, entrada «llegenda»
+  # Una llegenda que escriu el jugador no es presenta mai com a fet.
+  font: "Gran Enciclopèdia Catalana, «llegenda»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/llegenda"
 
 - id: verset
   nom: verset
@@ -287,5 +286,5 @@
       paraules_maximes: 80
       punts: 25
   natura: historica
-  # VERIFICAR: que el Llibre d'Amic e Amat forma part del Blanquerna (c. 1283), amb una font abans de citar-ho enlloc.
-  font: Enciclopèdia Catalana, entrada «Llibre d'amic e amat»
+  # Forma part del llibre cinquè del Blanquerna.
+  font: "Gran Enciclopèdia Catalana, «Llibre d'amic e amat»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/llibre-damic-e-amat"

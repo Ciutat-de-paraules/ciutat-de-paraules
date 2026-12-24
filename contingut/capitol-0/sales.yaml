@@ -7,6 +7,7 @@
 # descripcio_nit: substitueix la descripció de nit.
 # ven: articles que es poden comprar aquí («compra <mot>»).
 # entrada: efectes en entrar-hi si es compleix la condició (atura el camí).
+# llegit: el mateix detall quan el personatge ja sap de lletra i en pot llegir les paraules.
 # escena: imatge de imatges/manifest.yaml (sense extensió). Sense escena, el joc mostra un retall del mapa.
 # mapa: posició al mapa de Ciutat (imatges/brut/mapa-ciutat.jpg, 1344 × 756).
 # interior: lloc sota sostre (de nit no hi surt la frase dels carrers foscos).
@@ -64,8 +65,12 @@
     encenalls:
       text: Encenalls rinxolats com cabells. En Tomeu diu que són «es cabells de sa fusta».
     caixa:
-      # PROPOSTA (F4.1): «en Tomeu» en lloc d'«el mestre».
+      # PROPOSTA (F4.1b): abans de saber de lletra, el jugador ja hi llegia «AVE MARIA».
       text: "Una caixa de núvia mig acabada. A la tapa, en Tomeu hi ha tallat lletres que no sap
+        llegir: les ha copiades d'un retaule. Tu tampoc no les saps llegir, però les has vistes moltes
+        vegades a l'església."
+      # PROPOSTA (F4.1): «en Tomeu» en lloc d'«el mestre».
+      llegit: "Una caixa de núvia mig acabada. A la tapa, en Tomeu hi ha tallat lletres que no sap
         llegir: les ha copiades d'un retaule. Hi dius «AVE MARIA» en veu baixa, i en Tomeu et
         mira sorprès."
       mirada: 6
@@ -122,14 +127,23 @@
     o: barri
   detalls:
     parades:
+      # PROPOSTA (F4.1b): l'espicier. El 1498, els espiciers de l'illa pagaven llicència per rifar torrons (cànon §11).
       text: Cebes, cols, naps, taronges agres, gerres d'oli i, a una taula, teles de Flandes que ningú
-        del barri no es pot permetre.
+        del barri no es pot permetre. Un espicier rifa torrons entre els qui passen.
     gent:
       text: Si pares l'orella, sents parlar genovès, castellà, àrab i el català de les viles de fora.
         Hi ha mercaders, menestrals, pagesos i també captius, que treballen per als seus amos.
         Ciutat és un port, i tots els ports són mescla.
       mirada: 6
       saber: 15
+    # PROPOSTA (F4.1b): detall nou. La crida és documentada; el vell que la recorda és inventat.
+    crida:
+      text: "Un vell encara parla de la crida del setembre: cinc trompetes, i un home que llegia la pau
+        entre els nostres reis i el rei de França. «I la llegí en castellà! Aquí, això no s'havia sentit
+        mai.»"
+      natura: historica
+      font: "Campaner, Cronicon Mayoricense, p. 196 (14 de setembre de 1498), reproduït a: https://cronicodemallorca.cat/h1498/"
+      saber: 10
   ven:
     - mots:
         - coca
@@ -146,15 +160,15 @@
   destacada: true
 
 - id: seu
-  # VERIFICAR: les figures de Sant Pere i Sant Pau del Portal del Mirador atribuïdes a Guillem Sagrera.
   nom: Davant La Seu
   zona: ciutat
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «catedral de Mallorca»; sobre el Portal del Mirador i
-    Guillem Sagrera, ídem «Guillem Sagrera»
+  font:
+    - "Viquipèdia, «Catedral de Mallorca»: https://ca.wikipedia.org/wiki/Catedral_de_Mallorca"
+    - "Gran Enciclopèdia Catalana, «Guillem Sagrera»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/guillem-sagrera"
+  # PROPOSTA (F4.1b): «al voltant» en lloc d'«als peus de la façana» (el portal major es bastí a partir del 1592).
   descripcio: "La Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel.
-    Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys
+    Al voltant encara hi treballen picapedrers: les obres fa més de dos-cents anys
     que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a
     dins."
   sortides:
@@ -167,14 +181,20 @@
       text: Al Portal del Mirador hi ha sants de pedra que semblen a punt de parlar. Un picapedrer et
         diu que les figures de Sant Pere i Sant Pau les va fer mestre Guillem Sagrera, el mateix
         que va bastir La Llotja.
-      # PROPOSTA (natura). VERIFICAR: figures de Sant Pere i Sant Pau del Portal del Mirador atribuïdes a Sagrera (cànon §11).
+      # PROPOSTA (natura).
       natura: historica
-      font: Enciclopèdia Catalana, entrada «Guillem Sagrera»
+      font:
+        - "Gran Enciclopèdia Catalana, «Guillem Sagrera»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/guillem-sagrera"
+        - "Viquipèdia, «Guillem Sagrera»: https://ca.wikipedia.org/wiki/Guillem_Sagrera"
       mirada: 6
       saber: 15
     bastides:
-      text: Uns picapedrers pugen pedres amb una grua de fusta moguda per una roda. Les obres no
-        s'acaben mai.
+      # PROPOSTA (F4.1b): el portal nou (avui, Portal de l'Almoina). La grua de roda és versemblant, no documentada en aquesta obra.
+      text: Uns picapedrers pugen pedres amb una grua de fusta moguda per una roda. Des del juliol
+        caven els fonaments d'un portal nou, a la banda de tramuntana. El mestre també es diu
+        Sagrera, com el que va fer La Llotja. Les obres no s'acaben mai.
+      natura: historica
+      font: "Dameto, Mut i Alemany, Historia general del Reino de Mallorca, II, p. 937, reproduït a: https://cronicodemallorca.cat/h1498/"
     mar:
       text: Davall la murada, la badia brilla. Hi ha galeres ancorades i llaüts que tornen de pescar.
   escena: escena-la-seu
@@ -189,21 +209,31 @@
   interior: true
   natura: historica
   font:
-    # VERIFICAR: referència general proposada, no consultada (la catedral).
-    - Enciclopèdia Catalana, entrada «catedral de Mallorca»
+    - "Viquipèdia, «Catedral de Mallorca»: https://ca.wikipedia.org/wiki/Catedral_de_Mallorca"
+    - "Gran Enciclopèdia Catalana, «Cant de la Sibil·la»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/cant-de-la-sibilla"
     - "Fundació Mallorca Turisme, «The Song of the Sibyl»: https://fundaciomallorcaturisme.net/en/what-to-do/art-and-culture/the-song-of-the-sibyl/"
     - "Baucells, Revista Catalana de Teologia: https://raco.cat/index.php/RevistaTeologia/article/download/66193/99596"
-  descripcio: Una nau immensa, amb columnes primes com palmeres de pedra. La llum entra pels
-    vitralls i taca el terra de colors. Al cor, els canonges canten; al costat d'una trona, un
-    escolà prepara ciris. Tot fa olor de cera i d'encens.
+  # PROPOSTA (F4.1b): la nau encara no era acabada (la darrera volta es va tancar el 1587).
+  descripcio: Una nau altíssima, amb columnes primes com palmeres de pedra. Cap a ponent encara no és
+    acabada, i de vegades hi sents els picapedrers. Al cor, els canonges canten; al costat d'una
+    trona, un escolà prepara ciris. Tot fa olor de cera i d'encens.
   pnj:
     - canonge
   sortides:
     fora: seu
   detalls:
     roseto:
-      text: La gran rosassa de llevant és un ull de vidre de colors. Quan hi toca el sol, la nau
-        s'omple de llum.
+      # PROPOSTA (F4.1b): la rosassa, bastida el 1370, no va tenir vidres fins al 1599.
+      text: La gran rosassa de llevant és una flor de pedra. Encara no té vidres de colors, i el sol
+        del dematí en dibuixa les fulles a terra.
+      natura: historica
+      font: "Viquipèdia, «Catedral de Mallorca»: https://ca.wikipedia.org/wiki/Catedral_de_Mallorca"
+    # PROPOSTA (F4.1b): detall nou.
+    orgue:
+      text: L'orgue és nou. Els mestres l'acabaren per Reis de l'any passat, i encara hi ha gent que ve
+        només per sentir-lo.
+      natura: historica
+      font: "Dameto, Mut i Alemany, Historia general del Reino de Mallorca, II, p. 937, reproduït a: https://cronicodemallorca.cat/h1498/"
     trona:
       text: La trona de fusta. Diuen que la nit de Nadal hi puja un infant a cantar la Sibil·la.
     columnes:
@@ -228,14 +258,30 @@
           - "Llavors, de la foscor, surt un infant vestit amb una túnica i amb una espasa nua a
             les mans. Puja a la trona. Silenci. I canta, amb una veu que sembla venir de molt
             lluny:"
-          # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.
-          - vers: >-
+          # PROPOSTA (F4.1b): les dues cobles. Versió mallorquina més antiga amb música (cantoral del convent de la
+          # Concepció, s. XV), transcrita a https://es.wikipedia.org/wiki/Canto_de_la_Sibila. Grafia adaptada.
+          # VERIFICAR (filòlegs): «que mai no fo» (ms. «quant may non fo») i «tremirà» (la transcripció diu «terminarà»).
+          - vers: |-
               Al jorn del Judici
-
               parrà qui haurà fet servici.
+          - vers: |-
+              Un rei vendrà perpetual
+              del cel, que mai no fo aital;
+              en carn vendrà certanament
+              per far del segle jutjament.
+          - vers: |-
+              Ans del Judici, tot anant,
+              apparrà un senyal molt gran:
+              la terra gitarà suor
+              e tremirà de gran pavor.
       - narra: Escoltes cada síl·laba. Comptes, sense voler, els accents. Entens que aquelles paraules
           han passat de boca en boca durant segles, com les rondalles d'en Tomeu, com les gloses
           de Na Margalida. I que ara també passen per tu.
+      # PROPOSTA (F4.1b): el canvi d'any per Nadal (estil de la Nativitat). El dia i l'hora avancen fins a passada mitjanit.
+      - dia_minim: 25
+      - minut: 60
+      - narra: Quan l'ofici s'acaba, ja és el dia de Nadal, i amb el Nadal comença l'any. A partir d'avui, els
+          notaris de Ciutat escriuran MCCCCXCIX.
       - situa: seu_int
       - completa: q6
       - apren: sibilla
@@ -256,16 +302,17 @@
   interior_de: seu
 
 - id: santa_clara
-  # VERIFICAR: «entre l'Almudaina i el barri de Calatrava» (Santa Clara és a llevant de La Seu i l'Almudaina a ponent).
   nom: Convent de Santa Clara
   zona: ciutat
   interior: true
   natura: historica
-  # Pedra fundacional 1256, parròquia de Santa Eulàlia (docs/canon.md §11).
+  # Llicència papal 1256, clarisses instal·lades el 1260; parròquia de Santa Eulàlia (docs/canon.md §11).
   font:
+    - "Viquipèdia, «Convent de Santa Clara (Palma)»: https://ca.wikipedia.org/wiki/Convent_de_Santa_Clara_(Palma)"
     - "Palma Virtual, «Santa Clara»: https://palmavirtual.palma.es/-/santa-clara/de/"
     - "Illes Balears: https://illesbalears.travel/en/mallorca/convent-or-monastery-santa-clara"
-  descripcio: "Un carrer estret de la parròquia de Santa Eulàlia, entre l'Almudaina i el barri de
+  # PROPOSTA (F4.1b): «entre La Seu» en lloc d'«entre l'Almudaina», que és a l'altra banda.
+  descripcio: "Un carrer estret de la parròquia de Santa Eulàlia, entre La Seu i el barri de
     Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges
     viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro.
     Pel torn surten dolços i, de vegades, lliçons."
@@ -292,12 +339,14 @@
     - 470
 
 - id: almudaina
-  # VERIFICAR: residència del lloctinent general a l'Almudaina el 1498.
   nom: Portal de l'Almudaina
   zona: ciutat
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «palau de l'Almudaina»
+  # VERIFICAR: hi ha notícia de l'apartament del lloctinent general a l'Almudaina des del 1520 (BSAL 73); del 1498 mateix, no
+  # se n'ha trobat cap.
+  font:
+    - "Gran Enciclopèdia Catalana, «castell de l'Almudaina»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/castell-de-lalmudaina"
+    - "Butlletí de la Societat Arqueològica Lul·liana 73 (la façana de l'Almoina): https://dialnet.unirioja.es/descarga/articulo/7057156.pdf"
   descripcio: El palau reial de l'Almudaina, antic alcàsser dels sarraïns, guarda la mar al costat
     de La Seu. Hi resideix el lloctinent del rei. Dos guardes vigilen el portal amb llances i
     cara de pocs amics.
@@ -310,9 +359,11 @@
     torre:
       text: Damunt una torre hi ha la figura d'un àngel que gira amb el vent. Els mariners el miren
         per saber d'on bufa.
-      # PROPOSTA (natura). VERIFICAR: àngel penell de la torre de l'Almudaina (cànon §11).
+      # PROPOSTA (natura). Àngel penell, obra d'Arnau de Campredon (1310); la torre es diu de l'Àngel des del segle XIV.
       natura: historica
-      font: Enciclopèdia Catalana, entrada «palau de l'Almudaina»
+      font:
+        - "Gran Enciclopèdia Catalana, «castell de l'Almudaina»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/castell-de-lalmudaina"
+        - "Illes Balears, «Palau Reial de l'Almudaina»: https://www.illesbalears.travel/recurs-turistic/ca/mallorca/edifici-singular-palau-reial-de-lalmudaina"
       mirada: 6
       saber: 10
     guardes:
@@ -344,22 +395,26 @@
       # PROPOSTA (F4.1): el protagonista encara no sap de lletra.
       text: "Sacs de blat de Sicília, bales de llana, gerres d'oli. Un bastaix llegeix una etiqueta en veu
         alta: «Alexandria»."
+      # PROPOSTA (F4.1b)
+      llegit: "Sacs de blat de Sicília, bales de llana, gerres d'oli. En una etiqueta hi llegeixes un nom:
+        «Alexandria». El món és més a prop, quan es pot llegir."
   escena: escena-barri-mercantil
   mapa:
     - 525
     - 445
 
 - id: llotja
-  # VERIFICAR: «acabada fa mig segle per mestre Guillem Sagrera» (Sagrera hi treballà del 1426 al 1447 aprox.).
   # VERIFICAR: preu del full de paper de Xàtiva (dos diners) el 1498.
   nom: La Llotja
   zona: ciutat
   interior: true
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «Llotja de Palma»; Enciclopèdia Catalana, entrada «Guillem
-    Sagrera»
-  descripcio: La llotja dels mercaders, acabada fa mig segle per mestre Guillem Sagrera. Dins, les
+  # Sagrera hi treballà del 1426 al 1447; l'acabà Guillem Vilasclar el 1452.
+  font:
+    - "Viquipèdia, «Llotja de Palma»: https://ca.wikipedia.org/wiki/Llotja_de_Palma"
+    - "Gran Enciclopèdia Catalana, «Guillem Sagrera»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/guillem-sagrera"
+  # PROPOSTA (F4.1b): «obra de», perquè no la va acabar Sagrera.
+  descripcio: La llotja dels mercaders, obra de mestre Guillem Sagrera, acabada fa mig segle. Dins, les
     columnes es retorcen com troncs de palmera i obren voltes altíssimes. Mercaders i corredors
     hi tanquen tractes en veu baixa. En Bernat Sureda, mercader, té una taula prop d'un
     finestral.
@@ -373,12 +428,18 @@
     columnes:
       text: Columnes helicoidals, com cordes de pedra. Fa la impressió que l'edifici respira.
     angel:
-      # PROPOSTA (F4.1): darrera frase.
-      text: Sobre el portal, un àngel de pedra amb una filactèria guarda els mercaders. Hi ha lletres
-        llatines, i de llatí no te n'han ensenyat.
-      # PROPOSTA (natura). VERIFICAR: referència general proposada, no consultada (àngel del portal de la Llotja).
+      # PROPOSTA (F4.1b): la inscripció és en català, no en llatí.
+      text: Sobre el portal, un àngel de pedra amb una filactèria guarda els mercaders. A la filactèria hi
+        ha lletres, i tu encara no les saps llegir.
+      # PROPOSTA (F4.1b)
+      llegit: "Sobre el portal, un àngel de pedra amb una filactèria guarda els mercaders. Ara en pots
+        llegir les lletres: «Defenedor de la mercaderia». No és llatí: és la teva llengua, escrita a
+        la pedra."
+      # PROPOSTA (natura).
       natura: historica
-      font: Enciclopèdia Catalana, entrada «Llotja de Palma»
+      font:
+        - "Gran Enciclopèdia Catalana, «Guillem Sagrera»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/guillem-sagrera"
+        - "Viquipèdia, «Llotja de Palma»: https://ca.wikipedia.org/wiki/Llotja_de_Palma"
       mirada: 6
       saber: 15
   ven:
@@ -425,11 +486,14 @@
       # PROPOSTA (F4.1): darrera frase.
       text: Una galera amb rems llarguíssims. Diuen que demà surt cap a Nàpols, i que du cartes.
     torre:
-      text: Lluny, a la boca del port de Portopí, hi ha la torre de senyals. Quan ve una nau, hi fan
-        foc o fum.
-      # PROPOSTA (natura). VERIFICAR: torre de senyals de Portopí (referència general proposada, no consultada).
+      # PROPOSTA (F4.1b): el foc o el fum no eren documentats; la cadena i el far, sí.
+      text: Lluny, a Portopí, hi ha la torre de senyals, i una cadena que tanca el port quan s'acosten
+        corsaris. Devora, de nit, encenen el far amb llumets d'oli.
+      # PROPOSTA (natura).
       natura: historica
-      font: Enciclopèdia Catalana, entrada «Portopí»
+      font:
+        - "Gran Enciclopèdia Catalana, «Portopí»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/portopi"
+        - "Viquipèdia, «Far de Portopí»: https://ca.wikipedia.org/wiki/Far_de_Portop%C3%AD"
       mirada: 6
       saber: 10
   mapa:
@@ -441,8 +505,7 @@
   nom: Porta de Santa Caterina
   zona: porta
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «muralles de Palma»
+  font: "Viquipèdia, «Murades de Palma»: https://ca.wikipedia.org/wiki/Murades_de_Palma"
   descripcio: La porta de ponent de la muralla. Defora, el camí va cap a Portopí, on la torre de
     senyals vigila la mar, i cap al turó de Bellver, cobert de pins.
   sortides:
@@ -473,12 +536,11 @@
     - 320
 
 - id: bellver
-  # VERIFICAR: «ara fa gairebé dos segles» (construcció cap al 1300-1311).
+  # Començat cap al 1300 i pràcticament acabat el 1314.
   nom: Castell de Bellver
   zona: fora
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «castell de Bellver»
+  font: "Gran Enciclopèdia Catalana, «castell de Bellver»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/castell-de-bellver"
   descripcio: Un castell rodó, amb el pati circular i la torre de l'homenatge separada per un
     pont. El va fer bastir el rei Jaume II de Mallorca ara fa gairebé dos segles. Des d'aquí
     veus tota la badia, Ciutat emmurallada i les muntanyes.
@@ -502,12 +564,12 @@
   destacada: true
 
 - id: porta_pintada
-  # VERIFICAR: tradició que el rei en Jaume entrà per la Porta Pintada (el text ho presenta com a «diuen»).
   nom: Porta Pintada
   zona: porta
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «muralles de Palma» (Porta de Santa Margalida o Porta Pintada)
+  font:
+    - "Viquipèdia, «Porta Pintada»: https://ca.wikipedia.org/wiki/Porta_Pintada"
+    - "Viquipèdia, «Murades de Palma»: https://ca.wikipedia.org/wiki/Murades_de_Palma"
   descripcio: La porta de Santa Margalida, que tothom anomena Porta Pintada. Per aquí, diuen,
     entrà el rei en Jaume quan conquerí Ciutat. Defora hi ha horts i, més enllà, el camí de La
     Real.
@@ -517,7 +579,11 @@
   porta_muralla: n
   detalls:
     porta:
-      text: Les pintures de la porta, esvaïdes pel temps, encara deixen veure escuts i figures.
+      # PROPOSTA (F4.1b): les fonts parlen de creus vermelles, no d'escuts ni de figures.
+      text: A la porta hi ha pintades unes creus vermelles, en record de la Conquesta. D'aquí li ve el
+        nom.
+      natura: historica
+      font: "Viquipèdia, «Porta Pintada»: https://ca.wikipedia.org/wiki/Porta_Pintada"
   mapa:
     - 690
     - 268
@@ -529,7 +595,6 @@
   # Molins fariners de vent a Mallorca des del segle XIV (docs/canon.md §11).
   font:
     - "Última Hora: https://www.ultimahora.es/noticias/local/2020/08/23/1191063/molinos-viento-mallorca-patrimonio-protegido.html"
-    - "Rabassa: https://patrimoniocultural.carm.es/documents/1806272/1815086/bernardorabassaoliver.pdf/9f10fc04-ae95-4c41-bd80-7ffe3e56e085"
   descripcio: Horts regats amb sínies, garrovers, oliveres i ametlers nus que floriran pel gener.
     Una mula fa voltes a una sínia amb els ulls tapats; més enllà, un molí de vent mol el blat.
     Una pagesa jove cull cols i canta.
@@ -571,12 +636,10 @@
     - 225
 
 - id: la_real
-  # VERIFICAR: fundació des de Poblet i estada de Ramon Llull (el text diu «segons es conta»).
   nom: Monestir de La Real
   zona: fora
   natura: historica
-  # VERIFICAR: referència general proposada, no consultada.
-  font: Enciclopèdia Catalana, entrada «la Real (monestir)»
+  font: "Gran Enciclopèdia Catalana, «la Real»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/la-real"
   descripcio: El monestir cistercenc de Santa Maria de La Real, fundat pels monjos de Poblet poc
     després de la Conquesta. Murs nus, silenci i un claustre amb un pou. Una porta duu a
     l'scriptorium.
@@ -587,8 +650,9 @@
     claustre:
       text: Un monjo jove escombra el claustre. Et diu, baixet, que segons es conta Ramon Llull hi va
         venir a estudiar després de convertir-se, fa més de dos-cents anys.
-      # PROPOSTA (natura): el text ho presenta com a tradició («segons es conta»). VERIFICAR: tradició de Llull a La Real (cànon §11).
+      # PROPOSTA (natura). Les estades de Llull al monestir són documentades; que hi vengués just després de convertir-se és tradició.
       natura: versemblant
+      font: "Gran Enciclopèdia Catalana, «la Real»: https://www.enciclopedia.cat/gran-enciclopedia-catalana/la-real"
       mirada: 6
       saber: 15
   escena: escena-la-real
@@ -615,6 +679,9 @@
     faristol:
       # PROPOSTA (F4.1): darrera frase.
       text: "Al faristol hi ha un llibre obert en català, no en llatí. Fra Antoni t'hi assenyala un nom:
+        «Ramon»."
+      # PROPOSTA (F4.1b)
+      llegit: "Al faristol hi ha un llibre obert en català, no en llatí. Hi llegeixes un nom, a poc a poc:
         «Ramon»."
       mirada: 5
       saber: 10
