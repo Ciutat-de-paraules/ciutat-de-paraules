@@ -22,7 +22,7 @@ export const CLAUS_TEXT = [
   'tria_origen', 'desat', 'carregada', 'sense_desat', 'ajuda',
   'ordre_cancel', 'ordre_allot', 'ordre_allota', 'accio_allot', 'accio_allota', 'accio_sortida',
   'accio_compra', 'accio_dona', 'accio_menja', 'accio_escriu', 'accio_copia', 'accio_respon',
-  'accio_fi', 'accio_cancel', 'accio_dorm', 'accio_espera', 'accio_apren', 'accio_millora',
+  'accio_cancel', 'accio_dorm', 'accio_espera', 'accio_apren', 'accio_millora',
   'vers_quasi', 'coix_narrador', 'coix_mestre', 'consell_sobra', 'consell_falta',
   'consell_final', 'consell_final_mestre', 'coix_tria', 'sobra_u', 'sobra_n', 'falta_u', 'falta_n', 'coherencia_llista', 'coherencia_repeticio',
   'coherencia_algaravia', 'coherencia_sense_frases', 'valoracio_coherencia', 'ordre_deixa', 'accio_deixa',
@@ -33,7 +33,19 @@ export const CLAUS_TEXT = [
   'rima_sobra', 'sense_rima_ok', 'cita_final', 'conta_sense_talent', 'conta_quina', 'conta_cap_obra', 'conta_no_val',
   'conta_no_escolta', 'conta_avui', 'conta_ja', 'conta_ningu', 'conta_escolta', 'accio_conta',
   // F4.1 · correccions
-  'parla_amb_qui', 'parla_ningu', 'obra_repetida', 'reinicia_avis'
+  'parla_amb_qui', 'parla_ningu', 'obra_repetida', 'reinicia_avis',
+  // F4.2 · escriptori
+  'eix_mesura', 'eix_rima', 'eix_forma', 'eix_originalitat', 'eix_ofici',
+  'originalitat_ok', 'originalitat_poc', 'originalitat_pnj', 'originalitat_text', 'originalitat_propia',
+  'valoracio_originalitat', 'coherencia_sillabes', 'recurs', 'recurs_anafora', 'recurs_alliteracio',
+  'recurs_parallelisme', 'recurs_comparacio', 'recurs_leixa_pren', 'recursos_punts', 'ofici_cap',
+  'valoracio_que_mira', 'obra_copiada', 'obra_eixos', 'escriptori_titol', 'composicio_desada',
+  'esborrany_represa', 'esborrany_net', 'esborrany_buit', 'relleg_vers', 'relleg_linia',
+  'corregeix', 'corregeix_quina', 'versos_complets', 'lliura_falten', 'no_compons',
+  'rimes', 'rimes_item', 'rimes_amb', 'rimes_cap', 'rimes_buit',
+  'exporta_fet', 'exporta_no', 'exporta_fitxer', 'exporta_cap', 'exporta_obra',
+  'exporta_nota', 'exporta_rubrica', 'accio_lliura', 'accio_corregeix', 'accio_relleg', 'accio_esborra',
+  'accio_rimes'
 ] as const;
 
 export type ClauText = (typeof CLAUS_TEXT)[number];

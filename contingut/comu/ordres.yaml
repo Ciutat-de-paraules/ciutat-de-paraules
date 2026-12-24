@@ -26,6 +26,18 @@ verbs:
   millorar: [millora]
   paraules: [paraules, vocabulari, quadern]
   escriure: [escriu, escriure, compon]
+  # PROPOSTA (F4.2): mentre es compon. Han de ser la línia sencera («corregeix 2», «rimes cor»), perquè un vers no s'hi confongui.
+  corregir: [corregeix, corregir]
+  # PROPOSTA (F4.2)
+  rellegir: [relleg, rellegeix, rellegir]
+  # PROPOSTA (F4.2)
+  esborrar: [esborra, esborrar]
+  # PROPOSTA (F4.2)
+  lliurar: [lliura, lliurar, entrega]
+  # PROPOSTA (F4.2): quadern de rimes, amb les paraules que el jugador ja té.
+  rimes: [rimes, rima, rimari]
+  # PROPOSTA (F4.2): les obres en un fitxer de text, per comentar-les a classe.
+  exportar: [exporta, exportar]
   copiar: [copia, copiar]
   obres: [obres, escrits]
   llegir: [llegeix]
@@ -70,4 +82,4 @@ fi_prosa: fi
 genere_femeni: "lota|nina|noia|f$|^a$"
 genere_masculi: "lot|nin|noi|m$|^o$"
 # Botons d'accés ràpid sota el foli.
-quick: [mira, mapa, fitxa, inventari, talents, paraules, missions, obres, hora, ajuda]
+quick: [mira, mapa, fitxa, inventari, talents, paraules, rimes, missions, obres, hora, ajuda]

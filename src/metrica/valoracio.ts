@@ -105,18 +105,23 @@ export interface ReglesVers {
   /** Mots diferents / mots, comptant tota l'obra. */
   diversitat_minima: number;
   algaravia_maxima: number;
+  /** Mitjana de lletres per mot (sense comptar els d'una lletra). Per sota, són síl·labes soltes («la le li lo lu»). */
+  lletres_per_mot: number;
   factor_minim: number;
-  penalitzacions: { repeticio: number; algaravia: number };
+  penalitzacions: { repeticio: number; algaravia: number; sillabes: number };
 }
+
+export type MotiuVers = 'repeticio' | 'algaravia' | 'sillabes';
 
 /** Com «coherencia», per a vers. Els versos són curts i poden repetir-se sencers (tornades): només es mira
     si tota l'obra es fa amb quatre mots, o amb mots que no ho són. No diu res del sentit. */
-export function coherenciaVers(linies: string[], R: ReglesVers): { factor: number; motius: ('repeticio' | 'algaravia')[] } {
+export function coherenciaVers(linies: string[], R: ReglesVers): { factor: number; motius: MotiuVers[] } {
   const mots = linies.flatMap((l) => plega(l).split(/[ ']/)).filter(Boolean);
-  const motius: ('repeticio' | 'algaravia')[] = [];
+  const motius: MotiuVers[] = [], llargs = mots.filter((w) => w.length > 1);
   if (mots.length && new Set(mots).size / mots.length < R.diversitat_minima) motius.push('repeticio');
   // Un mot d'una sola consonant és una forma elidida («d'», «n'»), no algaravia.
-  if (mots.filter((w) => w.length > 1 && esAlgaravia(w)).length / Math.max(1, mots.length) > R.algaravia_maxima) motius.push('algaravia');
+  if (llargs.filter(esAlgaravia).length / Math.max(1, mots.length) > R.algaravia_maxima) motius.push('algaravia');
+  if (llargs.length && llargs.join('').length / llargs.length < R.lletres_per_mot) motius.push('sillabes');
   return { factor: Math.max(R.factor_minim, motius.reduce((f, m) => f * R.penalitzacions[m], 1)), motius };
 }
 

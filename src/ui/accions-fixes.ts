@@ -3,9 +3,9 @@
 import type { Contingut } from '../contingut/carrega.ts';
 import type { Vista } from '../motor/motor.ts';
 
-/** Ordres del menú Partida: desa, carrega, reinicia. */
+/** Ordres del menú Partida: desa, carrega, exporta, reinicia. */
 export function ordresPartida(C: Contingut): string[] {
-  return (['desar', 'carregar', 'reiniciar'] as const).map((k) => C.ordres.verbs[k][0]);
+  return (['desar', 'carregar', 'exportar', 'reiniciar'] as const).map((k) => C.ordres.verbs[k][0]);
 }
 
 /** Ordre «vés a <lloc>» per a un lloc del mapa. */

@@ -61,10 +61,11 @@ export abstract class Ordres extends Partida {
         : this.T('obres_cap'), 'sys');
     }
     else if (this.es(v, 'llegir')) {
-      const o = S.obres[parseInt(rest.replace(/\D/g, ''), 10) - 1];
-      if (o) this.diu([el('div', this.C.generes[o.genere].tipus === 'vers' ? 'verse' : 'tale', ...uneix(o.text.split('\n').map((l) => [l]), [{ k: 'br' }]))], 'sys');
-      else this.diu(this.T('obra_inexistent'), 'err');
+      this.llegeixObra(parseInt(rest.replace(/\D/g, ''), 10));
     }
+    else if (this.es(v, 'rimes')) this.rimes(rest);
+    else if (this.es(v, 'exportar')) this.exporta();
+    else if (['lliurar', 'corregir', 'rellegir', 'esborrar'].some((k) => this.es(v, k))) this.diu(this.T('no_compons'), 'err');
     else if (this.es(v, 'respondre')) this.respon(rest);
     else if (this.es(v, 'contar')) this.conta(rest);
     else if (this.es(v, 'comprar')) this.compra(rest);

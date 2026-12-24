@@ -22,7 +22,7 @@ function recorre(comprova: (m: Motor, darrera: Linia[]) => void) {
   comprova(motor, J.darrera());
 }
 
-/** Copia una partida (sense mode de composició: el desat no el guarda) en un motor nou. */
+/** Copia una partida en un motor nou. */
 function clona(m: Motor): Motor {
   const dades = JSON.stringify(m.estat());
   const c = new Motor(C, { aleatori: generadorAleatori(1), magatzem: { llegeix: () => dades, escriu: () => {}, esborra: () => {} } });
@@ -85,15 +85,22 @@ describe('accions del mode assistit', () => {
     expect(p.motor.estat()!.mode).toBeNull();
   });
 
-  it('mentre compons: «fi» en prosa, «cancel·la» sempre; res de moure\'s', () => {
+  it('mentre compons: «cancel·la» sempre, i la resta quan ja hi ha res escrit; res de moure\'s', () => {
     const p = partidaNova(1);
     p.ordre('Aina'); p.ordre('al·lota'); p.ordre('1');
     p.ordre('escriu rondalla');
-    expect(p.motor.accions().map((a) => a.grup)).toEqual(['composicio', 'composicio']);
-    p.ordre(p.motor.accions()[1].ordre);
+    const cancel = p.motor.textPla('ordre_cancel'), ordres = () => p.motor.accions().map((a) => a.ordre);
+    expect(ordres()).toEqual([cancel]);
+    p.ordre('Una vegada un gegant.');
+    expect(ordres()).toEqual(['lliura', 'relleg', 'corregeix 1', 'esborra', cancel]);
+    expect(p.motor.accions().every((a) => a.grup === 'composicio')).toBe(true);
+    p.ordre(cancel);
     expect(p.motor.estat()!.mode).toBeNull();
+    // Un vers només es pot lliurar quan hi són tots.
     p.ordre('escriu glosa');
-    expect(p.motor.accions().map((a) => a.ordre)).toEqual([p.motor.textPla('ordre_cancel')]);
+    expect(ordres()).toEqual([cancel]);
+    p.ordre('Quan sa lluna surt de nit');
+    expect(ordres()).toEqual(['relleg', 'corregeix 1', 'esborra', cancel]);
   });
 
   it('mentre escrius, «mapa» o «fitxa» no es poden clicar (serien un vers), i el que ofereix el foli sí', () => {

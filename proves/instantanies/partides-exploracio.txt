@@ -45,6 +45,8 @@
     millora <estadística> en pujar de nivell
     paraules el teu quadern de vocabulari
     escriu <gènere> glosa, rondalla, carta… 
+    corregeix <núm> · relleg · lliura · esborra mentre compons: refer una línia, repassar l'esborrany, acabar o tornar a començar
+    rimes · rimes <paraula> quadern de rimes, amb les paraules que ja tens
     copia exercici de copista
     obres · llegeix <núm> el que has escrit
     respon <paraula> endevinalles
@@ -56,6 +58,7 @@
     mapa esquema de Ciutat
     hora 
     desa · carrega · reinicia 
+    exporta treu les teves obres a un fitxer, amb una rúbrica per comentar-les
 › mira
   [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: xarxes per adobar, un rem esquerdat i una alfàbia de sal. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a la mar, a un llaüt que pesca devers Portopí.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
   (imatges: escena ca_nostra)
@@ -261,13 +264,20 @@
 › examina pergamins
 › examina faristol
   [report] Valoració de la glosa
+    Mesura ■■■■■ 100
     ✓ v.1: 7 síl·labes · final «-ar»
     ✓ v.2: 7 síl·labes · final «-or»
     ✓ v.3: 7 síl·labes · final «-ins»
     ✓ v.4: 7 síl·labes · final «-ol»
+    Rima ■■■□□ 60
     ≈ rima v.2–v.4: assonant
+    Originalitat ■■■■■ 100
+    ✓ Paraules teves
+    Ofici □□□□□ 0
+    Cap recurs que el joc sàpiga trobar, ni cap paraula del quadern
     Oïda ×0.96
     Qualitat: 79/100 — Bo
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [gain] +8 de saber.
   (imatges: escena cami_real)
   = cami_real · dia 21 · minut 701 · saber 13 · nivell 1 · ànim 7 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
@@ -639,26 +649,33 @@
   = taller · dia 21 · minut 1272 · saber 257 · nivell 2 · ànim 12 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2 q2:1]
 › escriu rondalla
   [sys] Compons una rondalla. Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
-  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu «lliura» (o «fi») quan acabis, o cancel·la.
   (imatges: escena escriptori)
 › Una vegada un gegant de Mallorca
 › fi
   [report] Valoració de la rondalla
+    Mesura □□□□□ 0
+    ✗ Llargària (6/60 paraules)
+    ✗ Massa curta: la resta de la valoració queda reduïda
+    Forma ■■■■□ 73
     ✓ Fórmula d'obertura
     ✗ Fórmula de tancament
     ✓ Motiu de meravella
     ✓ Situada a l'illa
-    ✗ Llargària (6/60 paraules)
-    ✗ Massa curta: la resta de la valoració queda reduïda
+    Originalitat ■■■■■ 100
+    ✓ Paraules teves
+    Ofici □□□□□ 0
+    Cap recurs que el joc sàpiga trobar, ni cap paraula del quadern
     Memòria ×1.00
     Qualitat: 33/100 — Esborrany
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [npc] En Tomeu: «I es fameliars? Sense fameliars no és sa meva rondalla!»
   [gain] +10 de saber.
   (imatges: escena taller)
   = taller · dia 21 · minut 1332 · saber 267 · nivell 2 · ànim 9 · diners 0 · paper 3 · duu [fardell, tauleta, ploma, tinter] · missions [q1:1 qt:2 q4:2 q2:1]
 › escriu rondalla
   [sys] Compons una rondalla. Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
-  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu «lliura» (o «fi») quan acabis, o cancel·la.
   (imatges: escena escriptori)
 › fi
   [sys] No has escrit res.

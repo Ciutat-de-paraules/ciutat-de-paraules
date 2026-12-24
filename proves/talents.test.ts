@@ -44,9 +44,9 @@ const RONDALLA = ['Això era i no era, hi havia un fuster de Ciutat de Mallorca 
   'Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.',
   'El fuster els manà fer portes, caixes i bigues, però no s\'aturaven mai i ja no sabia què manar-los.',
   'Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.'];
-const GLOSA = ['Ja veig que tens bona oïda', 'i lligues bé sa cançó;', 'torna quan vulguis, infant,', 'que glosarem tu i jo.'];
+const GLOSA = ['Quan sa lluna surt de nit', 'jo te cant una cançó,', 'i si no t\'agrada gens', 'me\'n torn dins es meu racó.'];
 /** Glosa amb rima assonant entre el 2n i el 4t vers (cançó / sol). */
-const GLOSA_ASSONANT = ['Ja veig que tens bona oïda', 'i lligues bé sa cançó;', 'torna quan vulguis, infant,', 'que glosarem tot el sol.'];
+const GLOSA_ASSONANT = ['Quan sa lluna surt de nit', 'jo te cant una cançó,', 'i si no t\'agrada gens', 'me\'n torn a jeure amb es sol.'];
 const GOIG = ['Mare de Déu de la Seu,', 'guardau-nos de tot el mal,', 'que sou la llum de Ciutat', 'i sou la flor de Nadal.'];
 const ESTRAMPS = ['el sol s\'amaga darrere Bellver', 'i els mariners s\'aixequen vora el moll', 'la fornera ja ha encès el forn de pa',
   'un vent de mestral baixa de la serra', 'i jo escolt les paraules de la gent', 'que passen per Ciutat com una font'];

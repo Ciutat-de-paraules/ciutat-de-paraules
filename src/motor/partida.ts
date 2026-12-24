@@ -71,10 +71,6 @@ export abstract class Partida extends Escriptura {
     this.diu(this.T('com_et_dius'), 'sys');
   }
 
-  protected desaAuto(): void { if (this.S && !(this.S.mode && this.S.mode.t === 'crea')) this.desa(); }
-
-  protected desa(): void { try { this.E.magatzem?.escriu(JSON.stringify(this.S)); } catch { /* sense desat */ } }
-
   protected carrega(): boolean {
     try {
       const d = this.E.magatzem?.llegeix();
@@ -86,7 +82,9 @@ export abstract class Partida extends Escriptura {
       o.jornada ??= o.dia;
       const L = this.C.capitol.limit_dia;
       if (L && this.qs(L.fins_missio) < 1) o.dia = Math.min(o.dia, L.dia);
-      if (this.S.mode && this.S.mode.t !== 'crea') this.S.mode = null;
+      // La composició a mitges es reprèn; la còpia es torna a començar.
+      const M = this.S.mode;
+      if (M && M.t !== 'crea' && !(M.t === 'escriu' && this.C.generes[M.genere] && Array.isArray(M.linies))) this.S.mode = null;
       return true;
     } catch { return false; }
   }

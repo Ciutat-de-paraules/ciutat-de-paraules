@@ -7,7 +7,8 @@ import type { Accio, Motor } from '../../src/motor/motor.ts';
 import { type Linia, type Node, textPla } from '../../src/motor/sortida.ts';
 import { ordresFixes } from '../../src/ui/accions-fixes.ts';
 
-export type Pas = { clic: string | number } | { text: string | number };
+/** «taula»: el que el jugador té escrit a l'escriptori (tots els versos o paràgrafs d'un cop). */
+export type Pas = { clic: string | number } | { text: string | number } | { taula: string[] };
 export interface GuioClics { capitol?: string; llavor: number; passos: Pas[]; final?: { missions?: Record<string, number>; sala?: string; talents?: string[] } }
 
 export function llegeixGuioClics(cami: string): GuioClics {
@@ -52,6 +53,10 @@ export function jugador(C: Contingut, motor: Motor, inicials: Linia[]) {
         if (accions.some((a) => a.prepara && a.ordre === c)) { preparada = c; return { problemes: [], ofertes }; }
         if (!ordres.has(c)) return { problemes: [`${nom} «${c}»: la interfície no ofereix aquest clic`], ofertes };
         ordre = c;
+      } else if ('taula' in p) {
+        if (motor.estat()?.mode?.t !== 'escriu') return { problemes: [`${nom}: no hi ha cap obra a l'escriptori`] };
+        motor.esborrany(p.taula.map(String));
+        return { problemes: [] };
       } else {
         const t = String(p.text);
         if (preparada) { ordre = `${preparada} ${t}`; preparada = null; }

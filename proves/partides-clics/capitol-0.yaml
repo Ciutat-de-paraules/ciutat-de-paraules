@@ -1,6 +1,7 @@
 # Partida automàtica del pròleg jugada NOMÉS AMB CLICS (mode assistit, D08).
 # «clic»: l'ordre d'un botó o enllaç que la interfície ofereix en aquell moment
 #   (accions del motor, barra ràpida, menú Partida, mapa o enllaços de la darrera resposta).
+# «taula»: el que el jugador escriu a l'escriptori (F4.2), un vers o un paràgraf per línia.
 # «text»: el que escriu el jugador (D09). Només s'accepta quan cal escriure: el nom, els versos o la prosa,
 #   la còpia, o per completar una ordre preparada per un botó (p. ex. «respon»).
 # «npm run partida» la juga i comprova el mateix resultat final que el guió d'ordres.
@@ -21,11 +22,12 @@ passos:
   - clic: est
   - clic: parla tomeu
   - clic: escriu rondalla
-  - text: Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
-  - text: Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
-  - text: El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
-  - text: Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
-  - clic: fi
+  - taula:
+      - Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+      - Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
+      - El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
+      - Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
+  - clic: lliura
   # Nivell II: primer punt de talent (s'ha obert la branca de Prosa).
   - clic: aprèn ron1
   # q3 · La glosadora dels horts
@@ -33,19 +35,23 @@ passos:
   - clic: parla margalida
   - clic: pregunta margalida sobre glosa
   - clic: escriu glosa
-  - text: Jo no sé glosar com tu
-  - text: però tenc ganes de riure,
-  - text: i si tu m'ensenyes bé
-  - text: faré gloses per a viure.
+  - taula:
+      - Jo no sé glosar com tu
+      - però tenc ganes de riure,
+      - i si tu m'ensenyes bé
+      - faré gloses per a viure.
+  - clic: lliura
   # qj · Una glosa per a la farga
   - clic: vés a carrer de la farga
   - clic: parla miquel
   - clic: menja coca
   - clic: escriu glosa
-  - text: Dins la farga crema el foc
-  - text: i el martell pica ben fort;
-  - text: en Miquel no para gens
-  - text: fins que el ferro és a bon port.
+  - taula:
+      - Dins la farga crema el foc
+      - i el martell pica ben fort;
+      - en Miquel no para gens
+      - fins que el ferro és a bon port.
+  - clic: lliura
   # Nivell III
   - clic: aprèn ron2
   # qt · L'endevinalla d'en Guillem
@@ -64,11 +70,12 @@ passos:
   - clic: vés a el moll
   - clic: parla joana
   - clic: escriu carta
-  - text: Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
-  - text: Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
-  - text: Déu vos guard, fill meu. Vostra mare.
-  - text: Escrita a Ciutat de Mallorca, a XXI de desembre.
-  - clic: fi
+  - taula:
+      - Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
+      - Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
+      - Déu vos guard, fill meu. Vostra mare.
+      - Escrita a Ciutat de Mallorca, a XXI de desembre.
+  - clic: lliura
   - clic: dona carta a joana
   # q6 · La nit de la Sibil·la
   - clic: vés a davant la seu

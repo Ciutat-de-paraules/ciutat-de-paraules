@@ -161,7 +161,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       if (G && M.escriptura.sense_deixar && G.tipus !== 'vers') err(f, on + ' → escriptura.sense_deixar', 'només per a gèneres de vers');
       if (G && M.escriptura.paper_del_client && G.oral) avis(f, on + ' → escriptura.paper_del_client', 'el gènere és oral: no gasta paper');
       existeix(C.objectes, M.escriptura.si_no_te, f, on + ' → escriptura.si_no_te', 'objecte');
-      efectes(M.escriptura.exit, f, on + ' → escriptura.exit'); efectes(M.escriptura.fracas, f, on + ' → escriptura.fracas');
+      efectes(M.escriptura.exit, f, on + ' → escriptura.exit'); efectes(M.escriptura.fracas, f, on + ' → escriptura.fracas'); efectes(M.escriptura.copiada, f, on + ' → escriptura.copiada');
     }
     if (M.copia) { existeix(C.sales, M.copia.sala, f, on + ' → copia', 'sala'); efectes(M.copia.exit, f, on + ' → copia.exit'); efectes(M.copia.fracas, f, on + ' → copia.fracas'); efectes(M.copia.repeticio?.exit, f, on + ' → copia.repeticio'); text(M.copia.repeticio?.feta_avui, f, on + ' → copia.repeticio'); }
     if (M.endevinalla) { existeix(C.sales, M.endevinalla.sala, f, on + ' → endevinalla', 'sala'); efectes(M.endevinalla.encert, f, on + ' → endevinalla'); efectes(M.endevinalla.error, f, on + ' → endevinalla'); }

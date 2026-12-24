@@ -1,6 +1,6 @@
 /* Motor de regles. No depèn del DOM: rep ordres en text i torna línies de sortida (src/motor/sortida.ts).
    Aquí hi ha el que en fan servir la interfície i les proves. La resta va per capes, i cada una només en crida de més avall:
-   nucli → calendari → talents → missions → mon → dialeg → valora → escriptura → partida → ordres → motor. */
+   nucli → calendari → talents → missions → mon → dialeg → valora → obres → escriptura → partida → ordres → motor. */
 import type { Estat } from './estat.ts';
 import { type Linia, textPla } from './sortida.ts';
 import { type Accio, type GrupAccio, romana, type Vista } from './tipus.ts';
@@ -16,6 +16,7 @@ export class Motor extends Ordres {
     if (this.carrega() && this.S!.nom) {
       this.titol(this.R(this.C.capitol.benvinguda, { nom: this.S!.nom }));
       this.mira();
+      if (this.S!.mode?.t === 'escriu') this.presentaEscriptura();
     } else this.partidaNova();
     return this.buida();
   }
@@ -75,8 +76,15 @@ export class Motor extends Ordres {
       return a;
     }
     if (S.mode && S.mode.t === 'escriu') {
-      if (this.C.generes[S.mode.genere].tipus !== 'vers') posa('composicio', O.fi_prosa, this.textPla('accio_fi'));
+      const D = this.escriptori()!, algun = D.linies.some((l) => l.trim());
+      if (D.pot) posa('composicio', V('lliurar'), this.textPla('accio_lliura'));
       if (S.mode.pendent !== undefined) posa('composicio', this.textPla('ordre_deixa'), this.textPla('accio_deixa'));
+      if (algun) {
+        posa('composicio', V('rellegir'), this.textPla('accio_relleg'));
+        D.linies.forEach((l, i) => { if (l.trim()) posa('composicio', `${V('corregir')} ${i + 1}`, this.textPla('accio_corregeix', { n: i + 1 })); });
+        posa('composicio', V('esborrar'), this.textPla('accio_esborra'));
+      }
+      if (this.quadernRimes().length) posa('composicio', V('rimes'), this.textPla('accio_rimes'));
       posa('composicio', this.textPla('ordre_cancel'), this.textPla('accio_cancel'));
       return a;
     }

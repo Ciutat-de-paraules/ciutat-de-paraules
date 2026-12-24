@@ -69,7 +69,7 @@
   [err] La branca de prosa encara és tancada.
 › escriu rondalla
   [sys] Compons una rondalla. Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
-  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu «lliura» (o «fi») quan acabis, o cancel·la.
   (imatges: escena escriptori)
 › Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
 › Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
@@ -78,14 +78,20 @@
 › fi
   [bell] ✠ Les campanes toquen a Tèrcia.
   [report] Valoració de la rondalla
+    Mesura ■■■■■ 100
+    ✓ Llargària (88/60 paraules)
+    Forma ■■■■■ 100
     ✓ Fórmula d'obertura
     ✓ Fórmula de tancament
     ✓ Motiu de meravella
     ✓ Situada a l'illa
-    ✓ Llargària (88/60 paraules)
+    Originalitat ■■□□□ 40
+    ✓ Dins el marge: un 60% ja s'havia dit
+    Ofici ■□□□□ 15
     ❧ Paraules del quadern: fameliar (+5)
     Memòria ×1.00
     Qualitat: 100/100 — Excel·lent
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [npc] En Tomeu: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»
   [quest] ¶ Missió completada: La rondalla del fuster.
   [lvl] ❧ S'obre la branca de talents de la Prosa.

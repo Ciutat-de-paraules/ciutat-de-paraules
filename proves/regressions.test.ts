@@ -1,4 +1,4 @@
-/* Regressions de la F4.1: un cas (o més) per a cada error E1–E16 del pla. E4 es resol a la F4.2; E15 (desplaçament
+/* Regressions de la F4.1: un cas (o més) per a cada error E1–E16 del pla. E4 es va resoldre a la F4.2 (vegeu també proves/originalitat.test.ts); E15 (desplaçament
    del foli) és de la interfície i es comprova amb les captures. */
 import { describe, expect, it } from 'vitest';
 import { validaReferencies } from '../src/contingut/validar.ts';
@@ -81,7 +81,18 @@ describe('E3 · un vers sense paraules de debò no aprova', () => {
 });
 
 describe('E4 · originalitat', () => {
-  it.todo('copiar la rondalla d\'en Tomeu paraula per paraula no completa q2 (F4.2)');
+  it('copiar la rondalla d\'en Tomeu paraula per paraula no completa q2 ni dona saber', () => {
+    const p = partida({ sala: 'taller' });
+    const conte = p.motor.ordre('parla tomeu').map((l) => textPla(l.f)).join('\n').match(/Això era i no era[\s\S]*ja és acabat\./)![0];
+    expect(conte.length).toBeGreaterThan(400);
+    const saber = p.S().saber;
+    const r = p.diu('escriu rondalla') + text(p.fes(conte, 'fi'));
+    expect(p.S().obres[0].qualitat).toBeLessThan(40);
+    expect(p.S().missions.q2).toBe(1);
+    expect(p.S().saber).toBe(saber);
+    expect(r).toContain('que ja ha dit En Tomeu');
+    expect(r).toContain('Una rondalla no se copia: se torna a contar');
+  });
 });
 
 describe('E5 · la mateixa obra no torna a donar saber', () => {

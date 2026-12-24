@@ -68,8 +68,35 @@ graus:
 vers:
   diversitat_minima: 0.4        # mots diferents / mots de tota l'obra
   algaravia_maxima: 0.15        # proporció de «mots» sense vocal, amb tres lletres iguals o massa llargs
+  lletres_per_mot: 2.5          # per sota d'aquesta mitjana, són síl·labes soltes («la le li lo lu»). Mínim del corpus: 2,8
   factor_minim: 0.25
-  penalitzacions: { repeticio: 0.4, algaravia: 0.4 }
+  penalitzacions: { repeticio: 0.4, algaravia: 0.4, sillabes: 0.4 }
+
+# Originalitat: quina part de l'obra són paraules seguides que ja diu un personatge, un altre text del joc
+# o una obra pròpia que ja ha donat saber. Compara paraules, no idees.
+# PROPOSTA (F4.2): valors calibrats amb proves/corpus-prosa.yaml, proves/corpus-versos.yaml i la rondalla d'en Tomeu.
+originalitat:
+  seguides: 4                   # quantes paraules seguides han de coincidir perquè comptin
+  lliure: 0.35                  # fins aquí, cap penalització
+  copia: 0.7                    # a partir d'aquí, és una còpia: no dona saber ni completa cap missió
+  factor_copia: 0.3             # la nota d'una còpia (100 → 30)
+  # Rondalles i llegendes es tornen a contar: s'assemblen per força a la que s'ha sentit.
+  marge_generes:
+    rondalla: { lliure: 0.65, copia: 0.8 }
+    llegenda: { lliure: 0.65, copia: 0.8 }
+  # Fórmules de tothom: no compten com a preses.
+  formules: [això era i no era, hi havia una vegada, una vegada, diuen que, i conte contat, ja és acabat, molt amat fill,
+    molt amat fill pere, molt honrat senyor, mon car amic, déu vos guard, que déu vos guard, vostra mare,
+    escrita a ciutat de mallorca, a ciutat de mallorca, de desembre, "en l'any de la nativitat de nostre senyor", jo ho vaig veure]
+
+# Ofici: recursos que el joc sap trobar (anàfora, al·literació, paral·lelisme, comparació, leixa-pren).
+# PROPOSTA (F4.2): sumen poc, perquè un text sense recursos també pot ser bo.
+ofici:
+  punts: 4                      # per cada recurs diferent
+  maxim: 8
+  eix: { recurs: 35, paraula: 15 }   # quant omplen l'eix (sobre 100) un recurs i una paraula del quadern
+  # «com» que no compara.
+  no_comparacio: [com es diu, com es deia, com es diuen, com es fa, com es feia, com la que, com el que, com si no]
 
 # Valoració de prosa: llindars contra els textos fets per enganyar amb paraules clau (src/metrica/valoracio.ts).
 # PROPOSTA (F3): valors calibrats amb proves/corpus-prosa.yaml.

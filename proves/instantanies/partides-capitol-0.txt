@@ -56,7 +56,7 @@
   = taller · dia 21 · minut 480 · saber 65 · nivell 1 · ànim 10 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:1]
 › escriu rondalla
   [sys] Compons una rondalla. Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
-  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu «lliura» (o «fi») quan acabis, o cancel·la.
   (imatges: escena escriptori)
 › Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
 › Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
@@ -65,14 +65,20 @@
 › fi
   [bell] ✠ Les campanes toquen a Tèrcia.
   [report] Valoració de la rondalla
+    Mesura ■■■■■ 100
+    ✓ Llargària (88/60 paraules)
+    Forma ■■■■■ 100
     ✓ Fórmula d'obertura
     ✓ Fórmula de tancament
     ✓ Motiu de meravella
     ✓ Situada a l'illa
-    ✓ Llargària (88/60 paraules)
+    Originalitat ■■□□□ 40
+    ✓ Dins el marge: un 60% ja s'havia dit
+    Ofici ■□□□□ 15
     ❧ Paraules del quadern: fameliar (+5)
     Memòria ×0.96
     Qualitat: 100/100 — Excel·lent
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [npc] En Tomeu: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»
   [quest] ¶ Missió completada: La rondalla del fuster.
   [lvl] ❧ S'obre la branca de talents de la Prosa.
@@ -110,14 +116,22 @@
 › i si tu m'ensenyes bé
 › faré gloses per a viure.
   [report] Valoració de la glosa
+    Mesura ■■■■■ 100
     ✓ v.1: 7 síl·labes · final «-u»
     ✓ v.2: 7 síl·labes · final «-iure»
     ✓ v.3: 7 síl·labes · final «-e»
     ✓ v.4: 7 síl·labes · final «-iure»
+    Rima ■■■■■ 100
     ✓ rima v.2–v.4: consonant
+    Originalitat ■■■■■ 100
+    ✓ Paraules teves
+    Ofici ■■■□□ 50
+    ✓ Comparació: «com tu»
+    Recursos: +4
     ❧ Paraules del quadern: glosa (+5)
     Oïda ×1.04
     Qualitat: 100/100 — Excel·lent
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [npc] Na Margalida riu i respon:Ja veig que tens bona oïda
     i lligues bé sa cançó;
     torna quan vulguis, infant,
@@ -150,13 +164,20 @@
 › en Miquel no para gens
 › fins que el ferro és a bon port.
   [report] Valoració de la glosa
+    Mesura ■■■■■ 100
     ✓ v.1: 7 síl·labes · final «-oc»
     ✓ v.2: 7 síl·labes · final «-ort»
     ✓ v.3: 7 síl·labes · final «-ens»
     ✓ v.4: 7 síl·labes · final «-ort»
+    Rima ■■■■■ 100
     ✓ rima v.2–v.4: consonant
+    Originalitat ■■■■■ 100
+    ✓ Paraules teves
+    Ofici □□□□□ 0
+    Cap recurs que el joc sàpiga trobar, ni cap paraula del quadern
     Oïda ×1.04
     Qualitat: 100/100 — Excel·lent
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [npc] En Miquel: «Ha! Aquesta la cantaré a sa Festa! Té, un diner, que no tenc res més.»
   [quest] ¶ Missió completada: Una glosa per a la farga.
   [gain] +110 de saber.
@@ -228,7 +249,7 @@
   = port · dia 21 · minut 840 · saber 625 · nivell 4 · ànim 16 · diners 3 · paper 2 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:1]
 › escriu carta
   [sys] Compons una carta. Salutació («Molt amat fill»), cos de més de 40 paraules, comiat («Vostra mare», «Déu vos guard») i datació («Escrita a Ciutat de Mallorca, a ... de desembre»).
-  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu «lliura» (o «fi») quan acabis, o cancel·la.
   (imatges: escena escriptori)
 › Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
 › Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
@@ -237,13 +258,20 @@
 › fi
   [bell] ✠ Toquen a Nona; l'horabaixa comença.
   [report] Valoració de la carta
+    Mesura ■■■■■ 100
+    ✓ Cos (60/40 paraules)
+    Forma ■■■■■ 100
     ✓ Salutació
     ✓ Destinatari (Pere)
-    ✓ Cos (60/40 paraules)
     ✓ Comiat
     ✓ Lloc i data
+    Originalitat ■■■■■ 100
+    ✓ Paraules teves
+    Ofici □□□□□ 0
+    Cap recurs que el joc sàpiga trobar, ni cap paraula del quadern
     Cortesia ×0.96
     Qualitat: 96/100 — Excel·lent
+    El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.
   [gain] Reps: carta per a en Pere.
   [sys] Plegues la carta i la segelles amb una gota de cera. Ara l'has de donar a Madò Joana.
   [gain] +48 de saber.

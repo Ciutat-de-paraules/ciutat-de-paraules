@@ -6,6 +6,7 @@
 #   escriptura: quan s'acaba una composició del gènere indicat (i a la sala, si n'hi ha) amb la missió en curs.
 #               «mestre»: PNJ que explica el vers coix mentre es compon (escriptura assistida).
 #               «exit» s'executa si la qualitat és 55 o més i el text conté algun mot de «requisit»; si no, «fracas».
+#               «copiada»: en lloc de «fracas», si l'obra és una còpia d'un text del joc (regles.yaml, «originalitat»).
 #               «si_no_te»: amb aquest objecte a les mans, la missió no vol una altra obra (la carta ja és feta).
 #   copia:      exercici de còpia a una sala. «repeticio»: acabada la missió, se'n pot tornar a fer una al dia.
 #   endevinalla: ordre «respon <paraula>» a una sala.
@@ -41,6 +42,9 @@
         fa: [diu: "{pnj:llorenc}: «Li falta qualque cosa. Mira què t'ha dit sa valoració i torna-hi.»"]
         altrament: [diu: "{pnj:llorenc}: «I es fameliars? Sense fameliars no és sa meva rondalla!»"]
       - saber: 10
+    copiada:
+      # PROPOSTA (F4.2)
+      - diu: "{pnj:llorenc}: «Això és el que t'he contat jo, paraula per paraula. Una rondalla no se copia: se torna a contar. Fes-la amb ses teves.»"
 
 - id: q3
   nom: La glosadora dels horts
@@ -64,6 +68,9 @@
     fracas:
       - diu: "{pnj:margalida}: «Hi ha versos que fan tentines. Compta-los amb es dits i torna-hi.»"
       - saber: 10
+    copiada:
+      # PROPOSTA (F4.2)
+      - diu: "{pnj:margalida}: «Aquesta glosa ja la sabia! Jo te n'he feta una perquè me'n tornis una altra, no perquè me la tornis a dir.»"
 
 - id: q4
   nom: Lletres de Santa Clara
@@ -147,6 +154,9 @@
       - saber: { base: 60, qualitat: 0.5, talents: true }
     fracas:
       - diu: "{pnj:miquel}: «Ha de sonar bé, i que hi surti es ferro o es foc!»"
+    copiada:
+      # PROPOSTA (F4.2)
+      - diu: "{pnj:miquel}: «Aquesta ja l'he sentida, i no era teva. En vull una de nova, feta aquí, devora es foc.»"
 
 - id: qt
   nom: L'endevinalla d'en Guillem
@@ -253,3 +263,6 @@
     fracas:
       - diu: "{pnj:margalida} fa que no amb el cap: «Sa rima te l'he donada i l'has deixada caure. Torna-hi quan vulguis.»"
       - saber: 10
+    copiada:
+      # PROPOSTA (F4.2)
+      - diu: "{pnj:margalida}: «En un desafiament no val glosar amb versos d'un altre. Torna-hi amb es teus.»"

@@ -140,7 +140,8 @@ sense_paper: No tens paper. En Sureda en ven a La Llotja.
 massa_cansat: Estàs massa {g:cansat|cansada} per compondre (Ànim {anim}/{max}). Menja o dorm.
 compons: "**Compons {un_genere}.** {norma}"
 vers_instruccions: Escriu un vers per línia. {n} versos. ([[cancel·la]] per deixar-ho)
-prosa_instruccions: Escriu el text (pots fer-ho en una o diverses línies). Escriu [[fi]] quan acabis, o [[cancel·la]].
+# PROPOSTA (F4.2)
+prosa_instruccions: Escriu el text (pots fer-ho en una o diverses línies). Escriu «lliura» (o «fi») quan acabis, o [[cancel·la]].
 composicio_cancel: Deixes la composició per a un altre moment.
 no_has_escrit: No has escrit res.
 # PROPOSTA (F4.1)
@@ -230,6 +231,108 @@ valoracio_estadistica: "{estadistica} ×{factor}"
 valoracio_talents: " · talents ×{factor}"
 valoracio_qualitat: "**Qualitat: {qualitat}/100 — {grau}**"
 
+# --- Valoració en quatre eixos (F4.2) ---
+# PROPOSTA (F4.2)
+eix_mesura: Mesura
+# PROPOSTA (F4.2)
+eix_rima: Rima
+# PROPOSTA (F4.2): en prosa, en lloc de la rima
+eix_forma: Forma
+# PROPOSTA (F4.2)
+eix_originalitat: Originalitat
+# PROPOSTA (F4.2)
+eix_ofici: Ofici
+# PROPOSTA (F4.2)
+originalitat_ok: ✓ Paraules teves
+# PROPOSTA (F4.2)
+originalitat_poc: "✓ Dins el marge: un {percent}% ja s'havia dit"
+# PROPOSTA (F4.2)
+originalitat_pnj: "✗ Un {percent}% són paraules seguides que ja ha dit {pnj}"
+# PROPOSTA (F4.2)
+originalitat_text: "✗ Un {percent}% són paraules seguides que ja surten a un altre text"
+# PROPOSTA (F4.2)
+originalitat_propia: "✗ Un {percent}% són paraules seguides d'una altra obra teva"
+# PROPOSTA (F4.2)
+valoracio_originalitat: "Originalitat ×{factor}"
+# PROPOSTA (F4.2)
+coherencia_sillabes: "✗ Hi ha síl·labes soltes que no fan paraules"
+# PROPOSTA (F4.2): recursos d'ofici
+recurs: "✓ {nom}: «{mostra}»"
+# PROPOSTA (F4.2)
+recurs_anafora: Anàfora
+# PROPOSTA (F4.2)
+recurs_alliteracio: Al·literació
+# PROPOSTA (F4.2)
+recurs_parallelisme: Paral·lelisme
+# PROPOSTA (F4.2)
+recurs_comparacio: Comparació
+# PROPOSTA (F4.2): repetir al començament d'un vers el darrer mot de l'anterior
+recurs_leixa_pren: Leixa-pren
+# PROPOSTA (F4.2)
+recursos_punts: "Recursos: +{punts}"
+# PROPOSTA (F4.2)
+ofici_cap: "Cap recurs que el joc sàpiga trobar, ni cap paraula del quadern"
+# PROPOSTA (F4.2)
+valoracio_que_mira: "~El joc compta síl·labes, rimes, fórmules, repeticions i recursos. No entén què hi dius: això t'ho ha de dir qui et llegeixi.~"
+# PROPOSTA (F4.2)
+obra_copiada: Aquestes paraules ja eren d'un altre. Escriu-la amb les teves i tornarà a comptar.
+# PROPOSTA (F4.2)
+obra_eixos: "Mesura {mesura} · {nom_forma} {forma} · Originalitat {originalitat} · Ofici {ofici}"
+
+# --- Escriptori i esborranys (F4.2) ---
+# PROPOSTA (F4.2)
+escriptori_titol: Compons {un_genere}
+# PROPOSTA (F4.2)
+composicio_desada: Deixes l'esborrany damunt la taula. Quan hi tornis, el trobaràs com l'has deixat.
+# PROPOSTA (F4.2)
+esborrany_represa: "Hi tens un esborrany començat. El pots continuar, o escriure [[esborra]] per tornar a començar."
+# PROPOSTA (F4.2)
+esborrany_net: El foli torna a ser en blanc.
+# PROPOSTA (F4.2)
+esborrany_buit: Encara no hi has escrit res.
+# PROPOSTA (F4.2)
+relleg_vers: "{n} {text} ~({sillabes}/{objectiu} {senyal} · rima {rima})~"
+# PROPOSTA (F4.2)
+relleg_linia: "{n} {text}"
+# PROPOSTA (F4.2)
+corregeix: "Torna a escriure la línia {n}. Ara hi diu: «{text}»"
+# PROPOSTA (F4.2)
+corregeix_quina: "Quina línia? «corregeix 2» et deixa tornar a escriure la segona, si ja la tens."
+# PROPOSTA (F4.2)
+versos_complets: "Ja tens els {n} versos. [[relleg|Rellegeix-los]], corregeix-ne algun («corregeix 2») o [[lliura|lliura l'obra]]."
+# PROPOSTA (F4.2)
+lliura_falten: "Encara no la pots lliurar: hi falten versos ({n})."
+# PROPOSTA (F4.2)
+no_compons: "Ara no compons res. Per començar: «escriu glosa»."
+
+# --- Quadern de rimes (F4.2) ---
+# PROPOSTA (F4.2)
+rimes: "**Quadern de rimes**\n{llista}\n~Només hi ha paraules que ja has après o que has escrit. «rimes <paraula>» et diu quines hi rimen.~"
+# PROPOSTA (F4.2)
+rimes_item: "{rima}: {mots}"
+# PROPOSTA (F4.2)
+rimes_amb: "**Rimes amb «{mot}»** (-{rima})\nConsonants: {consonants}\nAssonants: {assonants}"
+# PROPOSTA (F4.2)
+rimes_cap: encara no en tens cap
+# PROPOSTA (F4.2)
+rimes_buit: El quadern de rimes encara és en blanc. S'omple amb les paraules que aprens i amb les que escrius.
+
+# --- Exportar les obres per comentar-les a classe (F4.2) ---
+# PROPOSTA (F4.2)
+exporta_fet: "Has tret les teves obres a un fitxer ({n}), amb la valoració i una rúbrica per comentar-les."
+# PROPOSTA (F4.2)
+exporta_no: Aquí no es poden treure a un fitxer.
+# PROPOSTA (F4.2)
+exporta_fitxer: "obres-{nom}.txt"
+# PROPOSTA (F4.2)
+exporta_cap: "{titol}\nObres de {nom} · {nivell}\n\nEl joc valora la mesura, la rima o la forma, l'originalitat i l'ofici amb regles automàtiques. No entén el sentit del text: la rúbrica de cada obra és per a qui la llegeixi."
+# PROPOSTA (F4.2)
+exporta_obra: "=== {n}. {genere} · {data} ==="
+# PROPOSTA (F4.2)
+exporta_nota: "Nota del joc: {qualitat}/100 ({grau})"
+# PROPOSTA (F4.2): criteris que el joc no pot valorar
+exporta_rubrica: "Per comentar-la (d'1 a 4):\n[ ] Sentit: s'entén què vol dir, i no hi ha res de farciment.\n[ ] Adequació: s'ajusta al gènere i a qui s'adreça.\n[ ] Llengua: ortografia, gramàtica i lèxic.\n[ ] Veu: hi ha una mirada o una imatge pròpia.\nComentari:"
+
 # --- Còpia ---
 copia_inici:
   - "Copia exactament (accents inclosos):"
@@ -269,6 +372,8 @@ ajuda: "**Comandaments**\n\
   **millora <estadística>** ~en pujar de nivell~\n\
   **paraules** ~el teu quadern de vocabulari~\n\
   **escriu <gènere>** ~glosa, rondalla, carta… ~\n\
+  **corregeix <núm> · relleg · lliura · esborra** ~mentre compons: refer una línia, repassar l'esborrany, acabar o tornar a començar~\n\
+  **rimes · rimes <paraula>** ~quadern de rimes, amb les paraules que ja tens~\n\
   **copia** ~exercici de copista~\n\
   **obres · llegeix <núm>** ~el que has escrit~\n\
   **respon <paraula>** ~endevinalles~\n\
@@ -279,7 +384,8 @@ ajuda: "**Comandaments**\n\
   **missions (diari)** ~~\n\
   **mapa** ~esquema de Ciutat~\n\
   **hora** ~~\n\
-  **desa · carrega · reinicia** ~~"
+  **desa · carrega · reinicia** ~~\n\
+  **exporta** ~treu les teves obres a un fitxer, amb una rúbrica per comentar-les~"
 
 # --- Mode assistit: ordres i rètols dels botons d'acció (src/motor/motor.ts, accions()) ---
 # PROPOSTA
@@ -306,8 +412,16 @@ accio_escriu: "Compon: {genere}"
 accio_copia: Copia el fragment
 # PROPOSTA
 accio_respon: Respon l'endevinalla…
-# PROPOSTA
-accio_fi: Acaba el text
+# PROPOSTA (F4.2)
+accio_lliura: Lliura l'obra
+# PROPOSTA (F4.2)
+accio_corregeix: "Refés la línia {n}"
+# PROPOSTA (F4.2)
+accio_relleg: Rellegeix l'esborrany
+# PROPOSTA (F4.2)
+accio_esborra: Torna a començar
+# PROPOSTA (F4.2)
+accio_rimes: Quadern de rimes
 # PROPOSTA
 accio_cancel: Deixa-ho per a més tard
 # PROPOSTA

@@ -129,4 +129,9 @@ export abstract class Nucli {
   protected formes(G: Genere): Vars { return { un_genere: G.formes.un, el_genere: G.formes.el, del_genere: G.formes.del }; }
 
   protected sala(id = this.S!.sala): Sala { return this.C.sales[id]; }
+
+  /* ---------- desat ---------- */
+
+  protected desaAuto(): void { if (this.S && !(this.S.mode && this.S.mode.t === 'crea')) this.desa(); }
+  protected desa(): void { try { this.E.magatzem?.escriu(JSON.stringify(this.S)); } catch { /* sense desat */ } }
 }

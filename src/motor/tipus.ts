@@ -14,6 +14,8 @@ export interface Entorn {
   obreMapa?(): void;
   /** L'ordre «talents» (sense res més) obre l'arbre de talents, si la interfície en té. */
   obreTalents?(): void;
+  /** Desa un fitxer de text (ordre «exporta»). Sense això, l'ordre ho diu i no fa res. */
+  exporta?(nom: string, text: string): void;
   magatzem?: Magatzem;
   aleatori?: () => number;
   /** Com es valoren les obres. Per defecte, el de la fase F3 (src/metrica/valoracio.ts). */
@@ -42,6 +44,36 @@ export interface Vista {
   totalParaules: number;
   /** Mentre es compon un vers: quin vers toca, de quants, i quantes síl·labes ha de fer. */
   escriptura: { tipus: 'vers' | 'prosa'; vers: number; de: number; objectiu: number; pendent: boolean } | null;
+}
+
+/** Un vers a l'escriptori, amb el que va al marge. */
+export interface VersEscriptori {
+  n: number; text: string; buit: boolean;
+  ok: boolean; sillabes: number; objectiu: number;
+  /** Síl·labes separades; les que no compten, entre parèntesis. */
+  escansio: string;
+  /** Terminació des de la vocal tònica. */
+  final: string;
+  /** Lletra de l'esquema de rima (null si el vers va lliure) i vers amb què ha de rimar. */
+  lletra: string | null; parella: number | null;
+  /** Com rima amb la parella; null si encara no es pot saber. */
+  rima: 'consonant' | 'assonant' | 'repetida' | 'cap' | null;
+  /** Rima donada per la missió (desafiament). */
+  obligada: string | null;
+  /** Explicació del mestre o del narrador, si el vers no compta bé. */
+  glossa: Node[] | null;
+}
+
+/** L'obra que es compon, per a l'editor de diverses línies. */
+export interface Escriptori {
+  genere: string; tipus: 'vers' | 'prosa';
+  titol: Node[]; norma: Node[];
+  linies: string[];
+  versos: VersEscriptori[];
+  /** Prosa: què demana el gènere i què hi ha ja. */
+  criteris: { nom: string; ok: boolean }[];
+  /** Ja es pot lliurar. */
+  pot: boolean;
 }
 
 /** Estat d'un talent per al jugador. */

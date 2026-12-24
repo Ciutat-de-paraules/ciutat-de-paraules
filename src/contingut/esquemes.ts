@@ -180,7 +180,9 @@ export const Missio = z.strictObject({
     rima_obligada: z.strictObject({ versos: z.array(z.number().int().min(1)).min(1), amb: Text }).optional(),
     /** Si el jugador deixa un vers coix, l'obra no compta per a la missió. */
     sense_deixar: z.boolean().optional(),
-    exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1)
+    exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1),
+    /** En lloc de «fracas», si l'obra és una còpia d'un text del joc o d'una obra ja premiada. */
+    copiada: z.array(Efecte).min(1).optional()
   }).optional(),
   copia: z.strictObject({
     sala: Id, text: Text,
@@ -295,6 +297,9 @@ export const Capitol = z.strictObject({
   pista_inicial: TextRic
 });
 
+/** Proporció de paraules preses d'un altre text: fins a «lliure», res; a partir de «copia», l'obra és una còpia. */
+const Marge = { lliure: z.number().min(0).max(1), copia: z.number().min(0).max(1) };
+
 export const Regles = z.strictObject({
   nivells: z.array(z.strictObject({ saber: z.number().int(), titol: Text })).min(1),
   estadistiques: z.record(Id, z.strictObject({ nom: Text, descripcio: Text })),
@@ -314,7 +319,23 @@ export const Regles = z.strictObject({
     diversitat_minima: z.number().min(0).max(1),
     algaravia_maxima: z.number().min(0).max(1),
     factor_minim: z.number().min(0).max(1),
-    penalitzacions: z.strictObject({ repeticio: z.number(), algaravia: z.number() })
+    penalitzacions: z.strictObject({ repeticio: z.number(), algaravia: z.number(), sillabes: z.number() }),
+    lletres_per_mot: z.number().min(0)
+  }).optional(),
+  /** Quanta part d'una obra pot ser d'un altre text (src/metrica/originalitat.ts). */
+  originalitat: z.strictObject({
+    seguides: z.number().int().min(2),
+    ...Marge,
+    factor_copia: z.number().min(0).max(1),
+    formules: z.array(z.string().min(1)),
+    marge_generes: z.record(Id, z.strictObject(Marge)).optional()
+  }).optional(),
+  /** Recursos que es premien (src/metrica/recursos.ts) i com es pinta l'eix d'ofici. */
+  ofici: z.strictObject({
+    punts: z.number().min(0), maxim: z.number().min(0),
+    /** Punts de l'eix (sobre 100) que fan un recurs i una paraula del quadern. */
+    eix: z.strictObject({ recurs: z.number(), paraula: z.number() }),
+    no_comparacio: z.array(z.string().min(1))
   }).optional(),
   /** Llindars de la valoració de prosa contra els textos fets per enganyar (src/metrica/valoracio.ts). */
   prosa: z.strictObject({
