@@ -23,7 +23,7 @@ La interfície del joc és un còdex medieval (pergamí, rúbriques en vermelló
 | escena-la-seu.jpg | Davant La Seu, Dins La Seu | aprovada amb reserves | Façana acabada i amb massa agulles; el 1498 encara hi havia obres. Versemblant. Falta una vista interior. |
 | escena-barri-mercantil.jpg | Barri Mercantil | aprovada amb reserves | Una casa amb entramat de fusta i un balcó de ferro a la dreta. Acceptable de lluny; millor regenerar-la quan es pugui. |
 | escena-barri-artesans.jpg | Ca vostra, Farga, Taller del fuster | cal regenerar | Totes les cases són d'entramat de fusta (aspecte centreeuropeu). Mantenir la composició (farga, fusters, argenter) amb cases de pedra i teula. |
-| escena-mercat.jpg | Plaça del Mercat | cal regenerar | Hi surten tomàquets (producte americà, anacrònic el 1498). Canviar-los per cols, naps, cebes, figues, ametles. |
+| escena-mercat.jpg | — | substituïda el 24-12-2026 per escena-mercat-dia i escena-mercat-nit | Hi surten tomàquets (producte americà, anacrònic el 1498). Canviar-los per cols, naps, cebes, figues, ametles. |
 | escena-la-llotja.jpg | La Llotja | cal regenerar | L'arquitectura és bona (columnes helicoidals, voltes), però hi surt un mercat de peix. La Llotja era la casa de contractació: mercaders, corredors, notaris, balances, bales de llana i llibres de comptes. |
 
 ## Imatges que falten

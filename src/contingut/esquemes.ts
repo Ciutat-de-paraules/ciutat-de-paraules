@@ -51,8 +51,12 @@ export const Saber = z.union([
   })
 ]);
 
+/** Cares d'un retrat, a més de la neutra. */
+export const EXPRESSIONS = ['content', 'contrariat'] as const;
+export type Expressio = (typeof EXPRESSIONS)[number];
+
 const ACCIONS = ['dona', 'treu', 'inicia', 'completa', 'apren', 'saber', 'diners', 'paper', 'diu', 'narra', 'pista', 'guany',
-  'dia_minim', 'minut', 'situa', 'bloc_sala', 'neteja_imatges', 'fi_capitol', 'si'] as const;
+  'dia_minim', 'minut', 'situa', 'bloc_sala', 'neteja_imatges', 'cara', 'fi_capitol', 'si'] as const;
 
 export interface Efecte {
   dona?: string; treu?: string; inicia?: string; completa?: string; apren?: string;
@@ -60,7 +64,7 @@ export interface Efecte {
   diu?: z.infer<typeof TextRic>; narra?: z.infer<typeof TextRic>; pista?: z.infer<typeof TextRic>; guany?: z.infer<typeof TextRic>;
   dia_minim?: number; minut?: number; situa?: string;
   bloc_sala?: { nom: string; descripcio: z.infer<typeof TextRic> };
-  neteja_imatges?: true;
+  neteja_imatges?: true; cara?: { pnj: string; expressio: Expressio };
   fi_capitol?: z.infer<typeof TextRic>;
   si?: Condicio; fa?: Efecte[]; altrament?: Efecte[];
 }
@@ -83,6 +87,7 @@ export const Efecte: z.ZodType<Efecte> = z.lazy(() => z.strictObject({
   situa: Id.optional(),
   bloc_sala: z.strictObject({ nom: Text, descripcio: TextRic }).optional(),
   neteja_imatges: z.literal(true).optional(),
+  cara: z.strictObject({ pnj: Id, expressio: z.enum(EXPRESSIONS) }).optional(),
   fi_capitol: TextRic.optional(),
   si: Condicio.optional(),
   fa: z.array(Efecte).optional(),
@@ -138,6 +143,10 @@ export const Sala = z.strictObject({
   ven: z.array(Article).optional(),
   entrada: z.strictObject({ si: Condicio, fa: z.array(Efecte).min(1) }).optional(),
   escena: z.string().optional(),
+  /** La mateixa escena, de nit. */
+  escena_nit: z.string().optional(),
+  /** Personatges que es veuen dins l'escena quan hi són: centre (x), peus (y) i alçada (alt), en % de la imatge. */
+  figures: z.record(Id, z.strictObject({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), alt: z.number().positive().max(100) })).optional(),
   mapa: z.tuple([z.number(), z.number()]).optional(),
   destacada: z.boolean().optional(),
   interior_de: Id.optional(),
@@ -155,6 +164,10 @@ export const Tema = z.strictObject({ text: Text, paraula: Id.optional(), natura:
 export const Pnj = z.strictObject({
   id: Id, nom: Text, alies: z.array(z.string().min(1)).min(1), descripcio: Text,
   retrat: z.string().optional(),
+  /** El retrat és una figura de cos sencer, retallada: serveix per a la conversa i per a l'escena. */
+  cos_sencer: z.boolean().optional(),
+  /** Altres cares del mateix retrat (efecte «cara»). */
+  expressions: z.partialRecord(z.enum(EXPRESSIONS), z.string()).optional(),
   nomes_de_dia: z.boolean().optional(),
   ...Comu,
   dialeg: z.array(ReglaDialeg).optional(),

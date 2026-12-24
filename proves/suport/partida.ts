@@ -17,7 +17,7 @@ export function contingut(): Contingut {
   return cache;
 }
 
-export interface Esdeveniment { tipus: 'escena' | 'retrat'; valor: string | null; nom?: string | null }
+export interface Esdeveniment { tipus: 'escena' | 'retrat'; valor: string | null; nom?: string | null; cara?: string }
 
 /** Opcions per provar parts del motor per separat: un altre valorador, o sense escriptura assistida. */
 export interface OpcionsPartida { valorador?: Valorador; assistida?: boolean }
@@ -30,7 +30,7 @@ export function partidaNova(llavor: number, C: Contingut = contingut(), opcions:
     aleatori: generadorAleatori(llavor),
     magatzem: { llegeix: () => memoria.get('p') ?? null, escriu: (d) => { memoria.set('p', d); }, esborra: () => { memoria.delete('p'); } },
     escena: (id) => { esdeveniments.push({ tipus: 'escena', valor: id }); },
-    retrat: (id, nom) => { esdeveniments.push({ tipus: 'retrat', valor: id, nom }); }
+    retrat: (id, nom, cara) => { esdeveniments.push(cara ? { tipus: 'retrat', valor: id, nom, cara } : { tipus: 'retrat', valor: id, nom }); }
   });
   const aHtml = (ll: Linia[]) => ll.map((l) => ({ html: html(l.f), classe: l.classe }));
   const inicials = aHtml(motor.inicia());

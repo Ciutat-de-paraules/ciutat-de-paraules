@@ -62,6 +62,8 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       existeix(C.missions, e.completa, fitxer, o, 'missió');
       existeix(C.vocabulari, e.apren, fitxer, o, 'paraula');
       existeix(C.sales, e.situa, fitxer, o, 'sala');
+      existeix(C.pnj, e.cara?.pnj, fitxer, o, 'personatge');
+      if (e.cara && C.pnj[e.cara.pnj] && !C.pnj[e.cara.pnj].expressions?.[e.cara.expressio]) err(fitxer, o, `«${e.cara.pnj}» no té la cara «${e.cara.expressio}» a «expressions»`);
       for (const t of [e.diu, e.narra, e.pista, e.guany, e.fi_capitol]) text(t, fitxer, o);
       if (e.bloc_sala) { text(e.bloc_sala.nom, fitxer, o); text(e.bloc_sala.descripcio, fitxer, o); }
       condicio(e.si, fitxer, o);
@@ -102,18 +104,24 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     existeix(C.sales, S.interior_de, f, on + ' → interior_de', 'sala');
     if (S.mapa && (S.mapa[0] < 0 || S.mapa[1] < 0 || S.mapa[0] > MIDA_MAPA[0] || S.mapa[1] > MIDA_MAPA[1])) err(f, on, `posició de mapa fora de la imatge (${MIDA_MAPA.join(' × ')})`);
     if (!S.mapa && !S.interior_de) avis(f, on, 'sense posició al mapa');
-    if (S.escena && manifest) {
-      const m = manif.get(S.escena);
-      if (!m) err(f, on, `l'escena «${S.escena}» no és a imatges/manifest.yaml`);
+    if (S.escena_nit && !S.escena) err(f, on, '«escena_nit» necessita «escena»');
+    for (const id of Object.keys(S.figures ?? {})) {
+      if (!S.escena) err(f, on, '«figures» necessita «escena»');
+      if (!S.pnj?.includes(id)) err(f, `${on} → figures`, `«${id}» no és a «pnj» d'aquesta sala`);
+      else if (!C.pnj[id]?.cos_sencer) err(f, `${on} → figures`, `el retrat de «${id}» no és de cos sencer`);
+    }
+    for (const nom of [S.escena, S.escena_nit]) if (nom && manifest) {
+      const m = manif.get(nom);
+      if (!m) err(f, on, `l'escena «${nom}» no és a imatges/manifest.yaml`);
       else {
-        if (m.estat === 'pendent') err(f, on, `l'escena «${S.escena}» està pendent de revisió i no es pot publicar`);
-        if (m.us && !m.us.includes(S.id)) err(f, on, `el manifest no diu que «${S.escena}» s'usi per a «${S.id}»`);
+        if (m.estat === 'pendent') err(f, on, `l'escena «${nom}» està pendent de revisió i no es pot publicar`);
+        if (m.us && !m.us.includes(S.id)) err(f, on, `el manifest no diu que «${nom}» s'usi per a «${S.id}»`);
       }
     }
   }
   // A l'inrevés: si el manifest diu que una escena és d'una sala, la sala l'ha de fer servir.
   for (const [nom, m] of manif) for (const id of m.us ?? []) {
-    if (C.sales[id] && C.sales[id].escena !== nom) err(cap('sales.yaml'), id, `el manifest diu que «${nom}» és l'escena de «${id}», però la sala no la fa servir`);
+    if (C.sales[id] && C.sales[id].escena !== nom && C.sales[id].escena_nit !== nom) err(cap('sales.yaml'), id, `el manifest diu que «${nom}» és l'escena de «${id}», però la sala no la fa servir`);
   }
   // Totes les sales s'han de poder assolir des de l'inici.
   const vistes = new Set([C.capitol.sala_inicial]), cua = [C.capitol.sala_inicial];
@@ -130,10 +138,11 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     const ll = llocPnj.get(P.id) ?? [];
     if (ll.length === 0) avis(f, on, 'no és a cap sala');
     if (ll.length > 1) err(f, on, `és a més d'una sala: ${ll.join(', ')}`);
-    if (P.retrat && manifest) {
-      const m = manif.get(P.retrat);
-      if (!m) err(f, on, `el retrat «${P.retrat}» no és a imatges/manifest.yaml`);
-      else if (m.estat === 'pendent') err(f, on, `el retrat «${P.retrat}» està pendent de revisió`);
+    if ((P.expressions || P.cos_sencer) && !P.retrat) err(f, on, '«expressions» i «cos_sencer» necessiten «retrat»');
+    for (const nom of [P.retrat, ...Object.values(P.expressions ?? {})]) if (nom && manifest) {
+      const m = manif.get(nom);
+      if (!m) err(f, on, `el retrat «${nom}» no és a imatges/manifest.yaml`);
+      else if (m.estat === 'pendent') err(f, on, `el retrat «${nom}» està pendent de revisió`);
     }
     (P.dialeg ?? []).forEach((r, i) => {
       const o = `${on} → dialeg[${i}]`;

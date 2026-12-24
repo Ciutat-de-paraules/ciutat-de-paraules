@@ -78,6 +78,7 @@ export abstract class Missions extends Talents {
       else if (e.situa !== undefined) { S.sala = e.situa; S.vistes[e.situa] = 1; this.E.retrat?.(null, null); this.E.escena?.(e.situa); }
       else if (e.bloc_sala !== undefined) this.diu([el('div', 'rname', ...this.R(e.bloc_sala.nom)), el('div', 'rdesc', ...this.R(e.bloc_sala.descripcio))], 'room');
       else if (e.neteja_imatges) { this.E.escena?.(null); this.E.retrat?.(null, null); }
+      else if (e.cara) this.E.retrat?.(e.cara.pnj, this.C.pnj[e.cara.pnj].nom, e.cara.expressio);
       else if (e.fi_capitol !== undefined) {
         this.diu([el('div', 'end', ...this.R(e.fi_capitol, { obres: S.obres.length, titol: this.titolNivell(S.nivell), nivell: romana(S.nivell) }))], 'lvl');
         this.citaFinal();

@@ -120,6 +120,7 @@ Una llista d'efectes. Cada efecte fa una sola cosa.
 | `situa: sala`                | porta el jugador a la sala sense camí                                 |
 | `bloc_sala: { nom, descripcio }` | mostra un lloc com si s'hi entràs                                 |
 | `neteja_imatges: true`       | treu l'escena i el retrat del marge                                   |
+| `cara: { pnj, expressio }`   | mostra el retrat amb la cara `content` o `contrariat`                 |
 | `fi_capitol: text`           | tanca el capítol amb aquest text                                      |
 | `si: condició` + `fa` (+ `altrament`) | efectes condicionals                                         |
 
@@ -136,6 +137,10 @@ Una imatge en estat `pendent` no es pot fer servir. Després de canviar el manif
 `npm run imatges` regenera public/img.
 El validador comprova la coherència en tots dos sentits: la sala que fa servir una escena és al camp
 `us` d'aquella imatge al manifest, i cada sala que el manifest posa a `us` fa servir aquella escena.
+`escena_nit` és la mateixa escena quan és de nit. `figures` posa personatges dins l'escena, si hi són:
+`francina: { x: 44, y: 84, alt: 30 }` vol dir centre, peus i alçada, en tant per cent de la imatge.
+Un personatge amb `cos_sencer: true` té per retrat una figura sencera (`retrat-<nom>-cos`) sobre un fons
+verd o blau llis, que `npm run imatges` retalla; `expressions` en diu les altres cares.
 Un personatge sense `retrat` es mostra amb una miniatura (caplletra i nom en HTML).
 
 ## Mode assistit

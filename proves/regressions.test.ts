@@ -288,3 +288,21 @@ describe('F4.1b · el temps i la lletra', () => {
     expect(p.S().saber).toBe(saber);
   });
 });
+
+describe('F4.3 · cares i gent a l\'escena', () => {
+  it('Na Margalida canvia de cara segons com surt la glosa', () => {
+    for (const [versos, cara] of [[GLOSA, 'content'], [['la la la la la la la', 'la la la la la la la', 'la la la la la la la', 'la la la la la la la'], 'contrariat']] as const) {
+      const p = partida({ sala: 'horts', missions: { q1: 2, q2: 2, q3: 1 } });
+      p.diu('escriu glosa');
+      for (const v of versos) p.diu(v);
+      if (p.S().mode) p.diu('lliura');
+      expect(p.esdeveniments.filter((e) => e.tipus === 'retrat').at(-1)).toMatchObject({ valor: 'margalida', cara });
+    }
+  });
+  it('de nit no hi ha ningú a l\'escena del mercat', () => {
+    const p = partida({ sala: 'mercat', minut: 700 });
+    expect(p.motor.vista()).toMatchObject({ nit: false, presents: ['francina', 'fornera'] });
+    p.S().minut = 1300;
+    expect(p.motor.vista()).toMatchObject({ nit: true, presents: [] });
+  });
+});

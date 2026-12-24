@@ -139,7 +139,7 @@
   [quest] ¶ Missió completada: La glosadora dels horts.
   [lvl] ❧ S'obre la branca de talents del Vers.
   [gain] +130 de saber.
-  (imatges: escena horts)
+  (imatges: escena horts, retrat margalida)
   = horts · dia 21 · minut 620 · saber 330 · nivell 2 · ànim 9 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2 q3:2]
 › vés a la farga
   [sys] Camines: Porta Pintada → Ca vostra → Carrer de la Farga.

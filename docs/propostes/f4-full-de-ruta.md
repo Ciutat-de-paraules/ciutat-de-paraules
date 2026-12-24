@@ -1,8 +1,8 @@
 # Proposta F4 · Full de ruta i decisions D21–D27
 
 > **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5); l'autor les va donar per bones el 24 de desembre. La F4.2 (escriptori) és feta a la branca
-> `f4.2-escriptori` i l'autor la va donar per bona el 24 de desembre (§6). De la F4.3 n'hi ha el pilot, a la branca `f4.3-art`,
-> pendent d'aprovació (`f4.3-pilot-art.md`). De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
+> `f4.2-escriptori` i l'autor la va donar per bona el 24 de desembre (§6). La F4.3 és en curs a la branca `f4.3-art`:
+> hi ha el pilot i les primeres imatges noves ja són al joc (`f4.3-pilot-art.md`). De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
 
 ## 1. Què es proposa, en curt
 

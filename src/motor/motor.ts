@@ -38,6 +38,8 @@ export class Motor extends Ordres {
       estat: S,
       sales: Object.values(this.C.sales).map((r) => ({ id: r.id, nom: r.nom, vista: !!S.vistes[r.id], mapa: r.mapa, destacada: !!r.destacada, interior_de: r.interior_de })),
       sala: S.sala,
+      nit: this.nit(),
+      presents: S.nivell ? this.presents() : [],
       nomSala: R.nom,
       sortides: Object.entries(R.sortides).map(([d, to]) => ({ dir: d, nomDir: this.C.ordres.direccions[d as keyof typeof R.sortides]!.nom, nomSala: this.C.sales[to!].nom })),
       hora: this.hora(),

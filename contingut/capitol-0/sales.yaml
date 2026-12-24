@@ -153,7 +153,10 @@
       sense_diners: No tens diners.
       fa:
         - dona: coca
-  escena: escena-mercat
+  escena: escena-mercat-dia
+  escena_nit: escena-mercat-nit
+  figures:
+    francina: { x: 44, y: 84, alt: 30 }
   mapa:
     - 805
     - 388

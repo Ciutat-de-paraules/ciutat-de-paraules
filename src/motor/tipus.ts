@@ -1,4 +1,5 @@
 /* Tipus i utilitats que comparteixen les capes del motor i la interfície. */
+import type { Expressio } from '../contingut/esquemes.ts';
 import type { Valorador } from '../metrica/valoracio.ts';
 import type { Estat, Mode } from './estat.ts';
 import type { Node } from './sortida.ts';
@@ -9,8 +10,8 @@ export interface Magatzem { llegeix(): string | null; escriu(dades: string): voi
 export interface Entorn {
   /** Il·lustració del lloc: id de sala, 'escriptori' quan es compon, o null. */
   escena?(id: string | null): void;
-  /** Retrat del personatge amb qui es parla (id de PNJ) o null per tornar a l'escena. */
-  retrat?(id: string | null, nom: string | null): void;
+  /** Retrat del personatge amb qui es parla (id de PNJ) o null per tornar a l'escena. Sense expressió, la cara neutra. */
+  retrat?(id: string | null, nom: string | null, expressio?: Expressio): void;
   obreMapa?(): void;
   /** L'ordre «talents» (sense res més) obre l'arbre de talents, si la interfície en té. */
   obreTalents?(): void;
@@ -28,6 +29,9 @@ export interface Vista {
   estat: Estat;
   sales: { id: string; nom: string; vista: boolean; mapa?: [number, number]; destacada: boolean; interior_de?: string }[];
   sala: string;
+  nit: boolean;
+  /** Personatges que són a la sala ara mateix. */
+  presents: string[];
   nomSala: string;
   sortides: { dir: string; nomDir: string; nomSala: string }[];
   hora: string;

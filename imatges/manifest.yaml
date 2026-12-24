@@ -34,10 +34,10 @@
   estat: cal-regenerar
   notes: Cases d'entramat de fusta, no mediterrànies.
 - fitxer: escena-mercat.jpg
-  us: [mercat]
+  us: []
   mida: [1152, 864]
   estat: cal-regenerar
-  notes: Tomàquets (anacronisme).
+  notes: Tomàquets (anacronisme). Substituïda per escena-mercat-dia i escena-mercat-nit (24-12-2026); el joc ja no la fa servir.
 - fitxer: escena-la-llotja.jpg
   us: [llotja]
   mida: [1152, 864]
@@ -116,3 +116,41 @@
   mida: [895, 1120]
   estat: aprovada
   notes: "Proposta: aprovada-amb-reserves. Ja no hi ha coll romà: almussa de pells sobre el sobrepellís i un llibre. VERIFICAR el color de l'almussa dels canonges de Mallorca. La cara s'assembla massa a la de Fra Antoni."
+# Estil nou de la fase F4.3 (24-12-2026), amb els prompts de docs/propostes/f4.3-pilot-art.md.
+# L'autor les va fer i va demanar aplicar-les al joc. Els fitxers duen extensió .png però són JPEG: el fons es lleva en importar-les.
+- fitxer: escena-mercat-dia.png
+  us: [mercat]
+  mida: [1152, 864]
+  estat: aprovada
+  notes: "Sense text ni productes americans. Coherent amb el cànon: Seu amb bastida a ponent, teles, taronges, cols, naps, peix i gerres. Dubte lleu: les finestres de La Seu amb traceria fina."
+- fitxer: escena-mercat-nit.png
+  us: [mercat]
+  mida: [1152, 864]
+  estat: aprovada
+  notes: "Mateixa composició que la de dia. Taules buides i un ca entre les deixalles, com diu la descripció de nit."
+- fitxer: retrat-aina-cos.png
+  us: [francina]
+  mida: [832, 1248]
+  estat: aprovada
+  notes: "Agulla, tisores, davantal i gonella cordada, com el retrat anterior."
+- fitxer: retrat-aina-cos-content.png
+  us: [francina]
+  mida: [832, 1248]
+  estat: aprovada
+- fitxer: retrat-aina-cos-contrariat.png
+  us: [francina]
+  mida: [832, 1248]
+  estat: aprovada
+- fitxer: retrat-margalida-cos.png
+  us: [margalida]
+  mida: [832, 1248]
+  estat: aprovada
+  notes: "Trena, còfia i cove de cols, com el retrat anterior. Les pigues gairebé no es veuen."
+- fitxer: retrat-margalida-cos-content.png
+  us: [margalida]
+  mida: [832, 1248]
+  estat: aprovada
+- fitxer: retrat-margalida-cos-contrariat.png
+  us: [margalida]
+  mida: [832, 1248]
+  estat: aprovada

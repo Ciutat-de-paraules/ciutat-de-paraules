@@ -47,6 +47,8 @@ const PASSOS: { nom: string; fes?: (p: Page) => Promise<void>; pagina?: boolean 
   { nom: '02-ca-vostra', fes: async (p) => { await p.fill('#cmd', 'Aina'); await p.press('#cmd', 'Enter'); await accio(p, 'al·lota'); await accio(p, '1'); } },
   { nom: '03-sa-mare', fes: (p) => accio(p, 'parla mare') },
   { nom: '04-mercat', fes: async (p) => { await accio(p, 'sud'); await accio(p, 'sud'); } },
+  // F4.3: clicar la figura de l'escena és «parla amb…».
+  { nom: '04b-aina', fes: async (p) => { await p.click('#quadre .figura[data-c="parla aina"]', { timeout: 3000 }); await p.waitForSelector('#por.cos'); } },
   { nom: '05-mapa', fes: async (p) => { await p.click('#mini'); await p.waitForSelector('#mapdlg:not([hidden])'); } },
   { nom: '06-moll', fes: async (p) => { await p.click('#pins .pin[aria-label="El Moll"]'); await p.waitForSelector('#mapdlg[hidden]', { state: 'attached' }); } },
   { nom: '07-horts-glosa', fes: async (p) => { await anarAmbMapa(p, 'Horts i possessions'); await accio(p, 'parla margalida'); await accio(p, 'escriu glosa'); } },
@@ -69,6 +71,13 @@ const PASSOS: { nom: string; fes?: (p: Page) => Promise<void>; pagina?: boolean 
   } },
   { nom: '08-fitxa', fes: async (p) => { await p.click('#esc-deixa'); await p.click('#quick [data-c="fitxa"]'); } },
   { nom: '09-mode-ordres', fes: async (p) => { await p.click('[data-mode="ordres"]'); await p.fill('#cmd', 'mira'); await p.press('#cmd', 'Enter'); } },
+  { nom: '09b-mercat-nit', fes: async (p) => {
+    await p.click('[data-mode="assistit"]');
+    await p.evaluate(() => { const k = 'ciutat-de-paraules/partida-v1', d = JSON.parse(localStorage.getItem(k)!); d.sala = 'mercat'; d.minut = 1300; localStorage.setItem(k, JSON.stringify(d)); });
+    await p.reload({ waitUntil: 'networkidle' });
+    await p.waitForSelector('#pimg[src*="mercat-nit"]', { timeout: 3000 });
+    if (await p.$('#quadre .figura')) throw new Error('de nit hi ha gent a l\'escena del mercat');
+  } },
   // Arbre de talents (F3b): en mode assistit, «talents» obre el diàleg; un node en mostra la fitxa i «Aprèn-lo» l'aprèn.
   { nom: '10-arbre', fes: async (p) => {
     await p.evaluate((d) => { localStorage.setItem('ciutat-de-paraules/partida-v1', d); localStorage.setItem('ciutat-de-paraules/mode', 'assistit'); }, PARTIDA_TALENTS);

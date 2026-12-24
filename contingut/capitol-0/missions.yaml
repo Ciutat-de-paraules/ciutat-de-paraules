@@ -56,6 +56,7 @@
     sala: horts
     mestre: margalida
     exit:
+      - cara: { pnj: margalida, expressio: content }
       - diu:
           - "{pnj:margalida} riu i respon:"
           - vers: |-
@@ -66,10 +67,12 @@
       - completa: q3
       - saber: { base: 80, qualitat: 0.5, talents: true }
     fracas:
+      - cara: { pnj: margalida, expressio: contrariat }
       - diu: "{pnj:margalida}: «Hi ha versos que fan tentines. Compta-los amb es dits i torna-hi.»"
       - saber: 10
     copiada:
       # PROPOSTA (F4.2)
+      - cara: { pnj: margalida, expressio: contrariat }
       - diu: "{pnj:margalida}: «Aquesta glosa ja la sabia! Jo te n'he feta una perquè me'n tornis una altra, no perquè me la tornis a dir.»"
 
 - id: q4
@@ -189,11 +192,13 @@
     requisit: [llana]
     paper_del_client: true
     exit:
+      - cara: { pnj: francina, expressio: content }
       - diu: "{pnj:francina} se fa llegir la carta dues vegades i assenteix. «Ben dita i ben escrita. Té, dos diners, com t'havia dit.»"
       - diners: 2
       - completa: qe1
       - saber: { base: 40, qualitat: 0.4, talents: true }
     fracas:
+      - cara: { pnj: francina, expressio: contrariat }
       - diu: "{pnj:francina}: «Així no l'enviaré pas. Que hi surti sa llana, i que sigui una carta com toca: salutació, comiat i data.»"
 
 # PROPOSTA (F3b): nom, objectiu i rèpliques.
@@ -251,6 +256,7 @@
       amb: ara respon-me sa resta.
     sense_deixar: true
     exit:
+      - cara: { pnj: margalida, expressio: content }
       - diu:
           - "{pnj:margalida} pica de mans i et respon:"
           - vers: |-
@@ -261,8 +267,10 @@
       - completa: qd1
       - saber: { base: 80, qualitat: 0.5, talents: true }
     fracas:
+      - cara: { pnj: margalida, expressio: contrariat }
       - diu: "{pnj:margalida} fa que no amb el cap: «Sa rima te l'he donada i l'has deixada caure. Torna-hi quan vulguis.»"
       - saber: 10
     copiada:
       # PROPOSTA (F4.2)
+      - cara: { pnj: margalida, expressio: contrariat }
       - diu: "{pnj:margalida}: «En un desafiament no val glosar amb versos d'un altre. Torna-hi amb es teus.»"

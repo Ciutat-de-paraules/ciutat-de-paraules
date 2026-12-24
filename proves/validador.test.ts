@@ -91,6 +91,16 @@ describe('validador', () => {
     expect(errs.some((e) => /escena-mercat.*mercat.*no la fa servir/.test(e))).toBe(true);
   });
 
+  it('comprova l\'escena de nit, la gent de l\'escena i les cares', () => {
+    const nit = ambCanvi('capitol-0/sales.yaml', (d) => { sala(d, 'mercat').escena_nit = 'escena-inventada'; });
+    expect(nit.some((e) => /escena-inventada.*manifest/.test(e))).toBe(true);
+    const gent = ambCanvi('capitol-0/sales.yaml', (d) => { sala(d, 'mercat').figures = { fornera: { x: 50, y: 80, alt: 30 }, margalida: { x: 50, y: 80, alt: 30 } }; });
+    expect(gent.some((e) => /«fornera» no és de cos sencer/.test(e))).toBe(true);
+    expect(gent.some((e) => /«margalida» no és a «pnj»/.test(e))).toBe(true);
+    const cara = ambCanvi('capitol-0/pnj.yaml', (d) => { delete sala(d, 'margalida').expressions.contrariat; });
+    expect(cara.some((e) => /«margalida» no té la cara «contrariat»/.test(e))).toBe(true);
+  });
+
   it('detecta una escena que el manifest no assigna a la sala', () => {
     const errs = ambCanvi('capitol-0/sales.yaml', (d) => { sala(d, 'port').escena = 'escena-mercat'; });
     expect(errs.some((e) => /no diu que «escena-mercat» s'usi per a «port»/.test(e))).toBe(true);

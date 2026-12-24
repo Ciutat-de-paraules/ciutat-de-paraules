@@ -303,3 +303,22 @@ button:disabled:hover{border-color:var(--dim);color:var(--ink)}
   .vers .esc{grid-column:2;min-height:0}
   .esc-peu button{flex:1 1 100%}
 }
+
+/* F4.3: escena amb la gent retallada a damunt. El quadre fa sempre 4:3; en franja, se'n veu la part de baix, on són les figures. */
+.quadre{position:absolute;inset:0}
+.por.escena .quadre{inset:auto 0 auto 0;top:50%;aspect-ratio:4/3;transform:translateY(-50%)}
+.por.escena.amb-gent .quadre{top:auto;bottom:0;transform:none}
+.figura{position:absolute;transform:translateX(-50%);min-width:44px;min-height:0;padding:0;border:0;background:none;box-shadow:none;display:flex;justify-content:center}
+.por .figura img{width:auto;height:100%;object-fit:contain;filter:sepia(.08) drop-shadow(0 1px 1px #0006)}
+.figura:hover img,.figura:focus-visible img{filter:drop-shadow(0 0 3px #fff3c4) drop-shadow(0 0 3px #fff3c4)}
+.figura:disabled{opacity:1}
+/* F4.3: el retrat de cos sencer es veu de cintura en amunt, damunt or */
+.por.cos{background:radial-gradient(circle at 45% 35%,#e9c874,#c99a3f)}
+.por.cos .quadre{container-type:size}
+.por.cos .quadre img{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:auto;height:max(240cqh,262cqw);max-width:none;object-fit:contain}
+/* El rètol no tapa la gent de l'escena ni, en franja, la cara del retrat. */
+.por.escena.amb-gent .nm{left:auto;right:8px;bottom:8px;transform:none}
+@media(max-width:900px){
+  .por.cos .quadre img{left:64%;height:290cqh}
+  .por.cos .nm{left:10px;bottom:10px;transform:none}
+}

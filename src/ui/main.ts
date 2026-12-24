@@ -5,6 +5,7 @@
    en clicar-ne una, l'ordre equivalent apareix escrita al foli. Escriure ho fa sempre el jugador (D09). */
 import './estil.css';
 import { carregaContingut, type Contingut, type ErrorContingut, type FitxersContingut } from '../contingut/carrega.ts';
+import type { Expressio } from '../contingut/esquemes.ts';
 import { validaReferencies } from '../contingut/validar.ts';
 import { analitzaVers, encaixa } from '../metrica/metrica.ts';
 import { GRUPS_ACCIO, Motor, romana, type ArbreTalents, type Vista } from '../motor/motor.ts';
@@ -24,7 +25,7 @@ type Tema = 'light' | 'dark' | 'auto';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const foli = $('foli'), out = $('out'), accionsFoli = $('accions'), definicio = $('definicio'), inp = $<HTMLInputElement>('cmd'), form = $<HTMLFormElement>('f');
-const pimg = $<HTMLImageElement>('pimg'), pnm = $('pnm'), pcap = $('pcap'), por = $('por'), dlg = $('mapdlg'), taldlg = $('taldlg');
+const pimg = $<HTMLImageElement>('pimg'), quadre = $('quadre'), pnm = $('pnm'), pcap = $('pcap'), por = $('por'), dlg = $('mapdlg'), taldlg = $('taldlg');
 
 const llegeix = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const escriuLocal = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sense desat */ } };
@@ -79,12 +80,15 @@ function comenca(C: Contingut): void {
   aplicaTema();
 
   // Imatges: escena de la sala o retall del mapa; retrat del personatge (imatge o miniatura amb caplletra).
-  const imatgeSala = (id: string) => (C.sales[id]?.escena ? `img/${C.sales[id].escena}.webp` : `img/retall-${id}.webp`);
-  let escena: string | null = null, retrat: { id: string; nom: string } | null = null;
+  const imatgeSala = (id: string) => {
+    const S = C.sales[id], nom = (motor.vista()?.nit && S?.escena_nit) || S?.escena;
+    return `img/${nom ?? `retall-${id}`}.webp`;
+  };
+  let escena: string | null = null, retrat: { id: string; nom: string; cara?: Expressio } | null = null;
 
   const motor = new Motor(C, {
     escena: (id) => { escena = id; pinta(); },
-    retrat: (id, nom) => { retrat = id && C.pnj[id] ? { id, nom: nom ?? C.pnj[id].nom } : null; pinta(); },
+    retrat: (id, nom, cara) => { retrat = id && C.pnj[id] ? { id, nom: nom ?? C.pnj[id].nom, cara } : null; pinta(); },
     obreMapa: () => obreMapa(),
     // L'arbre s'obre sol només en mode assistit; en mode d'ordres, «talents» només escriu al foli.
     obreTalents: () => { if (mode === 'assistit') obreArbre(); },
@@ -110,14 +114,35 @@ function comenca(C: Contingut): void {
     if (pimg.getAttribute('src') !== src) pimg.src = src;
   }
 
+  /** Gent de cos sencer dins l'escena, si és a la sala. Clicar-la escriu «parla amb…» (D08). */
+  function pintaFigures(id: string | null, v: Vista | null): void {
+    quadre.querySelectorAll('.figura').forEach((f) => f.remove());
+    por.classList.toggle('amb-gent', !!id && !!C.sales[id]?.figures);
+    if (!id || !v || v.sala !== id) return;
+    const ac = motor.accions();
+    for (const [pnj, F] of Object.entries(C.sales[id]?.figures ?? {})) {
+      if (!v.presents.includes(pnj)) continue;
+      const P = C.pnj[pnj], ordre = ac.find((a) => a.grup === 'parla' && a.etiqueta === P.nom)?.ordre;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'figura'; b.title = P.nom; b.setAttribute('aria-label', P.nom);
+      if (ordre) b.dataset.c = ordre; else b.disabled = true;
+      b.style.cssText = `left:${F.x}%;top:${F.y - F.alt}%;height:${F.alt}%`;
+      const img = document.createElement('img');
+      img.src = `img/${P.retrat}.webp`; img.alt = '';
+      b.appendChild(img); quadre.appendChild(b);
+    }
+  }
+
   function pinta(): void {
     const v = motor.vista();
-    por.classList.remove('miniatura');
+    por.classList.remove('miniatura', 'cos');
+    pintaFigures(retrat ? null : escena, v);
     pcap.textContent = '';
     if (retrat) {
       por.classList.remove('escena');
       pnm.textContent = retrat.nom;
-      const img = C.pnj[retrat.id].retrat;
+      const P = C.pnj[retrat.id], img = (retrat.cara && P.expressions?.[retrat.cara]) || P.retrat;
+      por.classList.toggle('cos', !!P.cos_sencer);
       if (img) { posaImatge(`img/${img}.webp`); pimg.alt = R('retrat_de', { nom: retrat.nom }); }
       else {
         // Sense retrat encara: miniatura amb la caplletra (els noms els posa l'HTML, D11).

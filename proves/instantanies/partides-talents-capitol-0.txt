@@ -211,7 +211,7 @@
   [lvl] ❧ S'obre la branca de talents del Vers.
   [gain] +130 de saber.
   [lvl] ❦ Has pujat a nivell III: Aprenent de lletra. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
-  (imatges: escena horts)
+  (imatges: escena horts, retrat margalida)
   = horts · dia 21 · minut 674 · saber 415 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [] · missions [q1:2 q2:2 q3:2]
 › n
   [room] Camí de La RealUn camí entre parets seques i garrovers. A un encreuament hi ha una creu de terme de pedra amb sants esculpits.Pots examinar: creu.Sortides: sud (Horts i possessions) · nord (Monestir de La Real)

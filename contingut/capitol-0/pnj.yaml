@@ -191,7 +191,11 @@
 
 - id: francina
   nom: N'Aina
-  retrat: retrat-aina-neutre
+  retrat: retrat-aina-cos
+  cos_sencer: true
+  expressions:
+    content: retrat-aina-cos-content
+    contrariat: retrat-aina-cos-contrariat
   alies:
     - aina
     - sastressa
@@ -361,7 +365,11 @@
 
 - id: margalida
   nom: Na Margalida
-  retrat: retrat-margalida-neutre
+  retrat: retrat-margalida-cos
+  cos_sencer: true
+  expressions:
+    content: retrat-margalida-cos-content
+    contrariat: retrat-margalida-cos-contrariat
   alies:
     - margalida
     - pagesa
