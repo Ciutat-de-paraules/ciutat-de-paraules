@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { analitzaVers, encaixa, nuclis, rimen, sillabes, treuAccents } from '../src/metrica/metrica.ts';
+import { coherenciaVers } from '../src/metrica/valoracio.ts';
+import { contingut } from './suport/partida.ts';
 
 interface Poema { poema: string; font?: string; control?: boolean; versos: { vers: string; sillabes: number }[]; rimes?: { versos: [number, number]; tipus: string }[] }
 const corpus: Poema[] = parse(readFileSync(new URL('./corpus-versos.yaml', import.meta.url), 'utf8'));
@@ -174,5 +176,12 @@ describe('mètrica: peces', () => {
   });
   it('un vers buit no fa res', () => {
     expect(analitzaVers('  ... ').max).toBe(0);
+  });
+});
+
+describe('vers: paraules de debò', () => {
+  it('cap poema del corpus no queda penalitzat per repetició ni algaravia', () => {
+    const K = contingut().regles.vers!;
+    expect(corpus.filter((p) => coherenciaVers(p.versos.map((v) => v.vers), K).factor < 1).map((p) => p.poema)).toEqual([]);
   });
 });

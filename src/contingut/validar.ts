@@ -50,9 +50,12 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       s.missions_completes?.forEach((m) => existeix(C.missions, m, fitxer, on, 'missió'));
     }
   };
+  /** Paraules del quadern que el joc ensenya en algun lloc. */
+  const ensenyades = new Set<string | undefined>();
   const efectes = (efs: Efecte[] | undefined, fitxer: string, on: string) => {
     (efs ?? []).forEach((e, i) => {
       const o = `${on} → efecte ${i + 1}`;
+      ensenyades.add(e.apren);
       existeix(C.objectes, e.dona, fitxer, o, 'objecte');
       existeix(C.objectes, e.treu, fitxer, o, 'objecte');
       existeix(C.missions, e.inicia, fitxer, o, 'missió');
@@ -85,7 +88,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     if (S.porta_muralla && !(S.porta_muralla in S.sortides)) err(f, on, `porta_muralla «${S.porta_muralla}» no és cap sortida`);
     S.pnj?.forEach((p) => existeix(C.pnj, p, f, on + ' → pnj', 'personatge'));
     for (const [k, D] of Object.entries(S.detalls ?? {})) {
-      existeix(C.vocabulari, D.paraula, f, `${on} → detalls.${k}`, 'paraula');
+      existeix(C.vocabulari, D.paraula, f, `${on} → detalls.${k}`, 'paraula'); ensenyades.add(D.paraula);
       text(D.text, f, `${on} → detalls.${k}`);
       natura(D, f, `${on} → detalls.${k}`);
     }
@@ -136,7 +139,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       if ('altrament' in r) { r.altrament.forEach((t) => text(t, f, o)); if (i !== P.dialeg!.length - 1) err(f, o, '«altrament» ha de ser la darrera regla'); return; }
       condicio(r.si, f, o); efectes(r.fa, f, o); text(r.diu, f, o);
     });
-    for (const [k, T] of Object.entries(P.temes ?? {})) { existeix(C.vocabulari, T.paraula, f, `${on} → temes.${k}`, 'paraula'); text(T.text, f, `${on} → temes.${k}`); natura(T, f, `${on} → temes.${k}`); }
+    for (const [k, T] of Object.entries(P.temes ?? {})) { existeix(C.vocabulari, T.paraula, f, `${on} → temes.${k}`, 'paraula'); ensenyades.add(T.paraula); text(T.text, f, `${on} → temes.${k}`); natura(T, f, `${on} → temes.${k}`); }
     for (const [o, efs] of Object.entries(P.rep ?? {})) { existeix(C.objectes, o, f, `${on} → rep`, 'objecte'); efectes(efs, f, `${on} → rep.${o}`); }
   }
 
@@ -156,9 +159,10 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
       }
       if (G && M.escriptura.sense_deixar && G.tipus !== 'vers') err(f, on + ' → escriptura.sense_deixar', 'només per a gèneres de vers');
       if (G && M.escriptura.paper_del_client && G.oral) avis(f, on + ' → escriptura.paper_del_client', 'el gènere és oral: no gasta paper');
+      existeix(C.objectes, M.escriptura.si_no_te, f, on + ' → escriptura.si_no_te', 'objecte');
       efectes(M.escriptura.exit, f, on + ' → escriptura.exit'); efectes(M.escriptura.fracas, f, on + ' → escriptura.fracas');
     }
-    if (M.copia) { existeix(C.sales, M.copia.sala, f, on + ' → copia', 'sala'); efectes(M.copia.exit, f, on + ' → copia.exit'); efectes(M.copia.fracas, f, on + ' → copia.fracas'); }
+    if (M.copia) { existeix(C.sales, M.copia.sala, f, on + ' → copia', 'sala'); efectes(M.copia.exit, f, on + ' → copia.exit'); efectes(M.copia.fracas, f, on + ' → copia.fracas'); efectes(M.copia.repeticio?.exit, f, on + ' → copia.repeticio'); text(M.copia.repeticio?.feta_avui, f, on + ' → copia.repeticio'); }
     if (M.endevinalla) { existeix(C.sales, M.endevinalla.sala, f, on + ' → endevinalla', 'sala'); efectes(M.endevinalla.encert, f, on + ' → endevinalla'); efectes(M.endevinalla.error, f, on + ' → endevinalla'); }
     if (M.inici_automatic) { condicio(M.inici_automatic.si, f, on + ' → inici_automatic'); efectes(M.inici_automatic.fa, f, on + ' → inici_automatic'); }
   }
@@ -198,7 +202,10 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
     for (const s of Object.keys(O.estadistiques)) existeix(C.regles.estadistiques, s, cap('origens.yaml'), O.id, 'estadística');
     text(O.etiqueta, cap('origens.yaml'), O.id);
   }
-  for (const P of Object.values(C.vocabulari)) natura(P, cap('vocabulari.yaml'), P.id);
+  for (const P of Object.values(C.vocabulari)) {
+    natura(P, cap('vocabulari.yaml'), P.id);
+    if (!ensenyades.has(P.id)) avis(cap('vocabulari.yaml'), P.id, 'no es pot aprendre enlloc: cap conversa, detall ni efecte no la dona');
+  }
   for (const O of Object.values(C.objectes)) natura(O, cap('objectes.yaml'), O.id);
 
   // ---------- capítol ----------
@@ -207,6 +214,7 @@ export function validaReferencies(C: Contingut, manifest?: EntradaManifest[]): E
   existeix(C.sales, K.sala_descans, fk, 'sala_descans', 'sala');
   K.eines_escriptura.forEach((o) => existeix(C.objectes, o, fk, 'eines_escriptura', 'objecte'));
   condicio(K.lletra, fk, 'lletra');
+  existeix(C.missions, K.limit_dia?.fins_missio, fk, 'limit_dia', 'missió');
   for (const s of Object.keys(C.regles.estadistiques)) if (!(s in K.estadistiques)) err(fk, 'estadistiques', `falta «${s}»`);
   for (const [k, t] of [['intro', K.intro], ['benvinguda', K.benvinguda], ['pista_inicial', K.pista_inicial]] as const) text(t, fk, k);
 

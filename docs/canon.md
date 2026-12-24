@@ -10,7 +10,8 @@ Font única de veritat sobre el món del joc. Si el codi, el contingut o un altr
 | Inici de la partida | dia XXI de desembre de MCCCCXCVIII (21-12-1498), hora Prima |
 | Final del pròleg | matines de Nadal, nit del 24 al 25 de desembre, a La Seu (Cant de la Sibil·la) |
 | Protagonista | infant d'11 anys, al·lot o al·lota, d'una família humil de la parròquia de Sant Miquel |
-| Orígens possibles | paraires (llana), mariners del moll, hortolans del raval |
+| Orígens possibles | paraires (llana), mariners, hortolans; Ca vostra és sempre a la parròquia de Sant Miquel |
+| Calendari | la data no passa del dia XXIII fins que comença la nit de Nadal (q6); després, els mesos i l'any corren. El canvi d'any per Nadal (estil de la Nativitat) és per VERIFICAR (`contingut/comu/regles.yaml`) |
 | Moneda | lliura = 20 sous = 240 diners. Al pròleg només es fan servir diners |
 | Hores | canòniques: Matines 0 h, Laudes 3 h, Prima 6 h, Tèrcia 9 h, Sexta 12 h, Nona 15 h, Vespres 18 h, Completes 21 h |
 | Portes de la muralla | tancades de Completes a Prima: de nit no es pot entrar ni sortir |
@@ -127,8 +128,8 @@ Estadístiques: `mem` (Memòria), `eng` (Enginy), `oid` (Oïda), `mir` (Mirada),
 | id | Origen | Bonificació |
 |---|---|---|
 | `paraires` | Fill/a de paraires | +2 oid, +1 mir |
-| `mariners` | Fill/a de mariners del moll | +2 cor, +1 mem |
-| `hortolans` | Fill/a d'hortolans del raval | +2 mir, +1 mem |
+| `mariners` | Fill/a de mariners | +2 cor, +1 mem |
+| `hortolans` | Fill/a d'hortolans | +2 mir, +1 mem |
 
 Llindars de nivell (saber acumulat): 0, 150, 350, 600, 900, 1300, 1800, 2400, 3100, 4000.
 

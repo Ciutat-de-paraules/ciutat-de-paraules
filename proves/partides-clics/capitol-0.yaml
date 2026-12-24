@@ -33,19 +33,19 @@ passos:
   - clic: parla margalida
   - clic: pregunta margalida sobre glosa
   - clic: escriu glosa
-  - text: Ja veig que tens bona oïda
-  - text: i lligues bé sa cançó;
-  - text: torna quan vulguis, infant,
-  - text: que glosarem tu i jo.
+  - text: Jo no sé glosar com tu
+  - text: però tenc ganes de riure,
+  - text: i si tu m'ensenyes bé
+  - text: faré gloses per a viure.
   # qj · Una glosa per a la farga
   - clic: vés a carrer de la farga
   - clic: parla miquel
   - clic: menja coca
   - clic: escriu glosa
-  - text: Ja veig que tens bona oïda
-  - text: i lligues bé sa cançó;
-  - text: el ferro bat el ferrer,
-  - text: que glosarem tu i jo.
+  - text: Dins la farga crema el foc
+  - text: i el martell pica ben fort;
+  - text: en Miquel no para gens
+  - text: fins que el ferro és a bon port.
   # Nivell III
   - clic: aprèn ron2
   # qt · L'endevinalla d'en Guillem

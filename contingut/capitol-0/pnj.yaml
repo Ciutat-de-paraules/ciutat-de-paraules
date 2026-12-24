@@ -49,6 +49,11 @@
         estat: 0
       diu: «Si vols aprendre de lletra de veres, ses monges de Santa Clara ensenyen infants per sa
         reixa des locutori. És devora La Seu, cap a llevant.»
+    # PROPOSTA (F4.1): mentre q4 és en curs.
+    - si:
+        missio: q4
+        estat: 1
+      diu: «Sor Caterina t'espera a sa reixa. A poc a poc i bona lletra, que diuen.»
     - si:
         missio: q5
         estat_menor: 2
@@ -197,6 +202,8 @@
     - si:
         missio: q1
         estat: 1
+      fa:
+        - apren: allot
       diu: «Ai, {g:al·lot|al·lota}, que me duus sa llana? Dona-me-la, dona.» ([[dona fardell a aina]])
     # PROPOSTA (F3b): encàrrec d'escrivà (talent can4).
     - si:
@@ -440,11 +447,12 @@
       diu: "«Vols aprendre de lletra? Aquí només entren novicis. Ves a Santa Clara, a Ciutat: Sor
         Caterina ensenya infants per la reixa del locutori, i té més paciència que jo.»"
     - altrament:
-        - «Mestre Ramon escrivia en la llengua del poble perquè tothom l'entengués. No ho
-          oblidis.»
+        # PROPOSTA (F4.1): abans deia la mateixa frase que Sor Caterina.
+        - "«Copiar no és repetir: cada lletra et demana que hi tornis a pensar.»"
         - «A Miramar, fa uns anys, hi van fer llibres amb lletres de plom. Llibres sense mans.
           No sé si me n'he d'alegrar.»
-        - "«Ja saps de lletra? Doncs ara aprèn a callar quan escrius: es pensament necessita
+        # PROPOSTA (F4.1): «el pensament» (els clergues cultes no salen).
+        - "«Ja saps de lletra? Doncs ara aprèn a callar quan escrius: el pensament necessita
           silenci.»"
   temes:
     llull:
@@ -525,6 +533,26 @@
     somriure de desafiament."
   natura: versemblant
   dialeg:
+    # PROPOSTA (F4.1): primera frase, quan el jugador ja sap de lletra. La resta és com la de la regla següent.
+    - si:
+        - missio: qt
+          estat: 0
+        - missio: q4
+          estat: 2
+      fa:
+        - inicia: qt
+        - apren: endevinalla
+      diu:
+        - "«Diuen que ja copies lletres a Santa Clara. A veure si també saps pensar. Endevina això, llavors:"
+        - vers: >-
+            Som blanca i som negra,
+
+            parl i no tenc boca;
+
+            qui no me sap llegir
+
+            de jo no en treu cosa.
+        - Què som?» ([[respon ...|respon <paraula>]])
     - si:
         missio: qt
         estat: 0
@@ -583,7 +611,9 @@
         minim: 6
       diu: «Bon dia tengueu. Sí, aquí hi viu es lloctinent general. Avui ha rebut un correu del rei,
         diuen.»
-    - diu: «Fora d'aquí, {g:al·lot|al·lota}. Això és casa del rei.» (Potser amb més Cortesia et
+    - fa:
+        - apren: allot
+      diu: «Fora d'aquí, {g:al·lot|al·lota}. Això és casa del rei.» (Potser amb més Cortesia et
         parlaria d'una altra manera.)
 
 - id: guaita
@@ -622,8 +652,9 @@
     - diu: «Silenci, infant, que és casa de Déu. Torna per matines de Nadal.»
   temes:
     sibil·la:
-      text: «Es Cant de la Sibil·la el cantam a matines de Nadal des de fa segles. Profetitza sa fi
-        del món i s'arribada del Senyor.»
+      # PROPOSTA (F4.1): article literari (els clergues cultes no salen).
+      text: «El Cant de la Sibil·la el cantam a matines de Nadal des de fa segles. Profetitza la fi
+        del món i l'arribada del Senyor.»
       paraula: sibilla
       natura: historica
       # VERIFICAR: citació del Cant de la Sibil·la (grafia adaptada) contra una edició crítica.

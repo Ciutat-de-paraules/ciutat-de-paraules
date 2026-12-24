@@ -137,7 +137,9 @@ export const Sala = z.strictObject({
   escena: z.string().optional(),
   mapa: z.tuple([z.number(), z.number()]).optional(),
   destacada: z.boolean().optional(),
-  interior_de: Id.optional()
+  interior_de: Id.optional(),
+  /** Lloc sota sostre: de nit no s'hi parla dels carrers. */
+  interior: z.boolean().optional()
 });
 
 export const ReglaDialeg = z.union([
@@ -169,6 +171,8 @@ export const Missio = z.strictObject({
     mestre: Id.optional(),
     /** Qui encarrega l'obra hi posa el paper: un gènere escrit no en gasta. */
     paper_del_client: z.boolean().optional(),
+    /** Amb aquest objecte a les mans, la missió no vol una altra obra (la carta ja és feta i s'ha de lliurar). */
+    si_no_te: Id.optional(),
     /** Aquests versos han de rimar amb aquest vers donat (desafiament de gloses). */
     rima_obligada: z.strictObject({ versos: z.array(z.number().int().min(1)).min(1), amb: Text }).optional(),
     /** Si el jugador deixa un vers coix, l'obra no compta per a la missió. */
@@ -178,7 +182,9 @@ export const Missio = z.strictObject({
   copia: z.strictObject({
     sala: Id, text: Text,
     exigencia: z.strictObject({ base: z.number(), per_mirada: z.number(), mirada_ref: z.number(), minima: z.number() }),
-    exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1)
+    exit: z.array(Efecte).min(1), fracas: z.array(Efecte).min(1),
+    /** Acabada la missió, es pot tornar a copiar un cop al dia, amb aquests efectes. */
+    repeticio: z.strictObject({ exit: z.array(Efecte).min(1), feta_avui: TextRic }).optional()
   }).optional(),
   endevinalla: z.strictObject({
     sala: Id, respostes: z.array(z.string().min(1)).min(1),
@@ -243,6 +249,10 @@ export const Criteri = z.strictObject({
 
 export const Genere = z.strictObject({
   id: Id, nom: Text,
+  /** El nom amb article: «un goig», «el goig», «del goig». */
+  formes: z.strictObject({ un: Text, el: Text, del: Text }),
+  /** Altres maneres d'anomenar-lo en una ordre (plurals). */
+  alies: z.array(z.string().min(1)).optional(),
   tipus: z.enum(['vers', 'prosa']),
   oral: z.boolean(),
   estadistica: Id.optional(),
@@ -273,6 +283,8 @@ export const Capitol = z.strictObject({
   sala_inicial: Id, sala_descans: Id,
   dia: z.number().int(), minut: z.number().int(), diners: z.number().int(), anim: z.number().int(),
   estadistiques: z.record(Id, z.number().int()),
+  /** La data no passa d'aquest dia fins que comença la missió que té data fixa. */
+  limit_dia: z.strictObject({ dia: z.number().int().min(1), fins_missio: Id }).optional(),
   lletra: Condicio,
   eines_escriptura: z.array(Id),
   intro: TextRic,
@@ -286,6 +298,21 @@ export const Regles = z.strictObject({
   hores: z.array(z.strictObject({ minut: z.number().int(), nom: Text, campana: Text })).min(1),
   nit: z.strictObject({ des_de: z.number().int(), fins_a: z.number().int() }),
   graus: z.array(z.strictObject({ fins_a: z.number(), nom: Text })).min(1),
+  calendari: z.strictObject({
+    /** Mes (1 = el primer de «mesos») i any (el primer d'«anys») del dia 1 de la partida. */
+    mes_inicial: z.number().int().min(1),
+    /** «de»: el mes amb la preposició ja elidida («d'abril»). */
+    mesos: z.array(z.strictObject({ de: Text, dies: z.number().int().min(28).max(31) })).length(12),
+    any_comenca: z.strictObject({ mes: z.number().int().min(1).max(12), dia: z.number().int().min(1).max(31) }),
+    anys: z.array(Text).min(1)
+  }),
+  /** Llindars contra els versos sense paraules de debò (src/metrica/valoracio.ts). */
+  vers: z.strictObject({
+    diversitat_minima: z.number().min(0).max(1),
+    algaravia_maxima: z.number().min(0).max(1),
+    factor_minim: z.number().min(0).max(1),
+    penalitzacions: z.strictObject({ repeticio: z.number(), algaravia: z.number() })
+  }).optional(),
   /** Llindars de la valoració de prosa contra els textos fets per enganyar (src/metrica/valoracio.ts). */
   prosa: z.strictObject({
     mots_funcionals: z.array(z.string().min(1)).min(10),
@@ -312,6 +339,8 @@ export const Ordres = z.strictObject({
   pregunta_preposicions: z.array(z.string().min(1)),
   dona_preposicio: z.string().min(1),
   llegeix_obra: z.string().min(1),
+  /** Paraula que confirma una ordre que no es pot desfer («reinicia sí»). */
+  confirma: z.string().min(1),
   /** Prefix (plegat) que cancel·la una composició o una còpia. */
   cancel_prefix: z.string().min(1),
   fi_prosa: z.string().min(1),

@@ -1,5 +1,5 @@
 /* Valoració d'obres: funcions pures, sense text de joc. El motor en fa l'informe amb els textos de contingut/.
-   El motor rep un Valorador; per defecte és aquest. La prova diferencial hi posa el del prototip. */
+   El motor rep un Valorador; per defecte és aquest. proves/prosa.test.ts hi compara el del prototip. */
 import { analitzaVers, encaixa, rimen, treuAccents, type AnalisiVers } from './metrica.ts';
 
 /** Plega un text per comparar-lo: minúscules, sense accents ni puntuació. */
@@ -98,6 +98,26 @@ export function coherencia(text: string, R: ReglesProsa): { factor: number; moti
   let factor = 1;
   for (const m of motius) factor *= R.penalitzacions[m];
   return { factor: Math.max(R.factor_minim, factor), motius, paraules: utils };
+}
+
+/** Llindars contra els versos sense paraules de debò (contingut/comu/regles.yaml, «vers»). */
+export interface ReglesVers {
+  /** Mots diferents / mots, comptant tota l'obra. */
+  diversitat_minima: number;
+  algaravia_maxima: number;
+  factor_minim: number;
+  penalitzacions: { repeticio: number; algaravia: number };
+}
+
+/** Com «coherencia», per a vers. Els versos són curts i poden repetir-se sencers (tornades): només es mira
+    si tota l'obra es fa amb quatre mots, o amb mots que no ho són. No diu res del sentit. */
+export function coherenciaVers(linies: string[], R: ReglesVers): { factor: number; motius: ('repeticio' | 'algaravia')[] } {
+  const mots = linies.flatMap((l) => plega(l).split(/[ ']/)).filter(Boolean);
+  const motius: ('repeticio' | 'algaravia')[] = [];
+  if (mots.length && new Set(mots).size / mots.length < R.diversitat_minima) motius.push('repeticio');
+  // Un mot d'una sola consonant és una forma elidida («d'», «n'»), no algaravia.
+  if (mots.filter((w) => w.length > 1 && esAlgaravia(w)).length / Math.max(1, mots.length) > R.algaravia_maxima) motius.push('algaravia');
+  return { factor: Math.max(R.factor_minim, motius.reduce((f, m) => f * R.penalitzacions[m], 1)), motius };
 }
 
 function valoraProsa(text: string, criteris: CriteriProsa[], aplica: (i: number) => boolean, R?: ReglesProsa): ResultatProsa {

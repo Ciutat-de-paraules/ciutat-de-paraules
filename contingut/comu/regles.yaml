@@ -20,6 +20,28 @@ estadistiques:
   mir: { nom: Mirada, descripcio: "observar detalls i descriure" }
   cor: { nom: Cortesia, descripcio: "tracte amb estaments i oficis" }
 
+# Calendari. El dia 1 de la partida és el primer dia del mes inicial del primer any.
+calendari:
+  mes_inicial: 12
+  mesos:
+    - { de: de gener, dies: 31 }
+    - { de: de febrer, dies: 28 }
+    - { de: de març, dies: 31 }
+    - { de: d'abril, dies: 30 }
+    - { de: de maig, dies: 31 }
+    - { de: de juny, dies: 30 }
+    - { de: de juliol, dies: 31 }
+    - { de: d'agost, dies: 31 }
+    - { de: de setembre, dies: 30 }
+    - { de: d'octubre, dies: 31 }
+    - { de: de novembre, dies: 30 }
+    - { de: de desembre, dies: 31 }
+  # VERIFICAR: amb l'estil de la Nativitat, l'any canviava el 25 de desembre. Si l'autor ho confirma per a la
+  # Mallorca de 1498 (Alomar, «L'expressió de la data en català a Mallorca al llarg de la història», Revista de
+  # Llengua i Dret 52, vist només en extracte), aquí hi ha d'anar { mes: 12, dia: 25 } i res més.
+  any_comenca: { mes: 1, dia: 1 }
+  anys: [MCCCCXCVIII, MCCCCXCIX]
+
 # Hores canòniques (minut des de mitjanit en què comencen) i el toc de campanes.
 hores:
   - { minut: 0, nom: Matines, campana: "Mitjanit. Només se sent la mar." }
@@ -41,6 +63,14 @@ graus:
   - { fins_a: 75, nom: Correcte }
   - { fins_a: 90, nom: Bo }
   - { fins_a: 101, nom: Excel·lent }
+
+# Valoració de vers: llindars contra els versos fets només per comptar síl·labes («la la la la la la la»).
+# PROPOSTA (F4.1): valors calibrats amb proves/corpus-versos.yaml. No mesuren el sentit, i no ho han de fer creure.
+vers:
+  diversitat_minima: 0.4        # mots diferents / mots de tota l'obra
+  algaravia_maxima: 0.15        # proporció de «mots» sense vocal, amb tres lletres iguals o massa llargs
+  factor_minim: 0.25
+  penalitzacions: { repeticio: 0.4, algaravia: 0.4 }
 
 # Valoració de prosa: llindars contra els textos fets per enganyar amb paraules clau (src/metrica/valoracio.ts).
 # PROPOSTA (F3): valors calibrats amb proves/corpus-prosa.yaml.

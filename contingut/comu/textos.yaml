@@ -15,14 +15,16 @@ agafa: Aquí no hi ha res que puguis agafar. (Les coses importants te les donara
 ningu_aixi: No hi ha ningú així aquí.
 
 # --- Data i temps ---
-data: dia {dia} de desembre de MCCCCXCVIII
-data_curta: dia {dia} de desembre
+# {de_mes} ja duu la preposició elidida; mesos i anys són a regles.yaml («calendari»).
+data: dia {dia} {de_mes} de {any}
+data_curta: dia {dia} {de_mes}
 campana: ✠ {text}
 espera: Esperes una hora. Són les {rellotge} ({hora}).
 hora: Són les {rellotge} ({hora}), {data}.
 
 # --- Sales i moviment ---
-nit_carrers: És de nit; els carrers s'il·luminen amb llànties d'oli.
+# PROPOSTA (F4.1): només a l'aire lliure (les sales amb «interior: true» no el mostren).
+nit_carrers: És de nit. Els carrers són foscos, i qui hi passa du el seu llum.
 sala_pnj: "Hi ha: {llista}."
 sala_detalls: "Pots examinar: {llista}."
 sala_sortides: "Sortides: {llista}"
@@ -41,6 +43,10 @@ manca_mirada: "Ho mires, però no hi veus res que et cridi l'atenció. ~(Amb mé
 
 # --- Personatges ---
 pnj_silenci: «...»
+# PROPOSTA (F4.1)
+parla_amb_qui: "Amb qui? {llista}."
+# PROPOSTA (F4.1)
+parla_ningu: Aquí no hi ha ningú amb qui parlar.
 temes_pista: "Pots preguntar-li sobre: {temes}."
 pregunta_a_qui: A qui? «pregunta <persona> sobre <tema>».
 no_en_se_res: "{pnj}: «D'això no en sé res.»"
@@ -120,22 +126,25 @@ diari: "**Diari**\n{llista}"
 diari_activa: "• **{nom}**: {objectiu}"
 diari_feta: "✓ **{nom}**"
 diari_buit: Res encara. Parla amb [[parla mare|sa mare]].
-obra_item: "[[llegeix {n}|{n}. {genere}]] — {qualitat}/100 ({grau}), {dia} de desembre"
+obra_item: "[[llegeix {n}|{n}. {genere}]] — {qualitat}/100 ({grau}), {xifra} {de_mes}"
 obres_cap: Encara no has escrit res.
 obra_inexistent: No existeix aquesta obra.
 
 # --- Escriptura ---
 genere_quin: "Quin gènere? Ara pots escriure: {generes}."
-genere_sense_talent: Encara no domines la {genere}. Necessites el talent «{talent}».
+# {un_genere}, {el_genere} i {del_genere}: camp «formes» de generes.yaml.
+genere_sense_talent: Encara no domines {el_genere}. Necessites el talent «{talent}».
 sense_lletra: Encara no saps de lletra. Abans has d'aprendre a escriure (potser al convent de Santa Clara).
 sense_eines: Necessites ploma i tinter.
 sense_paper: No tens paper. En Sureda en ven a La Llotja.
 massa_cansat: Estàs massa {g:cansat|cansada} per compondre (Ànim {anim}/{max}). Menja o dorm.
-compons: "**Compons una {genere}.** {norma}"
+compons: "**Compons {un_genere}.** {norma}"
 vers_instruccions: Escriu un vers per línia. {n} versos. ([[cancel·la]] per deixar-ho)
 prosa_instruccions: Escriu el text (pots fer-ho en una o diverses línies). Escriu [[fi]] quan acabis, o [[cancel·la]].
 composicio_cancel: Deixes la composició per a un altre moment.
 no_has_escrit: No has escrit res.
+# PROPOSTA (F4.1)
+obra_repetida: Aquesta obra ja la tenies escrita. Escriure-la dues vegades no t'ensenya res de nou.
 escriptura_insuficient: Encara no és prou bona per donar-te saber, però escriure sempre ensenya.
 vers_ok: "✓ v.{n}: {sillabes} síl·labes · final «-{rima}»"
 vers_ko: "✗ v.{n}: {sillabes} síl·labes (en volies {objectiu}) · final «-{rima}»"
@@ -158,8 +167,8 @@ vers_deixat_missio: "✗ Has deixat un vers coix: en un desafiament, no val."
 rima_sobra: "✗ v.{a}–v.{b}: rimen, i aquí no han de rimar"
 # PROPOSTA (F3b)
 sense_rima_ok: ✓ Cap vers no rima amb el següent
-# PROPOSTA (F3b): talent «Cronista». Ara només s'aplica a la crònica (gènere femení).
-cita_final: "Al llibre del capítol hi queda escrita la teva {genere}:"
+# PROPOSTA (F3b; F4.1 en treu la concordança fixa): talent «Cronista».
+cita_final: "Al llibre del capítol hi queda {un_genere} de la teva mà:"
 # PROPOSTA (F3b): ordre «conta» (talent «Rondalla que corre»).
 conta_sense_talent: Encara no tens cap talent per tornar a contar les teves obres.
 # PROPOSTA (F3b)
@@ -215,7 +224,7 @@ coherencia_algaravia: "✗ Hi ha paraules que no existeixen"
 coherencia_sense_frases: "≈ Costa de llegir: hi falten punts o comes que separin les frases"
 # PROPOSTA
 valoracio_coherencia: "Coherència ×{factor}"
-valoracio_titol: "**Valoració de la {genere}**"
+valoracio_titol: "**Valoració {del_genere}**"
 valoracio_paraules: "❧ Paraules del quadern: {paraules} (+{punts})"
 valoracio_estadistica: "{estadistica} ×{factor}"
 valoracio_talents: " · talents ×{factor}"
@@ -242,6 +251,8 @@ tria_origen: Tria 1, 2 o 3.
 desat: Partida desada en aquest navegador.
 carregada: Partida carregada.
 sense_desat: No hi ha cap partida desada.
+# PROPOSTA (F4.1)
+reinicia_avis: "Vols començar una partida nova? Es perdrà la que tens desada. Si n'estàs {g:segur|segura}, escriu {ordre}."
 
 # --- Ajuda ---
 ajuda: "**Comandaments**\n\

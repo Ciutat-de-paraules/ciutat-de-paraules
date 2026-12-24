@@ -133,7 +133,7 @@ const PROVES: Record<string, () => void> = {
     expect(j.diu('conta 1')).toContain('t\'escolta fins al final');
     expect(j.S.saber - abans).toBe(18);
     expect(j.diu('conta 1 a tomeu')).toContain('ja te n\'ha escoltada una avui');
-    j.S.dia++;
+    j.S.dia++; j.S.jornada!++;
     expect(j.diu('conta 1 a tomeu')).toContain('ja la coneix');
     expect(j.m.accions().some((a) => a.ordre.startsWith('conta'))).toBe(false);
     // Amb «Veu del poble» (ron3), també compta el multiplicador de saber de les rondalles.
@@ -208,7 +208,7 @@ const PROVES: Record<string, () => void> = {
     };
     const amb = final(['can5']);
     expect(amb).toContain('FI DEL PRÒLEG');
-    expect(amb).toContain('Al llibre del capítol hi queda escrita la teva crònica:');
+    expect(amb).toContain('Al llibre del capítol hi queda una crònica de la teva mà:');
     expect(amb).toContain('La millor crònica de Ciutat.');
     expect(amb).not.toContain('Primera crònica');
     expect(final([])).not.toContain('Al llibre del capítol');

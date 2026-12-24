@@ -4,8 +4,8 @@
 › al·lota
   [sys] D'on ve la teva família?
     1. Filla de paraires (+2 Oïda, +1 Mirada)
-    2. Filla de mariners del moll (+2 Cortesia, +1 Memòria)
-    3. Filla d'hortolans del raval (+2 Mirada, +1 Memòria)
+    2. Filla de mariners (+2 Cortesia, +1 Memòria)
+    3. Filla d'hortolans (+2 Mirada, +1 Memòria)
 › 1
   [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
     
@@ -105,15 +105,15 @@
   [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
   [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)
   (imatges: escena escriptori)
-› Ja veig que tens bona oïda
-› i lligues bé sa cançó;
-› torna quan vulguis, infant,
-› que glosarem tu i jo.
+› Jo no sé glosar com tu
+› però tenc ganes de riure,
+› i si tu m'ensenyes bé
+› faré gloses per a viure.
   [report] Valoració de la glosa
-    ✓ v.1: 7 síl·labes · final «-ida»
-    ✓ v.2: 7 síl·labes · final «-o»
-    ✓ v.3: 7 síl·labes · final «-ant»
-    ✓ v.4: 7 síl·labes · final «-o»
+    ✓ v.1: 7 síl·labes · final «-u»
+    ✓ v.2: 7 síl·labes · final «-iure»
+    ✓ v.3: 7 síl·labes · final «-e»
+    ✓ v.4: 7 síl·labes · final «-iure»
     ✓ rima v.2–v.4: consonant
     ❧ Paraules del quadern: glosa (+5)
     Oïda ×1.04
@@ -145,17 +145,16 @@
   [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
   [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)
   (imatges: escena escriptori)
-› Ja veig que tens bona oïda
-› i lligues bé sa cançó;
-› el ferro bat el ferrer,
-› que glosarem tu i jo.
+› Dins la farga crema el foc
+› i el martell pica ben fort;
+› en Miquel no para gens
+› fins que el ferro és a bon port.
   [report] Valoració de la glosa
-    ✓ v.1: 7 síl·labes · final «-ida»
-    ✓ v.2: 7 síl·labes · final «-o»
-    ✓ v.3: 7 síl·labes · final «-er»
-    ✓ v.4: 7 síl·labes · final «-o»
+    ✓ v.1: 7 síl·labes · final «-oc»
+    ✓ v.2: 7 síl·labes · final «-ort»
+    ✓ v.3: 7 síl·labes · final «-ens»
+    ✓ v.4: 7 síl·labes · final «-ort»
     ✓ rima v.2–v.4: consonant
-    ❧ Paraules del quadern: glosa (+5)
     Oïda ×1.04
     Qualitat: 100/100 — Excel·lent
   [npc] En Miquel: «Ha! Aquesta la cantaré a sa Festa! Té, un diner, que no tenc res més.»
@@ -254,15 +253,15 @@
   [npc] Madò Joana agafa la carta amb les dues mans, com si fos pa beneit. No la sap llegir, però te la fa llegir dues vegades en veu alta, i plora una mica. «Déu t'ho pac. Ara te'n diré una que no se pot escriure: sa de sa Sibil·la. Sa nit de Nadal, ves a La Seu.»
   [gain] ❧ Paraula nova al teu quadern: Sibil·la — Cant de les matines de Nadal sobre els senyals del Judici, posat en boca de la sibil·la Eritrea.
   [quest] ¶ Missió completada: Carta per a la mar.
+  [gain] +120 de saber.
   [npc] Han passat uns dies. Sa mare t'avisa: «Aquest vespre és sa nit de Nadal. Anirem a matines a La Seu; diuen que enguany canta la Sibil·la un infant de veu d'àngel.»
   [hint] (Ets a ca vostra. La Seu és al sud: farga, mercat i La Seu.)
   [quest] ¶ Missió nova: La nit de la Sibil·la. Ves a La Seu i entra-hi: és la nit de Nadal.
-  [gain] +120 de saber.
-  (imatges: retrat joana)
+  (imatges: retrat joana, retrat null, escena ca_nostra)
   = ca_nostra · dia 24 · minut 1290 · saber 798 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:1]
 › vés a la seu
   [sys] Camines: Carrer de la Farga → Plaça del Mercat → Davant La Seu.
-  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit; els carrers s'il·luminen amb llànties d'oli.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit. Els carrers són foscos, i qui hi passa du el seu llum.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
   (imatges: retrat null, retrat null, retrat null, escena seu)
   = seu · dia 24 · minut 1320 · saber 798 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:1]
 › entra
@@ -277,7 +276,7 @@
     Has fet 4 obres. Ets Escrivana, nivell V.
     Capítol I (en disseny): L'Estudi General — la Festa de l'Estendard, el lul·lisme i la primera crònica.
     Pots continuar explorant Ciutat.
-  (imatges: escena null, retrat null)
+  (imatges: escena null, retrat null, retrat null, escena seu_int)
   = seu_int · dia 24 · minut 1325 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › aprèn tro1
   [lvl] ❧ Aprens Cobla (Trobador): Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encreuades.
@@ -309,7 +308,7 @@
     3. glosa — 100/100 (Excel·lent), 21 de desembre
     4. carta — 96/100 (Excel·lent), 21 de desembre
 › fora
-  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit; els carrers s'il·luminen amb llànties d'oli.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit. Els carrers són foscos, i qui hi passa du el seu llum.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
   (imatges: retrat null, escena seu)
   = seu · dia 24 · minut 1335 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › talents
@@ -372,18 +371,18 @@
     Tens 2 punt(s) per millorar una estadística (millora memòria | enginy | oïda | mirada | cortesia).
 › vés a la porta pintada
   [sys] Camines: Plaça del Mercat → Carrer de la Farga → Ca vostra → Porta Pintada.
-  [room] Porta PintadaLa porta de Santa Margalida, que tothom anomena Porta Pintada. Per aquí, diuen, entrà el rei en Jaume quan conquerí Ciutat. Defora hi ha horts i, més enllà, el camí de La Real. És de nit; els carrers s'il·luminen amb llànties d'oli.Pots examinar: porta.Sortides: sud (Ca vostra) · nord (Horts i possessions)
+  [room] Porta PintadaLa porta de Santa Margalida, que tothom anomena Porta Pintada. Per aquí, diuen, entrà el rei en Jaume quan conquerí Ciutat. Defora hi ha horts i, més enllà, el camí de La Real. És de nit. Els carrers són foscos, i qui hi passa du el seu llum.Pots examinar: porta.Sortides: sud (Ca vostra) · nord (Horts i possessions)
   (imatges: retrat null, retrat null, retrat null, retrat null, escena porta_pintada)
   = porta_pintada · dia 24 · minut 1375 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › n
   [err] La porta de la muralla és tancada fins a Prima. Un guarda et diu: «A jeure, al·lota!»
 › vés a horts
   [err] Has d'aturar-te: les portes de la muralla són tancades fins a Prima.
-  [room] Porta PintadaLa porta de Santa Margalida, que tothom anomena Porta Pintada. Per aquí, diuen, entrà el rei en Jaume quan conquerí Ciutat. Defora hi ha horts i, més enllà, el camí de La Real. És de nit; els carrers s'il·luminen amb llànties d'oli.Pots examinar: porta.Sortides: sud (Ca vostra) · nord (Horts i possessions)
+  [room] Porta PintadaLa porta de Santa Margalida, que tothom anomena Porta Pintada. Per aquí, diuen, entrà el rei en Jaume quan conquerí Ciutat. Defora hi ha horts i, més enllà, el camí de La Real. És de nit. Els carrers són foscos, i qui hi passa du el seu llum.Pots examinar: porta.Sortides: sud (Ca vostra) · nord (Horts i possessions)
   (imatges: escena porta_pintada)
 › vés a ca vostra
   [sys] Camines: Ca vostra.
-  [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: velló de llana esperant les pintes de cardar, i el teler vell de la padrina. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a l'obrador del carrer, cardant llana per a un mercader. És de nit; els carrers s'il·luminen amb llànties d'oli.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
+  [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: velló de llana esperant les pintes de cardar, i el teler vell de la padrina. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a l'obrador del carrer, cardant llana per a un mercader.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
   (imatges: retrat null, escena ca_nostra)
   = ca_nostra · dia 24 · minut 1385 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › dorm
@@ -526,12 +525,13 @@
     ✓ rima v.2–v.4: consonant
     ≈ rima v.5–v.7: paraula repetida
     ≈ rima v.6–v.8: paraula repetida
-    ❧ Paraules del quadern: glosa (+5)
+    ✗ Hi ha massa paraules repetides
+    Coherència ×0.40
     Oïda ×1.08
-    Qualitat: 99/100 — Excel·lent
-  [gain] +10 de saber.
+    Qualitat: 37/100 — Esborrany
+  [hint] Encara no és prou bona per donar-te saber, però escriure sempre ensenya.
   (imatges: escena ca_nostra)
-  = ca_nostra · dia 25 · minut 420 · saber 958 · nivell 5 · ànim 15 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
+  = ca_nostra · dia 25 · minut 420 · saber 948 · nivell 5 · ànim 15 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › escriu glosa
   [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
   [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)
@@ -551,7 +551,7 @@
     Qualitat: 100/100 — Excel·lent
   [gain] +10 de saber.
   (imatges: escena ca_nostra)
-  = ca_nostra · dia 25 · minut 450 · saber 968 · nivell 5 · ànim 12 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
+  = ca_nostra · dia 25 · minut 450 · saber 958 · nivell 5 · ànim 12 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › escriu glosa
   [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
   [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)
@@ -569,9 +569,9 @@
     ❧ Paraules del quadern: glosa (+5)
     Oïda ×1.08
     Qualitat: 100/100 — Excel·lent
-  [gain] +10 de saber.
+  [hint] Aquesta obra ja la tenies escrita. Escriure-la dues vegades no t'ensenya res de nou.
   (imatges: escena ca_nostra)
-  = ca_nostra · dia 25 · minut 480 · saber 978 · nivell 5 · ànim 9 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
+  = ca_nostra · dia 25 · minut 480 · saber 958 · nivell 5 · ànim 9 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
 › escriu glosa
   [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
   [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)

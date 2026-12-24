@@ -46,9 +46,9 @@ verbs:
   reiniciar: [reinicia]
 
 # «vés a la llotja»: després del verb d'anar, una d'aquestes paraules vol dir «anar fins a un lloc».
-anar_preposicions: [a, al, cap, fins]
-# Es treuen del principi del nom d'un lloc (l'ordre importa).
-lloc_preposicions: [a, al, a la, a les, cap a, fins a]
+anar_preposicions: [a, al, als, cap, fins]
+# Es treuen del principi del nom d'un lloc o d'una direcció (el motor prova primer les més llargues).
+lloc_preposicions: [a, al, als, a la, a les, cap, cap a, cap al, cap als, cap a la, cap a les, fins a, fins al, fins als, fins a la, fins a les]
 lloc_articles: [el, la, les, els, es, sa, "l'"]
 # Es treuen del principi d'un detall o d'un personatge.
 detall_articles: [el, la, les, els, es, sa, ses, "l'"]
@@ -62,6 +62,8 @@ dona_preposicio: a
 llegeix_obra: '^(obra )?\d+$'
 # Una línia que comença així cancel·la la composició o la còpia.
 cancel_prefix: cancel
+# Paraula que confirma una ordre que no es pot desfer («reinicia sí»).
+confirma: sí
 # Paraula que acaba un text en prosa.
 fi_prosa: fi
 # Respostes a «Ets al·lot o al·lota?» (expressions regulars sobre el text plegat).

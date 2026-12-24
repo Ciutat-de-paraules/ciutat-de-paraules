@@ -31,7 +31,9 @@ export const CLAUS_TEXT = [
   'talent_estat_disponible', 'talent_estat_pots', 'talent_estat_bloquejat', 'talent_motiu_branca', 'talent_motiu_requereix',
   'talent_motiu_nivell', 'talent_motiu_punts', 'paper_del_client', 'rima_obligada_ok', 'rima_obligada_ko', 'vers_deixat_missio',
   'rima_sobra', 'sense_rima_ok', 'cita_final', 'conta_sense_talent', 'conta_quina', 'conta_cap_obra', 'conta_no_val',
-  'conta_no_escolta', 'conta_avui', 'conta_ja', 'conta_ningu', 'conta_escolta', 'accio_conta'
+  'conta_no_escolta', 'conta_avui', 'conta_ja', 'conta_ningu', 'conta_escolta', 'accio_conta',
+  // F4.1 · correccions
+  'parla_amb_qui', 'parla_ningu', 'obra_repetida', 'reinicia_avis'
 ] as const;
 
 export type ClauText = (typeof CLAUS_TEXT)[number];

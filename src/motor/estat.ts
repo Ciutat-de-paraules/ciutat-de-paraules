@@ -28,7 +28,11 @@ export interface Estat {
   paper: number;
   paraules: Record<string, 1>;
   missions: Record<string, number>;
+  /** Dia de la partida, comptat des del primer dia del mes inicial (regles.yaml, «calendari»). */
   dia: number;
+  /** Dies viscuts: avança cada dia, també quan la data espera (capitol.yaml, «limit_dia»).
+      Opcional: les partides desades d'abans de la F4.1 no el tenen i el motor el posa en carregar-les. */
+  jornada?: number;
   /** Minuts des de mitjanit. */
   minut: number;
   vistes: Record<string, 1>;
@@ -38,4 +42,6 @@ export interface Estat {
   /** Ordre «conta» (talent amb efecte «contar»): «pnj:núm» = obra ja contada a aquella persona; «pnj» = darrer dia que n'ha escoltada una.
       Opcional: les partides desades d'abans de la F3b no el tenen i el motor el crea quan cal. */
   contades?: Record<string, number>;
+  /** Jornada de la darrera còpia de cada missió (se'n pot repetir una al dia). */
+  copies?: Record<string, number>;
 }

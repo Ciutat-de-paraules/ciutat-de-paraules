@@ -61,6 +61,22 @@ Un **text ric** pot ser un text o una llista de trossos. Els trossos poden ser t
 Compte amb el YAML: si un text conté `: ` o comença per `{`, `[`, `*` o `«`, poseu-lo entre cometes,
 o feu servir un bloc `|-`.
 
+## Camps que convé conèixer (F4.1)
+
+| on | camp | què fa |
+|---|---|---|
+| `sales.yaml` | `interior: true` | lloc sota sostre: de nit no hi surt la frase dels carrers foscos |
+| `generes.yaml` | `formes: { un, el, del }` | el nom amb article («uns estramps», «l'exemple», «del goig»). Els textos del sistema el demanen amb `{un_genere}`, `{el_genere}` i `{del_genere}`; no hi poseu mai un article fix |
+| `generes.yaml` | `alies` | altres noms que accepta l'ordre «escriu» (plurals) |
+| `missions.yaml` | `escriptura.si_no_te: objecte` | amb l'objecte a les mans, la missió no vol una altra obra |
+| `missions.yaml` | `copia.repeticio` | acabada la missió, es pot copiar un cop al dia amb aquests efectes |
+| `capitol.yaml` | `limit_dia: { dia, fins_missio }` | la data no passa d'aquest dia fins que comença la missió |
+| `regles.yaml` | `calendari` | mesos, anys i dia en què comença l'any |
+| `regles.yaml` | `vers` | llindars contra els versos fets només per comptar síl·labes |
+
+Una missió ja acabada no es torna a completar, i els efectes que segueixen el `completa` tampoc no es repeteixen.
+El validador avisa si una paraula del vocabulari no es pot aprendre enlloc.
+
 ## Condicions (`si`)
 
 Una condició és un objecte o una llista d'objectes (s'han de complir tots).

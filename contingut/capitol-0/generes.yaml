@@ -1,6 +1,7 @@
 # Gèneres d'escriptura i com es valoren.
 # natura: classificació PROPOSTA per Claude, pendent de revisió.
 #
+# «formes»: el nom amb article, per als textos del joc. «alies»: altres maneres d'anomenar-lo en una ordre.
 # Vers: «versos» i «sillabes» (fins a l'última tònica); «rimes» són parelles de versos (1 = primer vers).
 #   «sense_rima»: els versos no han de rimar (estramps); es valora que cap parella de versos seguits rimi.
 # Prosa: cada criteri té punts i una sola prova sobre el text plegat (minúscules, sense accents ni puntuació):
@@ -19,6 +20,8 @@
 
 - id: glosa
   nom: glosa
+  formes: { un: una glosa, el: la glosa, del: de la glosa }
+  alies: [gloses]
   tipus: vers
   oral: true
   versos: 4
@@ -32,6 +35,8 @@
 
 - id: cobla
   nom: cobla
+  formes: { un: una cobla, el: la cobla, del: de la cobla }
+  alies: [cobles]
   tipus: vers
   oral: true
   versos: 8
@@ -46,6 +51,8 @@
 
 - id: goig
   nom: goig
+  formes: { un: un goig, el: el goig, del: del goig }
+  alies: [goigs]
   tipus: vers
   oral: false
   versos: 4
@@ -64,6 +71,7 @@
 
 - id: estramps
   nom: estramps
+  formes: { un: uns estramps, el: els estramps, del: dels estramps }
   tipus: vers
   oral: true
   versos: 6
@@ -79,6 +87,8 @@
 
 - id: plany
   nom: plany
+  formes: { un: un plany, el: el plany, del: del plany }
+  alies: [planys]
   tipus: vers
   oral: false
   versos: 8
@@ -98,6 +108,8 @@
 
 - id: rondalla
   nom: rondalla
+  formes: { un: una rondalla, el: la rondalla, del: de la rondalla }
+  alies: [rondalles]
   tipus: prosa
   oral: true
   estadistica: mem
@@ -125,6 +137,8 @@
 
 - id: carta
   nom: carta
+  formes: { un: una carta, el: la carta, del: de la carta }
+  alies: [cartes]
   tipus: prosa
   oral: false
   estadistica: cor
@@ -152,6 +166,8 @@
 
 - id: exemple
   nom: exemple
+  formes: { un: un exemple, el: l'exemple, del: de l'exemple }
+  alies: [exemples]
   tipus: prosa
   oral: false
   estadistica: eng
@@ -178,6 +194,8 @@
 
 - id: cronica
   nom: crònica
+  formes: { un: una crònica, el: la crònica, del: de la crònica }
+  alies: [cròniques]
   tipus: prosa
   oral: false
   estadistica: mir
@@ -214,6 +232,8 @@
 
 - id: llegenda
   nom: llegenda
+  formes: { un: una llegenda, el: la llegenda, del: de la llegenda }
+  alies: [llegendes]
   tipus: prosa
   oral: true
   estadistica: mem
@@ -243,6 +263,8 @@
 
 - id: verset
   nom: verset
+  formes: { un: un verset, el: el verset, del: del verset }
+  alies: [versets]
   tipus: prosa
   oral: false
   estadistica: eng

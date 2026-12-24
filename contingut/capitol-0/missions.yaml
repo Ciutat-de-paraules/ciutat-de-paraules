@@ -6,9 +6,10 @@
 #   escriptura: quan s'acaba una composició del gènere indicat (i a la sala, si n'hi ha) amb la missió en curs.
 #               «mestre»: PNJ que explica el vers coix mentre es compon (escriptura assistida).
 #               «exit» s'executa si la qualitat és 55 o més i el text conté algun mot de «requisit»; si no, «fracas».
-#   copia:      exercici de còpia a una sala.
+#               «si_no_te»: amb aquest objecte a les mans, la missió no vol una altra obra (la carta ja és feta).
+#   copia:      exercici de còpia a una sala. «repeticio»: acabada la missió, se'n pot tornar a fer una al dia.
 #   endevinalla: ordre «respon <paraula>» a una sala.
-#   inici_automatic: s'executa quan es compleix la condició després de qualsevol canvi de missió.
+#   inici_automatic: s'executa quan es compleix la condició, un cop han acabat tots els efectes en curs.
 # Efectes: vegeu contingut/LLEGEIX-ME.md
 
 - id: q1
@@ -84,6 +85,15 @@
       - saber: { base: 100, fidelitat: { sobre: 80, factor: 2 } }
     fracas:
       - diu: "{pnj:caterina}: «Massa errades. Mira-ho bé: cada lletra és un món.» ([[copia]] per tornar-hi)"
+    # Acabada la missió, una còpia al dia a canvi d'un full: així ningú no queda sense paper.
+    repeticio:
+      exit:
+        # PROPOSTA (F4.1)
+        - diu: "{pnj:caterina}: «Una altra pàgina ben copiada. Té un full, que te l'has guanyat.»"
+        - paper: 1
+        - guany: Reps 1 full de paper.
+      # PROPOSTA (F4.1)
+      feta_avui: "{pnj:caterina}: «Per avui ja n'hi ha prou. Torna un altre dia, que la mà també ha de reposar.»"
 
 - id: q5
   nom: Carta per a la mar
@@ -91,6 +101,7 @@
   natura: versemblant
   escriptura:
     genere: carta
+    si_no_te: carta
     exit:
       - dona: carta
       - narra: Plegues la carta i la segelles amb una gota de cera. Ara l'has de [[dona carta a joana|donar a Madò Joana]].

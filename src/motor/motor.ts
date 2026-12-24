@@ -3,7 +3,7 @@
 import type { Contingut } from '../contingut/carrega.ts';
 import type { Condicio, CondicioSimple, Efecte, Genere, Missio, ReglaDialeg, Sala, Talent, TextRic } from '../contingut/esquemes.ts';
 import type { AnalisiVers } from '../metrica/metrica.ts';
-import { alternativa, desviacio, plega, type ReglesProsa, valoradorF3, type Valorador } from '../metrica/valoracio.ts';
+import { alternativa, coherenciaVers, desviacio, plega, type ReglesProsa, valoradorF3, type Valorador } from '../metrica/valoracio.ts';
 import type { ClauText } from './claus.ts';
 import type { Estat, Mode } from './estat.ts';
 import { el, enllac, type Linia, type Node, textPla, uneix } from './sortida.ts';
@@ -110,11 +110,14 @@ export class Motor {
     for (const [k, l] of Object.entries(O.verbs)) this.verbs[k] = l.map((x) => (x.includes(' ') ? x : plega(x))).filter(Boolean);
     this.dirs = {};
     for (const [d, def] of Object.entries(O.direccions)) for (const s of def.sinonims) this.dirs[plega(s)] = d;
+    // Els articles acabats en apòstrof van enganxats al mot; la resta, separats per un espai («sa sastressa» ≠ «sastressa»).
+    const article = (l: string[]) => new RegExp('^(?:' + l.map((x) => escapaRe(x) + (x.endsWith("'") ? '' : ' ')).join('|') + ')');
+    const llargues = (l: string[]) => [...l].sort((a, b) => b.length - a.length);
     this.re = {
       anarPrep: new RegExp('^' + alternativa(O.anar_preposicions) + '$'),
-      llocPrep: new RegExp('^' + alternativa(O.lloc_preposicions) + ' '),
-      llocArt: new RegExp('^' + alternativa(O.lloc_articles) + ' ?'),
-      detallArt: new RegExp('^' + alternativa(O.detall_articles) + ' ?'),
+      llocPrep: new RegExp('^' + alternativa(llargues(O.lloc_preposicions)) + ' '),
+      llocArt: article(O.lloc_articles),
+      detallArt: article(O.detall_articles),
       pnjArt: new RegExp('^' + alternativa(O.pnj_articles) + ' '),
       pnjApos: new RegExp('^' + escapaRe(O.pnj_apostrof)),
       pregunta: new RegExp('^(.*?)\\s*' + alternativa(O.pregunta_preposicions) + '\\s+(.+)$'),
@@ -159,7 +162,7 @@ export class Motor {
       sortides: Object.entries(R.sortides).map(([d, to]) => ({ dir: d, nomDir: this.C.ordres.direccions[d as keyof typeof R.sortides]!.nom, nomSala: this.C.sales[to!].nom })),
       hora: this.hora(),
       rellotge: this.rellotge(),
-      data: this.textPla('data', { dia: romana(S.dia) }),
+      data: this.textPla('data', this.dataVars(S.dia)),
       titol: S.nivell ? this.titolNivell(S.nivell) : '',
       nivellRoma: romana(S.nivell || 1),
       maxAnim: this.maxAnim(),
@@ -214,7 +217,7 @@ export class Motor {
     for (const iid of [...new Set(S.inventari)]) {
       const Ob = this.C.objectes[iid];
       for (const id of presents) {
-        if (!this.C.pnj[id].rep?.[iid]) continue;
+        if (!this.repPnj(id, iid)) continue;
         posa('coses', `${V('donar')} ${Ob.alies[0]} ${O.dona_preposicio} ${this.C.pnj[id].alies[0]}`, this.textPla('accio_dona', { objecte: Ob.nom, pnj: this.C.pnj[id].nom }));
       }
       if (Ob.menjar) posa('coses', `${V('menjar')} ${Ob.alies[0]}`, this.textPla('accio_menja', { objecte: Ob.nom }));
@@ -354,11 +357,32 @@ export class Motor {
     const h = Math.floor(this.S!.minut / 60), m = this.S!.minut % 60;
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
-  private data(): Node[] { return this.T('data', { dia: romana(this.S!.dia) }); }
+  private data(): Node[] { return this.T('data', this.dataVars(this.S!.dia)); }
+  /** Data d'un dia de la partida. «dia» es compta des del primer dia del mes inicial i pot passar de final de mes. */
+  private dataVars(dia: number): Vars {
+    const K = this.C.regles.calendari, A = K.any_comenca;
+    let mes = K.mes_inicial, any = 0, d = dia;
+    while (d > K.mesos[mes - 1].dies) {
+      d -= K.mesos[mes - 1].dies;
+      if (mes === A.mes && A.dia > 1) any++;
+      mes = mes === K.mesos.length ? 1 : mes + 1;
+      if (mes === A.mes && A.dia === 1) any++;
+    }
+    if (mes === A.mes && A.dia > 1 && d >= A.dia) any++;
+    return { dia: romana(d), xifra: d, de_mes: K.mesos[mes - 1].de, any: K.anys[Math.min(any, K.anys.length - 1)] };
+  }
+  /** Comença un dia nou. Fins que arriba el moment que espera el capítol, la data no passa del límit;
+      la jornada sí que avança (la fan servir les coses que només es poden fer un cop al dia). */
+  private nouDia(): void {
+    const S = this.S!, L = this.C.capitol.limit_dia;
+    S.jornada = this.jornada() + 1;
+    if (!(L && this.qs(L.fins_missio) < 1 && S.dia >= L.dia)) S.dia++;
+  }
+  private jornada(): number { return this.S!.jornada ?? this.S!.dia; }
   private passa(m: number): void {
     const S = this.S!, abans = this.hora();
     S.minut += m;
-    if (S.minut >= 1440) { S.minut -= 1440; S.dia++; }
+    if (S.minut >= 1440) { S.minut -= 1440; this.nouDia(); }
     const despres = this.hora();
     if (despres !== abans) {
       const h = this.C.regles.hores.find((x) => x.nom === despres);
@@ -395,10 +419,26 @@ export class Motor {
     return true;
   }
 
+  /** Executa uns efectes. Les missions d'inici automàtic comencen quan han acabat tots, no a mitja escena. */
   private executa(efs: Efecte[], x: CtxCond = {}, multSaber = 1): void {
+    this.niuEfectes++;
+    try { this.aplicaEfectes(efs, x, multSaber); } finally { this.niuEfectes--; }
+    if (this.niuEfectes === 0) this.iniciaAutomatiques();
+  }
+  private niuEfectes = 0;
+
+  private iniciaAutomatiques(): void {
+    for (const m of Object.values(this.C.missions)) {
+      if (m.inici_automatic && this.qs(m.id) === 0 && this.compleix(m.inici_automatic.si)) this.executa(m.inici_automatic.fa);
+    }
+  }
+
+  private aplicaEfectes(efs: Efecte[], x: CtxCond, multSaber: number): void {
     const S = this.S!;
     for (const e of efs) {
       if (e.si !== undefined) { this.executa(this.compleix(e.si, x) ? e.fa! : e.altrament ?? [], x, multSaber); continue; }
+      // Una missió ja acabada no es torna a acabar, ni es tornen a cobrar els efectes que la segueixen.
+      if (e.completa !== undefined && this.qs(e.completa) === 2) return;
       if (e.dona !== undefined) this.dona(e.dona);
       else if (e.treu !== undefined) this.treu(e.treu);
       else if (e.inicia !== undefined) this.posaMissio(e.inicia, 1);
@@ -419,9 +459,9 @@ export class Motor {
       else if (e.narra !== undefined) this.diu(this.R(e.narra), 'sys');
       else if (e.pista !== undefined) this.diu(this.R(e.pista), 'hint');
       else if (e.guany !== undefined) this.diu(this.R(e.guany), 'gain');
-      else if (e.dia_minim !== undefined) S.dia = Math.max(S.dia, e.dia_minim);
+      else if (e.dia_minim !== undefined) { if (S.dia < e.dia_minim) { S.jornada = this.jornada() + e.dia_minim - S.dia; S.dia = e.dia_minim; } }
       else if (e.minut !== undefined) S.minut = e.minut;
-      else if (e.situa !== undefined) { S.sala = e.situa; S.vistes[e.situa] = 1; }
+      else if (e.situa !== undefined) { S.sala = e.situa; S.vistes[e.situa] = 1; this.E.retrat?.(null, null); this.E.escena?.(e.situa); }
       else if (e.bloc_sala !== undefined) this.diu([el('div', 'rname', ...this.R(e.bloc_sala.nom)), el('div', 'rdesc', ...this.R(e.bloc_sala.descripcio))], 'room');
       else if (e.neteja_imatges) { this.E.escena?.(null); this.E.retrat?.(null, null); }
       else if (e.fi_capitol !== undefined) {
@@ -438,7 +478,7 @@ export class Motor {
       if (!Q) continue;
       const millor = this.S!.obres.filter((o) => o.genere === Q.genere && o.qualitat >= Q.qualitat_minima).sort((a, b) => b.qualitat - a.qualitat)[0];
       if (!millor) continue;
-      this.diu(this.T('cita_final', { genere: this.C.generes[Q.genere].nom }), 'sys');
+      this.diu(this.T('cita_final', this.formes(this.C.generes[Q.genere])), 'sys');
       this.diu([el('div', 'tale', ...uneix(millor.text.split('\n').map((l) => [l]), [{ k: 'br' }]))], 'sys');
     }
   }
@@ -453,7 +493,7 @@ export class Motor {
   /** Gent present que escolta i que avui encara no n'ha escoltada cap. */
   private oients(): string[] {
     const C = this.S!.contades ?? {};
-    return this.presents().filter((id) => this.C.pnj[id].escolta && C[id] !== this.S!.dia);
+    return this.presents().filter((id) => this.C.pnj[id].escolta && C[id] !== this.jornada());
   }
 
   private conta(rest: string): void {
@@ -474,14 +514,14 @@ export class Motor {
       id = this.trobaPnj(m[2]);
       if (!id) { this.diu(this.T('ningu_aixi'), 'err'); return; }
       if (!this.C.pnj[id].escolta) { this.diu(this.T('conta_no_escolta', { pnj: [this.np(id)] }), 'err'); return; }
-      if (C[id] === S.dia) { this.diu(this.T('conta_avui', { pnj: [this.np(id)] }), 'err'); return; }
+      if (C[id] === this.jornada()) { this.diu(this.T('conta_avui', { pnj: [this.np(id)] }), 'err'); return; }
       if (C[`${id}:${n}`]) { this.diu(this.T('conta_ja', { pnj: [this.np(id)] }), 'err'); return; }
     } else {
       id = this.oients().find((p) => !C[`${p}:${n}`]);
       if (!id) { this.diu(this.T('conta_ningu'), 'err'); return; }
     }
     const O = S.obres[n - 1];
-    C[id] = S.dia; C[`${id}:${n}`] = 1;
+    C[id] = this.jornada(); C[`${id}:${n}`] = 1;
     this.E.retrat?.(id, this.C.pnj[id].nom);
     this.passa(30);
     this.diu(this.T('conta_escolta', { pnj: [this.np(id)], genere: this.C.generes[O.genere].nom }), 'npc');
@@ -495,9 +535,6 @@ export class Motor {
     if (v === 2) this.diu(this.T('missio_completada', { nom: M.nom }), 'quest');
     for (const b of Object.values(this.C.branques)) {
       if (b.s_obre_amb === k && v === 2 && !S.branques[b.id]) { S.branques[b.id] = true; this.diu(this.R(b.avis), 'lvl'); }
-    }
-    for (const m of Object.values(this.C.missions)) {
-      if (m.inici_automatic && this.compleix(m.inici_automatic.si)) this.executa(m.inici_automatic.fa);
     }
   }
 
@@ -537,13 +574,22 @@ export class Motor {
     return Object.values(this.C.generes).filter((G) => !G.requereix_talent || this.tal(G.requereix_talent)).filter((G) => !G.bloquejat).map((G) => G.id);
   }
 
+  /** Gènere que anomena el jugador: l'id, el nom, un plural o el nom amb article («goigs», «una glosa»). */
+  private trobaGenere(q: string): Genere | undefined {
+    const f = plega(q);
+    return this.C.generes[f] ?? Object.values(this.C.generes).find((G) =>
+      [G.nom, ...(G.alies ?? []), G.formes.un, G.formes.el].some((x) => plega(x) === f));
+  }
+  /** Formes del gènere amb article, per als textos: {un_genere}, {el_genere}, {del_genere}. */
+  private formes(G: Genere): Vars { return { un_genere: G.formes.un, el_genere: G.formes.el, del_genere: G.formes.del }; }
+
   private comencaEscriure(gnom: string): void {
-    const S = this.S!, G = this.C.generes[gnom];
+    const S = this.S!, G = this.trobaGenere(gnom);
     if (!G) {
       const ll = this.generesDisponibles().map((k) => [enllac(this.textPla('ordre_escriu', { genere: k }), k)]);
       this.diu(this.T('genere_quin', { generes: uneix(ll, ', ') }), 'err'); return;
     }
-    if (G.requereix_talent && !this.tal(G.requereix_talent)) { this.diu(this.T('genere_sense_talent', { genere: G.nom, talent: this.C.talents[G.requereix_talent].nom }), 'err'); return; }
+    if (G.requereix_talent && !this.tal(G.requereix_talent)) { this.diu(this.T('genere_sense_talent', { ...this.formes(G), talent: this.C.talents[G.requereix_talent].nom }), 'err'); return; }
     if (G.bloquejat) { this.diu(this.R(G.bloquejat), 'err'); return; }
     const client = !!this.missioEscriptura(G.id)?.escriptura!.paper_del_client;
     if (!this.esOral(G)) {
@@ -553,9 +599,9 @@ export class Motor {
     }
     const cost = this.costEscriure(G);
     if (S.anim < cost) { this.diu(this.T('massa_cansat', { anim: S.anim, max: this.maxAnim() }), 'err'); return; }
-    S.mode = { t: 'escriu', genere: gnom, linies: [], cost };
+    S.mode = { t: 'escriu', genere: G.id, linies: [], cost };
     this.E.escena?.('escriptori');
-    this.diu(this.T('compons', { genere: G.nom, norma: this.R(G.norma!) }), 'sys');
+    this.diu(this.T('compons', { ...this.formes(G), norma: this.R(G.norma!) }), 'sys');
     if (client && !this.esOral(G)) this.diu(this.T('paper_del_client'), 'hint');
     if (G.tipus === 'vers') this.diu(this.T('vers_instruccions', { n: G.versos! }), 'hint');
     else this.diu(this.T('prosa_instruccions'), 'hint');
@@ -593,11 +639,12 @@ export class Motor {
   }
 
   /** Missió en curs que valoraria ara una obra del gènere. Mana la que demana ser en aquesta sala;
-      si no n'hi ha, la que es pot fer a qualsevol lloc. */
+      si no n'hi ha, la que es pot fer a qualsevol lloc. Si el jugador ja duu l'objecte que en surt (la carta feta),
+      la missió no en vol una altra. */
   private missioEscriptura(genere: string): Missio | undefined {
     const ms = Object.values(this.C.missions).filter((m) => {
       const E = m.escriptura;
-      return E && E.genere === genere && this.qs(m.id) === 1 && (!E.sala || this.S!.sala === E.sala);
+      return E && E.genere === genere && this.qs(m.id) === 1 && (!E.sala || this.S!.sala === E.sala) && !(E.si_no_te && this.te(E.si_no_te));
     });
     return ms.find((m) => m.escriptura!.sala) ?? ms[0];
   }
@@ -672,6 +719,17 @@ export class Motor {
   }
 
   private valoraVers(G: Genere, linies: string[]): { score: number; rep: Node[][]; coherent: boolean } {
+    const R = this.mesuraVers(G, linies), K = this.C.regles.vers;
+    if (!K) return { ...R, coherent: true };
+    // La mesura i la rima no basten: «la la la» també fa set síl·labes.
+    const H = coherenciaVers(linies, K);
+    for (const m of H.motius) R.rep.push(this.T(`coherencia_${m}`));
+    if (H.factor < 1) R.rep.push(this.T('valoracio_coherencia', { factor: H.factor.toFixed(2) }));
+    return { score: R.score * H.factor, rep: R.rep, coherent: H.motius.length === 0 };
+  }
+
+  /** Mesura i rima d'uns versos segons el gènere. */
+  private mesuraVers(G: Genere, linies: string[]): { score: number; rep: Node[][] } {
     const V = this.V, rep: Node[][] = [], A = linies.map((l) => V.vers(l));
     let okL = 0;
     A.forEach((a, i) => {
@@ -689,7 +747,7 @@ export class Motor {
         if (V.rimen(A[i - 1], A[i]) > 0) rep.push(this.T('rima_sobra', { a: i, b: i + 1 })); else lliures++;
       }
       if (lliures === A.length - 1) rep.push(this.T('sense_rima_ok'));
-      return { score: 45 * okL / G.versos! + 45 * lliures / Math.max(1, G.versos! - 1) + 10, rep, coherent: true };
+      return { score: 45 * okL / G.versos! + 45 * lliures / Math.max(1, G.versos! - 1) + 10, rep };
     }
     let rs = 0;
     for (const [p0, p1] of G.rimes!) {
@@ -697,7 +755,7 @@ export class Motor {
       rs += r;
       rep.push(this.T(r >= 1 ? 'rima_consonant' : r === 0.6 ? 'rima_assonant' : r === 0.4 ? 'rima_repetida' : 'rima_cap', { a: p0, b: p1 }));
     }
-    return { score: 45 * okL / G.versos! + 45 * rs / G.rimes!.length + 10, rep, coherent: true };
+    return { score: 45 * okL / G.versos! + 45 * rs / G.rimes!.length + 10, rep };
   }
 
   private valoraProsa(G: Genere, text: string): { score: number; rep: Node[][]; coherent: boolean } {
@@ -742,41 +800,54 @@ export class Motor {
     const score = Math.round(Math.min(100, (R.score + vb) * this.multEstad(st) * this.multTalent(G.id)));
     S.anim -= M.cost; this.passa(G.tipus === 'vers' ? 30 : 60);
     if (!this.esOral(G) && !E?.paper_del_client) S.paper--;
-    const informe: Node[] = [...this.T('valoracio_titol', { genere: G.nom }), { k: 'br' }, ...uneix(R.rep, [{ k: 'br' }])];
+    const informe: Node[] = [...this.T('valoracio_titol', this.formes(G)), { k: 'br' }, ...uneix(R.rep, [{ k: 'br' }])];
     if (voc.length) informe.push({ k: 'br' }, ...this.T('valoracio_paraules', { paraules: uneix(voc.map((v) => [this.w(v)]), ', '), punts: vb }));
     informe.push({ k: 'br' }, ...this.T('valoracio_estadistica', { estadistica: this.C.regles.estadistiques[st].nom, factor: this.multEstad(st).toFixed(2) }));
     if (this.multTalent(G.id) > 1) informe.push(...this.T('valoracio_talents', { factor: this.multTalent(G.id).toFixed(2) }));
     informe.push({ k: 'br' }, ...this.T('valoracio_qualitat', { qualitat: score, grau: this.grau(score) }));
     this.diu([el('div', 'report', ...informe)], 'report');
-    S.obres.push({ genere: G.id, text, qualitat: score, dia: S.dia });
-    const aprova = score >= 55, xpm = this.multSaber(G.id), pl = plega(text);
+    const pl = plega(text);
+    // La mateixa obra escrita dues vegades és una sola obra: es queda la millor nota i no torna a donar saber.
+    const igual = S.obres.find((o) => o.genere === G.id && plega(o.text) === pl);
+    if (igual) igual.qualitat = Math.max(igual.qualitat, score);
+    else S.obres.push({ genere: G.id, text, qualitat: score, dia: S.dia });
+    const aprova = score >= 55, xpm = this.multSaber(G.id);
     if (E) {
       const x: CtxCond = { qualitat: score, text: pl };
       const requisit = !E.requisit || E.requisit.some((r) => pl.indexOf(plega(r)) >= 0);
-      this.executa(aprova && requisit && compleixMissio ? E.exit : E.fracas, x, xpm);
+      const exit = aprova && requisit && compleixMissio;
+      this.executa(exit ? E.exit : igual ? E.fracas.filter((e) => e.saber === undefined) : E.fracas, x, xpm);
       return;
     }
-    if (aprova) this.guanyaSaber(Math.round(score / 10 * xpm * this.multSaberLliure(G.id))); else this.diu(this.T('escriptura_insuficient'), 'hint');
+    if (igual) this.diu(this.T('obra_repetida'), 'hint');
+    else if (aprova) this.guanyaSaber(Math.round(score / 10 * xpm * this.multSaberLliure(G.id))); else this.diu(this.T('escriptura_insuficient'), 'hint');
   }
 
   /* ---------- còpia ---------- */
 
-  private missioCopia() {
-    return Object.values(this.C.missions).find((m) => m.copia && m.copia.sala === this.S!.sala && this.qs(m.id) >= 1);
+  /** Missió amb un text per copiar en aquesta sala: la que és en curs o, si ja és feta, la que en deixa fer una al dia. */
+  private missioCopia(): Missio | undefined {
+    return Object.values(this.C.missions).find((m) => m.copia && m.copia.sala === this.S!.sala &&
+      (this.qs(m.id) === 1 || (this.qs(m.id) === 2 && m.copia.repeticio && !this.copiaFetaAvui(m.id))));
   }
+  private copiaFetaAvui(id: string): boolean { return this.S!.copies?.[id] === this.jornada(); }
 
   private copia(txt: string): void {
     const S = this.S!;
     S.mode = null;
-    const M = Object.values(this.C.missions).find((m) => m.copia && this.qs(m.id) >= 1) ?? Object.values(this.C.missions).find((m) => m.copia)!;
-    const K = M.copia!;
+    const M = this.missioCopia();
+    if (!M) { this.diu(this.T('copia_res'), 'err'); return; }
+    const K = M.copia!, avui = this.jornada();
     const a = K.text.toLowerCase(), b = txt.trim().toLowerCase();
     const sim = 1 - levenshtein(a, b) / Math.max(a.length, b.length);
     const need = Math.max(K.exigencia.minima, K.exigencia.base - (S.estad.mir - K.exigencia.mirada_ref) * K.exigencia.per_mirada);
     const pct = Math.round(sim * 100);
     this.passa(30); S.anim = Math.max(0, S.anim - 2);
     this.diu([el('div', 'report', ...this.T('copia_informe', { original: K.text, teva: txt, fidelitat: pct, necessaria: Math.round(need * 100) }))], 'report');
-    this.executa(sim >= need ? K.exit : K.fracas, { fidelitat: pct });
+    if (sim < need) { this.executa(K.fracas, { fidelitat: pct }); return; }
+    const repetida = this.qs(M.id) === 2;
+    if (repetida) (S.copies ??= {})[M.id] = avui;
+    this.executa(repetida ? K.repeticio!.exit : K.exit, { fidelitat: pct });
   }
 
   /* ---------- mapa i sales ---------- */
@@ -793,15 +864,19 @@ export class Motor {
     return (this.sala().pnj ?? []).filter((id) => !this.C.pnj[id].nomes_de_dia || !this.nit());
   }
 
+  private enllacosPnj(ids: string[]): Node[] {
+    return uneix(ids.map((id) => [enllac(this.textPla('ordre_parla', { pnj: this.C.pnj[id].alies[0] }), this.C.pnj[id].nom)]), ', ');
+  }
+
   private mira(): void {
     const S = this.S!, R = this.sala();
     S.vistes[S.sala] = 1;
     this.E.escena?.(S.sala);
     const desc = this.R(this.nit() && R.descripcio_nit ? R.descripcio_nit : R.descripcio);
-    if (this.nit() && R.zona !== 'fora') desc.push(' ', el('i', undefined, ...this.T('nit_carrers')));
+    if (this.nit() && R.zona !== 'fora' && !R.interior) desc.push(' ', el('i', undefined, ...this.T('nit_carrers')));
     const h: Node[] = [el('div', 'rname', R.nom), el('div', 'rdesc', ...desc)];
     const pnj = this.presents();
-    if (pnj.length) h.push(el('div', 'rnpc', ...this.T('sala_pnj', { llista: uneix(pnj.map((id) => [enllac(this.textPla('ordre_parla', { pnj: this.C.pnj[id].alies[0] }), this.C.pnj[id].nom)]), ', ') })));
+    if (pnj.length) h.push(el('div', 'rnpc', ...this.T('sala_pnj', { llista: this.enllacosPnj(pnj) })));
     const dets = Object.keys(R.detalls ?? {});
     if (dets.length) h.push(el('div', 'rdet', ...this.T('sala_detalls', { llista: uneix(dets.map((k) => [enllac(this.textPla('ordre_examina', { cosa: k }), k)]), ', ') })));
     const sort = Object.entries(R.sortides).map(([d, to]) => this.T('sortida_item', { dir: d, nom_dir: this.C.ordres.direccions[d as keyof typeof R.sortides]!.nom, sala: this.C.sales[to!].nom }));
@@ -1006,15 +1081,20 @@ export class Motor {
     this.diu([el('span', 'you', ...this.T('eco', { ordre: txt }))], 'echo');
     const f = plega(txt), parts = f.split(' ');
     let v = parts[0], rest = parts.slice(1).join(' ');
+    const cap = this.es(v, 'anar') && parts.length > 2 ? this.direccio(rest) : undefined;
+    if (cap) { this.mou(cap); this.desaAuto(); return; }
     if (this.es(v, 'anar') && this.re.anarPrep.test(parts[1] || '') && parts.length > 2) { this.viatja(parts.slice(1).join(' ')); this.desaAuto(); return; }
     if (this.es(v, 'anar')) { v = parts[1] || ''; rest = ''; }
     if (this.dirs[v] && !rest) this.mou(this.dirs[v]);
     else if (this.es(v, 'mirar') && !rest) this.mira();
     else if (this.es(v, 'examinar') && rest && !(this.es(v, 'llegir') && this.re.llegeixObra.test(rest))) this.examina(rest);
     else if (this.es(v, 'parlar')) {
-      let id = this.trobaPnj(rest || '');
-      if (!rest) { const aqui = this.presents(); id = aqui.length === 1 ? aqui[0] : undefined; }
-      if (id) this.parla(id); else this.diu(this.T('ningu_aixi'), 'err');
+      const qui = this.C.ordres.pnj_articles.includes(rest) ? '' : rest, aqui = this.presents();
+      const id = qui ? this.trobaPnj(qui) : aqui.length === 1 ? aqui[0] : undefined;
+      if (id) this.parla(id);
+      else if (qui) this.diu(this.T('ningu_aixi'), 'err');
+      else if (aqui.length) this.diu(this.T('parla_amb_qui', { llista: this.enllacosPnj(aqui) }), 'err');
+      else this.diu(this.T('parla_ningu'), 'err');
     }
     else if (this.es(v, 'preguntar')) this.pregunta(rest);
     else if (this.es(v, 'donar')) this.donaA(rest);
@@ -1031,11 +1111,14 @@ export class Motor {
     else if (this.es(v, 'copiar')) {
       const M = this.missioCopia();
       if (M) { S.mode = { t: 'copia' }; this.diu(this.T('copia_inici', { text: M.copia!.text }), 'sys'); }
-      else this.diu(this.T('copia_res'), 'err');
+      else {
+        const feta = Object.values(this.C.missions).find((m) => m.copia?.repeticio && m.copia.sala === S.sala && this.copiaFetaAvui(m.id));
+        this.diu(feta ? this.R(feta.copia!.repeticio!.feta_avui) : this.T('copia_res'), feta ? 'npc' : 'err');
+      }
     }
     else if (this.es(v, 'obres')) {
       this.diu(S.obres.length
-        ? uneix(S.obres.map((o, i) => this.T('obra_item', { n: i + 1, genere: this.C.generes[o.genere].nom, qualitat: o.qualitat, grau: this.grau(o.qualitat), dia: o.dia })), [{ k: 'br' }])
+        ? uneix(S.obres.map((o, i) => this.T('obra_item', { n: i + 1, genere: this.C.generes[o.genere].nom, qualitat: o.qualitat, grau: this.grau(o.qualitat), ...this.dataVars(o.dia) })), [{ k: 'br' }])
         : this.T('obres_cap'), 'sys');
     }
     else if (this.es(v, 'llegir')) {
@@ -1060,9 +1143,21 @@ export class Motor {
     else if (this.es(v, 'agafar')) this.diu(this.T('agafa'), 'err');
     else if (this.es(v, 'desar')) { this.desa(); this.diu(this.T('desat'), 'sys'); }
     else if (this.es(v, 'carregar')) { if (this.carrega()) { this.diu(this.T('carregada'), 'sys'); this.mira(); } else this.diu(this.T('sense_desat'), 'err'); }
-    else if (this.es(v, 'reiniciar')) { this.esborraDesat(); this.partidaNova(); }
-    else this.diu(this.T('no_entenc'), 'err');
+    else if (this.es(v, 'reiniciar')) {
+      if (rest === plega(this.C.ordres.confirma)) { this.esborraDesat(); this.partidaNova(); }
+      else this.diu(this.T('reinicia_avis', { ordre: [enllac(`${v} ${this.C.ordres.confirma}`, `${v} ${this.C.ordres.confirma}`)] }), 'hint');
+    }
+    else {
+      // «cap a sud», sense verb.
+      const d = this.direccio(f);
+      if (d) this.mou(d); else this.diu(this.T('no_entenc'), 'err');
+    }
     this.desaAuto();
+  }
+
+  /** Direcció que diu un text amb preposició o article: «al sud», «cap a sud», «cap amunt». */
+  private direccio(q: string): string | undefined {
+    return this.dirs[plega(q).replace(this.re.llocPrep, '').replace(this.re.llocArt, '')];
   }
 
   private examina(q: string): void {
@@ -1083,6 +1178,7 @@ export class Motor {
   private trobaPnj(q: string): string | undefined {
     const aqui = this.presents();
     q = plega(q).replace(this.re.pnjArt, '').replace(this.re.pnjApos, '');
+    if (!q) return undefined;
     return aqui.filter((id) => this.C.pnj[id].alies.some((a) => plega(a) === q || plega(a).indexOf(q) === 0) || plega(this.C.pnj[id].nom).indexOf(q) >= 0)[0];
   }
 
@@ -1095,7 +1191,7 @@ export class Motor {
     const m = rest.match(this.re.pregunta);
     let qui: string, tema: string;
     if (m) { qui = m[1]; tema = m[3]; } else { tema = rest; qui = ''; }
-    const id = qui ? this.trobaPnj(qui) : (this.sala().pnj ?? []).filter((x) => this.C.pnj[x].temes)[0];
+    const id = qui ? this.trobaPnj(qui) : this.presents().filter((x) => this.C.pnj[x].temes)[0];
     if (!id) { this.diu(this.T('pregunta_a_qui'), 'err'); return; }
     const P = this.C.pnj[id], T = P.temes ?? {};
     const k = Object.keys(T).filter((x) => plega(tema).indexOf(plega(x)) >= 0 || plega(x).indexOf(plega(tema)) === 0)[0];
@@ -1103,6 +1199,12 @@ export class Motor {
     if (!k) { this.diu(this.T('no_en_se_res', { pnj: [this.np(id)] }), 'npc'); return; }
     this.diu([this.np(id), ': ', ...this.R(T[k].text)], 'npc'); this.passa(5);
     if (T[k].paraula) this.apren(T[k].paraula!);
+  }
+
+  /** Què fa un personatge quan li donen un objecte. Res, si és per a una missió que ja és acabada. */
+  private repPnj(id: string, iid: string): Efecte[] | undefined {
+    const efs = this.C.pnj[id].rep?.[iid];
+    return efs?.some((e) => e.completa !== undefined && this.qs(e.completa) === 2) ? undefined : efs;
   }
 
   private donaA(rest: string): void {
@@ -1113,7 +1215,7 @@ export class Motor {
     if (!id) { this.diu(this.T('ningu_aixi'), 'err'); return; }
     const P = this.C.pnj[id];
     this.E.retrat?.(id, P.nom);
-    const efs = P.rep?.[iid];
+    const efs = this.repPnj(id, iid);
     if (efs) { this.executa(efs); return; }
     this.diu(this.T('no_ho_vol', { nom: P.nom }), 'err');
   }
@@ -1144,7 +1246,12 @@ export class Motor {
     const S = this.S!;
     if (S.sala !== this.C.capitol.sala_descans) { this.diu(this.T('dormir_lloc'), 'err'); return; }
     const dia = S.minut >= 360 && S.minut < 1080;
-    if (dia) this.diu(this.T('becada'), 'sys'); else { S.dia++; this.diu(this.T('dorms'), 'sys'); }
+    if (dia) this.diu(this.T('becada'), 'sys');
+    else {
+      // Passada mitjanit, el dia ja ha canviat (passa()): no se'n suma cap més.
+      if (S.minut >= 1080) this.nouDia();
+      this.diu(this.T('dorms'), 'sys');
+    }
     S.minut = dia ? S.minut + 120 : 390; S.anim = this.maxAnim();
     this.diu(this.T('anim_recuperat', { anim: S.anim, rellotge: this.rellotge(), data: this.data() }), 'gain');
   }
@@ -1183,7 +1290,7 @@ export class Motor {
     S.origen = k;
     for (const [s, v] of Object.entries(this.C.origens[k].estadistiques)) S.estad[s] += v;
     S.mode = null;
-    this.diu([el('div', 'intro', ...this.R(this.C.capitol.intro, { data_curta: this.T('data_curta', { dia: romana(S.dia) }), nom: S.nom, origen: this.C.origens[k].nom }))], 'intro');
+    this.diu([el('div', 'intro', ...this.R(this.C.capitol.intro, { data_curta: this.T('data_curta', this.dataVars(S.dia)), nom: S.nom, origen: this.C.origens[k].nom }))], 'intro');
     this.diu(this.R(this.C.capitol.pista_inicial), 'hint');
     this.mira(); this.desaAuto();
   }
@@ -1195,7 +1302,7 @@ export class Motor {
     return {
       v: 1, nom: '', genere: 'm', origen: Object.keys(this.C.origens)[0], sala: K.sala_inicial, estad: { ...K.estadistiques },
       saber: 0, nivell: 1, puntsTalent: 0, puntsEstad: 0, talents: {}, branques: Object.fromEntries(Object.keys(this.C.branques).map((b) => [b, false])),
-      anim: K.anim, inventari: [], diners: K.diners, paper: 0, paraules: {}, missions: {}, dia: K.dia, minut: K.minut,
+      anim: K.anim, inventari: [], diners: K.diners, paper: 0, paraules: {}, missions: {}, dia: K.dia, jornada: K.dia, minut: K.minut,
       vistes: {}, trobats: {}, obres: [], mode: { t: 'crea', pas: 0 }
     };
   }
@@ -1215,6 +1322,10 @@ export class Motor {
       const o = JSON.parse(d) as Estat;
       if (!o || o.v !== 1) return false;
       this.S = o;
+      // Partides d'abans de la F4.1: sense jornada, i amb la data que podia passar de la nit de Nadal.
+      o.jornada ??= o.dia;
+      const L = this.C.capitol.limit_dia;
+      if (L && this.qs(L.fins_missio) < 1) o.dia = Math.min(o.dia, L.dia);
       if (this.S.mode && this.S.mode.t !== 'crea') this.S.mode = null;
       return true;
     } catch { return false; }

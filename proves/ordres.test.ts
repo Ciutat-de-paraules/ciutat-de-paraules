@@ -165,11 +165,8 @@ describe('altres ordres', () => {
   });
 });
 
-/* Formes naturals que el prototip no entén. Es conserva el comportament (F0-F1 el porta tal com és);
-   són a la llista de propostes per a F2. Quan s'arreglin, aquestes proves passen a les de dalt. */
+/* Formes naturals que el motor encara no entén. Quan s'arreglin, aquestes proves passen a les de dalt. */
 describe('limitacions heretades del prototip', () => {
-  it.todo('«vés al sud» / «vés cap al nord»: direcció després del verb d\'anar');
-  it.todo('«vés als horts»: «als» no és a lloc_preposicions');
   it.todo('«parla amb la mare»: només es treu un article del nom del personatge');
   it.todo('«dona-li» i «?» no arriben mai al verb (plega en treu el guionet i l\'interrogant)');
   it.todo('«vés a la real» porta al Camí de La Real, no al monestir');

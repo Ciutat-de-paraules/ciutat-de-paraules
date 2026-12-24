@@ -9,11 +9,13 @@
 # entrada: efectes en entrar-hi si es compleix la condició (atura el camí).
 # escena: imatge de imatges/manifest.yaml (sense extensió). Sense escena, el joc mostra un retall del mapa.
 # mapa: posició al mapa de Ciutat (imatges/brut/mapa-ciutat.jpg, 1344 × 756).
+# interior: lloc sota sostre (de nit no hi surt la frase dels carrers foscos).
 # destacada: el nom sempre visible al mapa. interior_de: es marca al mapa com la sala indicada.
 
 - id: ca_nostra
   nom: Ca vostra
   zona: ciutat
+  interior: true
   natura: versemblant
   descripcio: "Una casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi
     ha l'obrador: {origen.obrador}. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de
@@ -47,6 +49,7 @@
 - id: taller
   nom: Taller d'en Tomeu
   zona: ciutat
+  interior: true
   natura: versemblant
   descripcio: Un obrador fosc que fa olor de pi i d'ullastre. Encenalls pel terra, un banc de
     fuster ple de marques, una garlopa i serres penjades a la paret. Les horabaixes, els veïns
@@ -61,8 +64,9 @@
     encenalls:
       text: Encenalls rinxolats com cabells. En Tomeu diu que són «es cabells de sa fusta».
     caixa:
-      text: "Una caixa de núvia mig acabada. A la tapa, el mestre hi ha tallat lletres que no sap
-        llegir: les ha copiades d'un retaule. Hi dius «AVE MARIA» en veu baixa, i el mestre et
+      # PROPOSTA (F4.1): «en Tomeu» en lloc d'«el mestre».
+      text: "Una caixa de núvia mig acabada. A la tapa, en Tomeu hi ha tallat lletres que no sap
+        llegir: les ha copiades d'un retaule. Hi dius «AVE MARIA» en veu baixa, i en Tomeu et
         mira sorprès."
       mirada: 6
       saber: 15
@@ -182,6 +186,7 @@
 - id: seu_int
   nom: Dins La Seu
   zona: ciutat
+  interior: true
   natura: historica
   font:
     # VERIFICAR: referència general proposada, no consultada (la catedral).
@@ -254,6 +259,7 @@
   # VERIFICAR: «entre l'Almudaina i el barri de Calatrava» (Santa Clara és a llevant de La Seu i l'Almudaina a ponent).
   nom: Convent de Santa Clara
   zona: ciutat
+  interior: true
   natura: historica
   # Pedra fundacional 1256, parròquia de Santa Eulàlia (docs/canon.md §11).
   font:
@@ -335,7 +341,9 @@
       text: Dins la notaria, un home vell dicta i un altre escriu. La ploma grinyola damunt el paper.
       paraula: escriva
     magatzem:
-      text: Sacs de blat de Sicília, bales de llana, gerres d'oli. Una etiqueta diu «Alexandria».
+      # PROPOSTA (F4.1): el protagonista encara no sap de lletra.
+      text: "Sacs de blat de Sicília, bales de llana, gerres d'oli. Un bastaix llegeix una etiqueta en veu
+        alta: «Alexandria»."
   escena: escena-barri-mercantil
   mapa:
     - 525
@@ -346,6 +354,7 @@
   # VERIFICAR: preu del full de paper de Xàtiva (dos diners) el 1498.
   nom: La Llotja
   zona: ciutat
+  interior: true
   natura: historica
   # VERIFICAR: referència general proposada, no consultada.
   font: Enciclopèdia Catalana, entrada «Llotja de Palma»; Enciclopèdia Catalana, entrada «Guillem
@@ -364,8 +373,9 @@
     columnes:
       text: Columnes helicoidals, com cordes de pedra. Fa la impressió que l'edifici respira.
     angel:
+      # PROPOSTA (F4.1): darrera frase.
       text: Sobre el portal, un àngel de pedra amb una filactèria guarda els mercaders. Hi ha lletres
-        llatines que encara no saps llegir.
+        llatines, i de llatí no te n'han ensenyat.
       # PROPOSTA (natura). VERIFICAR: referència general proposada, no consultada (àngel del portal de la Llotja).
       natura: historica
       font: Enciclopèdia Catalana, entrada «Llotja de Palma»
@@ -412,7 +422,8 @@
       text: Embarcacions de vela llatina, pintades de colors.
       paraula: llaut
     galera:
-      text: Una galera amb rems llarguíssims. Diuen que va a Nàpols.
+      # PROPOSTA (F4.1): darrera frase.
+      text: Una galera amb rems llarguíssims. Diuen que demà surt cap a Nàpols, i que du cartes.
     torre:
       text: Lluny, a la boca del port de Portopí, hi ha la torre de senyals. Quan ve una nau, hi fan
         foc o fum.
@@ -589,6 +600,7 @@
 - id: scriptori
   nom: Scriptorium de La Real
   zona: fora
+  interior: true
   natura: versemblant
   descripcio: Pupitres inclinats, pergamins, olor de cera i de tinta. La llum entra d'esbiaix per
     finestres estretes. Fra Antoni, amb la tonsura i les mans tacades, copia un llibre lletra a
@@ -601,8 +613,9 @@
     pergamins:
       text: Fulls de pergamí ratllats amb punta seca. Les majúscules són vermelles i blaves.
     faristol:
-      text: Al faristol hi ha un llibre obert en català, no en llatí. Hi llegeixes, amb esforç, el nom
-        de «Ramon».
+      # PROPOSTA (F4.1): darrera frase.
+      text: "Al faristol hi ha un llibre obert en català, no en llatí. Fra Antoni t'hi assenyala un nom:
+        «Ramon»."
       mirada: 5
       saber: 10
   escena: escena-la-real

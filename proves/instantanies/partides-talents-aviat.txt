@@ -4,8 +4,8 @@
 › al·lot
   [sys] D'on ve la teva família?
     1. Fill de paraires (+2 Oïda, +1 Mirada)
-    2. Fill de mariners del moll (+2 Cortesia, +1 Memòria)
-    3. Fill d'hortolans del raval (+2 Mirada, +1 Memòria)
+    2. Fill de mariners (+2 Cortesia, +1 Memòria)
+    3. Fill d'hortolans (+2 Mirada, +1 Memòria)
 › 2
   [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
     
@@ -115,7 +115,7 @@
     Clica un talent, o escriu «talents <nom>», per veure què fa i què cal per aprendre'l.
 › fitxa
   [sys] Pere — Escoltador de rondalles (nivell II)
-    Fill de mariners del moll
+    Fill de mariners
     Saber: 195 / 350 · Ànim: 12/12 · Diners: 3 · Paper: 0
     
     Memòria 5 ■■■■■□□□□□ recordar rondalles, refranys i fórmules

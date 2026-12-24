@@ -15,7 +15,8 @@
 - id: mariners
   nom: mariners
   de: "de mariners"
-  etiqueta: "{g:Fill|Filla} de mariners del moll"
+  # PROPOSTA (F4.1): sense «del moll» (Ca vostra és a la parròquia de Sant Miquel).
+  etiqueta: "{g:Fill|Filla} de mariners"
   estadistiques: { cor: 2, mem: 1 }
   obrador: xarxes per adobar, un rem esquerdat i una alfàbia de sal
   pare: Ton pare és a la mar, a un llaüt que pesca devers Portopí.
@@ -24,7 +25,8 @@
 - id: hortolans
   nom: hortolans
   de: "d'hortolans"
-  etiqueta: "{g:Fill|Filla} d'hortolans del raval"
+  # PROPOSTA (F4.1): sense «del raval».
+  etiqueta: "{g:Fill|Filla} d'hortolans"
   estadistiques: { mir: 2, mem: 1 }
   obrador: paneres de cols i naps, i aixades recolzades a la paret
   pare: Ton pare és a l'hort, fora la Porta Pintada.

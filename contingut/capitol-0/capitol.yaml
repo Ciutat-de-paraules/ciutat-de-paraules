@@ -2,7 +2,7 @@
 # Marques del text: vegeu contingut/LLEGEIX-ME.md
 id: capitol_0
 titol: Ciutat de Paraules
-subtitol: Pròleg · Ciutat de Mallorca, desembre de MCCCCXCVIII · prototip
+subtitol: Pròleg · Ciutat de Mallorca, desembre de MCCCCXCVIII
 
 sala_inicial: ca_nostra
 # On es pot dormir per recuperar l'Ànim.
@@ -11,6 +11,8 @@ sala_descans: ca_nostra
 # Dia de desembre i hora (minuts des de mitjanit: 420 = les 7 del matí).
 dia: 21
 minut: 420
+# La data no passa del 23 fins que comença la nit de Nadal (q6).
+limit_dia: { dia: 23, fins_missio: q6 }
 diners: 1
 anim: 10
 estadistiques: { mem: 4, eng: 4, oid: 4, mir: 4, cor: 4 }
