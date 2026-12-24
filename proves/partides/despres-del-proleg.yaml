@@ -1,5 +1,5 @@
 # Continua la partida del pròleg: talents, gèneres desbloquejats, cansament, paper i portes de nit.
-# No és una partida automàtica de capítol: la fa servir la prova diferencial contra el prototip.
+# No és una partida automàtica de capítol: la fa servir la prova d'instantània.
 abans: capitol-0.yaml
 llavor: 23
 ordres:

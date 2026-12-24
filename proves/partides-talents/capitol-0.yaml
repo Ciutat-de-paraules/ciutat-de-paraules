@@ -1,7 +1,7 @@
 # Partida automàtica de l'especialista en talents (F3b): explora gairebé tot, posa els quatre punts
 # al camí de Cancelleria i arriba al rang IV abans de la Sibil·la. Escriu una crònica (can3) i fa un
 # encàrrec d'escrivà (can4, missió opcional qe2). «npm run partida» la juga i en comprova el final.
-# No la fa servir la prova diferencial: el prototip no té els rangs IV i V.
+# També la fa servir la prova d'instantània.
 capitol: capitol-0
 llavor: 11
 ordres:

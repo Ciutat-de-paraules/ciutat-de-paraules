@@ -1,5 +1,5 @@
 # Partida automàtica del pròleg sencer: les vuit missions, de principi a fi.
-# «npm run partida» la juga i comprova el resultat. També la fa servir la prova diferencial contra el prototip.
+# «npm run partida» la juga i comprova el resultat. També la fa servir la prova d'instantània.
 capitol: capitol-0
 llavor: 7
 ordres:

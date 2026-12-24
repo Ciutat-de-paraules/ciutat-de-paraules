@@ -10,7 +10,7 @@ import { createServer } from 'vite';
 import { carregaContingut } from '../src/contingut/carrega.ts';
 import { Motor } from '../src/motor/motor.ts';
 import { generadorAleatori } from '../proves/suport/aleatori.ts';
-import { llegeixGuio } from '../proves/suport/compara.ts';
+import { llegeixGuio } from '../proves/suport/guio.ts';
 import { ARREL, llegeixFitxersContingut } from './llegeix-contingut.ts';
 
 const DIR = join(ARREL, 'proves/captures');

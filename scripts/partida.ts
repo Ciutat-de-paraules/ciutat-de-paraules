@@ -11,7 +11,7 @@ import { carregaContingut, type Contingut } from '../src/contingut/carrega.ts';
 import type { Estat } from '../src/motor/estat.ts';
 import { Motor, type Magatzem } from '../src/motor/motor.ts';
 import { textPla } from '../src/motor/sortida.ts';
-import { type Final, llegeixGuio } from '../proves/suport/compara.ts';
+import { type Final, llegeixGuio } from '../proves/suport/guio.ts';
 import { jugaClics, llegeixGuioClics } from '../proves/suport/clics.ts';
 import { generadorAleatori } from '../proves/suport/aleatori.ts';
 import { ARREL, DIR_CONTINGUT, llegeixFitxersContingut } from './llegeix-contingut.ts';

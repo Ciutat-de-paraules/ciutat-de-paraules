@@ -1,0 +1,310 @@
+› Aina
+  [sys] Ets al·lot o al·lota?
+  = ca_nostra · dia 21 · minut 420 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [] · missions []
+› al·lota
+  [sys] D'on ve la teva família?
+    1. Filla de paraires (+2 Oïda, +1 Mirada)
+    2. Filla de mariners del moll (+2 Cortesia, +1 Memòria)
+    3. Filla d'hortolans del raval (+2 Mirada, +1 Memòria)
+› 1
+  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+    
+    Tens onze anys. Et dius Aina i ets filla de paraires. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
+  [hint] Escriu ajuda per veure els comandaments. Comença parlant amb sa mare. Pots clicar les paraules subratllades.
+  [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: velló de llana esperant les pintes de cardar, i el teler vell de la padrina. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a l'obrador del carrer, cardant llana per a un mercader.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
+  (imatges: escena ca_nostra)
+› parla mare
+  [npc] Sa mare: «Filla meva, vés a dur aquest fardell de llana a N'Aina, la sastressa del mercat. Ho tenia encomanat d'ahir. I no t'aturis a badar amb es mariners, eh?» El mercat és cap al sud, passada la farga.
+  [gain] Reps: fardell de llana.
+  [quest] ¶ Missió nova: Un encàrrec de ca nostra. Du el fardell de llana a N'Aina, al mercat (dona fardell a aina).
+  (imatges: retrat mare)
+  = ca_nostra · dia 21 · minut 425 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
+› s
+  [room] Carrer de la FargaEl carrer ressona de cops de martell. A la farga de mestre Jordi, la fornal crema i la manxa bufa com un bou cansat. En Miquel, l'aprenent, bat una peça damunt l'enclusa, amb el davantal de cuiro cremat de guspires.Hi ha: En Miquel.Pots examinar: enclusa, fornal, ferradures.Sortides: nord (Ca vostra) · sud (Plaça del Mercat)
+  (imatges: retrat null, escena farga)
+  = farga · dia 21 · minut 435 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
+› s
+  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
+  (imatges: retrat null, escena mercat)
+  = mercat · dia 21 · minut 445 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
+› dona fardell a aina
+  [npc] N'Aina: «Llana bona, sí senyor. Té, dos diners per tu, i digues a ta mare que la setmana que ve n'hi vull més.» Et mira de cap a peus: «Tu que tens ulls tan curiosos... En Tomeu, es fuster, conta rondalles ses horabaixes.»
+  [gain] ❧ Paraula nova al teu quadern: paraire — Artesà que prepara i adoba la llana abans i després de teixir-la. Ofici clau de la Ciutat medieval.
+  [quest] ¶ Missió completada: Un encàrrec de ca nostra.
+  [gain] +50 de saber.
+  (imatges: retrat francina)
+  = mercat · dia 21 · minut 445 · saber 55 · nivell 1 · ànim 10 · diners 3 · paper 0 · duu [] · missions [q1:2]
+› compra coca
+  [gain] Reps: coca.
+  = mercat · dia 21 · minut 445 · saber 55 · nivell 1 · ànim 10 · diners 2 · paper 0 · duu [coca] · missions [q1:2]
+› vés a ca vostra
+  [sys] Camines: Carrer de la Farga → Ca vostra.
+  [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: velló de llana esperant les pintes de cardar, i el teler vell de la padrina. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a l'obrador del carrer, cardant llana per a un mercader.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
+  (imatges: retrat null, retrat null, escena ca_nostra)
+  = ca_nostra · dia 21 · minut 465 · saber 55 · nivell 1 · ànim 10 · diners 2 · paper 0 · duu [coca] · missions [q1:2]
+› e
+  [room] Taller d'en TomeuUn obrador fosc que fa olor de pi i d'ullastre. Encenalls pel terra, un banc de fuster ple de marques, una garlopa i serres penjades a la paret. Les horabaixes, els veïns s'hi aturen a escoltar en Tomeu, que conta les rondalles del seu padrí com ningú del barri.Hi ha: En Tomeu.Pots examinar: banc, encenalls, caixa.Sortides: oest (Ca vostra)
+  (imatges: retrat null, escena taller)
+  = taller · dia 21 · minut 475 · saber 55 · nivell 1 · ànim 10 · diners 2 · paper 0 · duu [coca] · missions [q1:2]
+› parla tomeu
+  [npc] En Tomeu: «Seu, seu, que te'n contaré una.» Deixa la garlopa i comença:Això era i no era, bon viatge faci la cadernera... Hi havia un fuster de Ciutat que mai no tenia prou mans per a la feina. Una nit de Sant Joan, un vell li vengué una botelleta amb fameliars dedins. «Destapa-la i faran tota sa feina que vulguis», li digué. El fuster la destapà i en sortiren dotzenes de dimonions vermells cridant: «Feina o menjar! Feina o menjar!» En una hora li feren les portes, les caixes i les bigues de tot un any. Però no s'aturaven mai: «Feina o menjar!» El fuster, desesperat, ja no sabia què manar-los. Aleshores sa dona, que era més llesta que ell, s'arrabassà un cabell arrissat i els digué: «Posau-me aquest cabell ben dret.» Els fameliars s'hi posaren, l'estiraren, el banyaren, el planxaren... i encara hi són. I conte contat, ja és acabat.«Ara tu. Torna-me-la a contar, amb ses teves paraules, i no te deixis es fameliars. Comença amb una fórmula d'obertura i acaba amb una de tancament.» (escriu rondalla)
+  [quest] ¶ Missió nova: La rondalla del fuster. Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
+  [gain] ❧ Paraula nova al teu quadern: rondalla — Narració popular de transmissió oral, de meravelles, de por o d'enginy.
+  [gain] ❧ Paraula nova al teu quadern: fameliar — Dimoniet servidor del folklore mallorquí: fa qualsevol feina, però no s'atura mai de demanar-ne més.
+  [hint] Pots preguntar-li sobre: fameliars, rondalles, bellver.
+  (imatges: retrat llorenc)
+  = taller · dia 21 · minut 480 · saber 65 · nivell 1 · ànim 10 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:1]
+› escriu rondalla
+  [sys] Compons una rondalla. Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  (imatges: escena escriptori)
+› Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+› Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
+› El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
+› Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
+› fi
+  [bell] ✠ Les campanes toquen a Tèrcia.
+  [report] Valoració de la rondalla
+    ✓ Fórmula d'obertura
+    ✓ Fórmula de tancament
+    ✓ Motiu de meravella
+    ✓ Situada a l'illa
+    ✓ Llargària (88/60 paraules)
+    ❧ Paraules del quadern: fameliar (+5)
+    Memòria ×0.96
+    Qualitat: 100/100 — Excel·lent
+  [npc] En Tomeu: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»
+  [quest] ¶ Missió completada: La rondalla del fuster.
+  [lvl] ❧ S'obre la branca de talents de la Prosa.
+  [gain] +130 de saber.
+  [lvl] ❦ Has pujat a nivell II: Escoltadora de rondalles. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
+  (imatges: escena taller)
+  = taller · dia 21 · minut 540 · saber 195 · nivell 2 · ànim 12 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2]
+› aprèn ron1
+  [lvl] ❧ Aprens Això era i no era (Rondaller): +15% de qualitat a les rondalles.
+› vés a horts
+  [sys] Camines: Ca vostra → Porta Pintada → Horts i possessions.
+  [room] Horts i possessionsHorts regats amb sínies, garrovers, oliveres i ametlers nus que floriran pel gener. Una mula fa voltes a una sínia amb els ulls tapats; més enllà, un molí de vent mol el blat. Una pagesa jove cull cols i canta.Hi ha: Na Margalida.Pots examinar: sinia, possessio.Sortides: sud (Porta Pintada) · nord (Camí de La Real)
+  (imatges: retrat null, retrat null, retrat null, escena horts)
+  = horts · dia 21 · minut 580 · saber 195 · nivell 2 · ànim 12 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2]
+› parla margalida
+  [npc] Na Margalida: Deixa la panera i et mira amb els ulls rient. Llavors gloseja:Infant que véns de Ciutat
+    i encara no saps glosar,
+    escolta bé sa pagesa
+    que t'ensenyarà a rimar.«Ara tu. Quatre versos de set síl·labes, comptant fins a s'última síl·laba forta, i que rimin es segon i es quart. Tu respon-me i ja veurem.» (escriu glosa)
+  [quest] ¶ Missió nova: La glosadora dels horts. Respon el desafiament de Na Margalida amb una glosa, als horts (escriu glosa).
+  [gain] ❧ Paraula nova al teu quadern: glosa — Composició popular improvisada; a Mallorca, sovint una quarteta de set síl·labes que rima el 2n i el 4t vers.
+  [hint] Pots preguntar-li sobre: glosa, possessió, horabaixa.
+  (imatges: retrat margalida)
+  = horts · dia 21 · minut 585 · saber 200 · nivell 2 · ànim 12 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2 q3:1]
+› pregunta margalida sobre glosa
+  [npc] Na Margalida: «Sa glosa mallorquina té quatre versos de set. Compta fins a s'última síl·laba forta: 'Ciu-tat' és aguda, 'pa-ge-sa' és plana, i de plana no compta s'última. Quan dues vocals se toquen entre paraules, se poden ajuntar: això és sa sinalefa.»
+  (imatges: retrat margalida)
+  = horts · dia 21 · minut 590 · saber 200 · nivell 2 · ànim 12 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2 q3:1]
+› escriu glosa
+  [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
+  [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)
+  (imatges: escena escriptori)
+› Ja veig que tens bona oïda
+› i lligues bé sa cançó;
+› torna quan vulguis, infant,
+› que glosarem tu i jo.
+  [report] Valoració de la glosa
+    ✓ v.1: 7 síl·labes · final «-ida»
+    ✓ v.2: 7 síl·labes · final «-o»
+    ✓ v.3: 7 síl·labes · final «-ant»
+    ✓ v.4: 7 síl·labes · final «-o»
+    ✓ rima v.2–v.4: consonant
+    ❧ Paraules del quadern: glosa (+5)
+    Oïda ×1.04
+    Qualitat: 100/100 — Excel·lent
+  [npc] Na Margalida riu i respon:Ja veig que tens bona oïda
+    i lligues bé sa cançó;
+    torna quan vulguis, infant,
+    que glosarem tu i jo.
+  [quest] ¶ Missió completada: La glosadora dels horts.
+  [lvl] ❧ S'obre la branca de talents del Vers.
+  [gain] +130 de saber.
+  (imatges: escena horts)
+  = horts · dia 21 · minut 620 · saber 330 · nivell 2 · ànim 9 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2 q3:2]
+› vés a la farga
+  [sys] Camines: Porta Pintada → Ca vostra → Carrer de la Farga.
+  [room] Carrer de la FargaEl carrer ressona de cops de martell. A la farga de mestre Jordi, la fornal crema i la manxa bufa com un bou cansat. En Miquel, l'aprenent, bat una peça damunt l'enclusa, amb el davantal de cuiro cremat de guspires.Hi ha: En Miquel.Pots examinar: enclusa, fornal, ferradures.Sortides: nord (Ca vostra) · sud (Plaça del Mercat)
+  (imatges: retrat null, retrat null, retrat null, escena farga)
+  = farga · dia 21 · minut 660 · saber 330 · nivell 2 · ànim 9 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2 q3:2]
+› parla miquel
+  [npc] En Miquel: «Ei! Me diuen que ara gloses. Me fas una glosa per sa farga? Que parli des ferro o des foc, i la cantaré a sa Festa de l'Estendard.» (escriu glosa)
+  [quest] ¶ Missió nova: Una glosa per a la farga. Fes una glosa per a en Miquel que parli del ferro o del foc, a la farga (escriu glosa).
+  [hint] Pots preguntar-li sobre: ferro, festa.
+  (imatges: retrat miquel)
+  = farga · dia 21 · minut 665 · saber 330 · nivell 2 · ànim 9 · diners 2 · paper 0 · duu [coca] · missions [q1:2 q2:2 q3:2 qj:1]
+› menja
+  [gain] Menges la coca. Ànim +4.
+  = farga · dia 21 · minut 665 · saber 330 · nivell 2 · ànim 12 · diners 2 · paper 0 · duu [] · missions [q1:2 q2:2 q3:2 qj:1]
+› escriu glosa
+  [sys] Compons una glosa. Quarteta: 4 versos de 7 síl·labes (fins a l'última tònica). Rimen el 2n i el 4t.
+  [hint] Escriu un vers per línia. 4 versos. (cancel·la per deixar-ho)
+  (imatges: escena escriptori)
+› Ja veig que tens bona oïda
+› i lligues bé sa cançó;
+› el ferro bat el ferrer,
+› que glosarem tu i jo.
+  [report] Valoració de la glosa
+    ✓ v.1: 7 síl·labes · final «-ida»
+    ✓ v.2: 7 síl·labes · final «-o»
+    ✓ v.3: 7 síl·labes · final «-er»
+    ✓ v.4: 7 síl·labes · final «-o»
+    ✓ rima v.2–v.4: consonant
+    ❧ Paraules del quadern: glosa (+5)
+    Oïda ×1.04
+    Qualitat: 100/100 — Excel·lent
+  [npc] En Miquel: «Ha! Aquesta la cantaré a sa Festa! Té, un diner, que no tenc res més.»
+  [quest] ¶ Missió completada: Una glosa per a la farga.
+  [gain] +110 de saber.
+  [lvl] ❦ Has pujat a nivell III: Aprenenta de lletra. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
+  (imatges: escena farga)
+  = farga · dia 21 · minut 695 · saber 440 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [] · missions [q1:2 q2:2 q3:2 qj:2]
+› aprèn ron2
+  [lvl] ❧ Aprens Vetlada vora el foc (Rondaller): +1 Memòria.
+› vés al barri mercantil
+  [sys] Camines: Plaça del Mercat → Barri Mercantil.
+  [room] Barri MercantilCarrers de cases altes amb portals de pedra i escuts, magatzems i botigues de mercaders. A la porta d'una notaria, un al·lot de la teva edat amb els dits tacats de tinta fa veure que no et veu: és en Guillem, l'aprenent del notari.Hi ha: En Guillem.Pots examinar: notaria, magatzem.Sortides: est (Plaça del Mercat) · oest (La Llotja) · sud (Portal de l'Almudaina)
+  (imatges: retrat null, retrat null, escena barri)
+  = barri · dia 21 · minut 715 · saber 440 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [] · missions [q1:2 q2:2 q3:2 qj:2]
+› parla guillem
+  [npc] En Guillem: «Tu? Aprendre de lletra? A veure si endevines això, llavors:Som blanca i som negra,
+    parl i no tenc boca;
+    qui no me sap llegir
+    de jo no en treu cosa.Què som?» (respon <paraula>)
+  [quest] ¶ Missió nova: L'endevinalla d'en Guillem. Respon l'endevinalla d'en Guillem al Barri Mercantil (respon <paraula>).
+  [gain] ❧ Paraula nova al teu quadern: endevinalla — Joc de paraules en què s'ha d'endevinar una cosa a partir d'una descripció enganyosa.
+  [hint] Pots preguntar-li sobre: estudi, notari.
+  [bell] ✠ Toquen a Sexta: és migdia.
+  (imatges: retrat guillem)
+  = barri · dia 21 · minut 720 · saber 445 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [] · missions [q1:2 q2:2 q3:2 qj:2 qt:1]
+› respon un llibre
+  [npc] En Guillem arruga el nas. «Hm. Sí, sa lletra escrita. Qualcú t'ho ha dit.» Però et dona una tauleta de cera vella: «Per practicar. No la perdis.»
+  [gain] Reps: tauleta de cera.
+  [quest] ¶ Missió completada: L'endevinalla d'en Guillem.
+  [gain] +40 de saber.
+  = barri · dia 21 · minut 720 · saber 485 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [tauleta] · missions [q1:2 q2:2 q3:2 qj:2 qt:2]
+› vés a santa clara
+  [sys] Camines: Plaça del Mercat → Davant La Seu → Convent de Santa Clara.
+  [room] Convent de Santa ClaraUn carrer estret de la parròquia de Santa Eulàlia, entre l'Almudaina i el barri de Calatrava, duu al convent de les clarisses, fundat en temps del rei en Jaume. Les monges viuen en clausura: només es pot parlar amb elles al locutori, a través d'una reixa de ferro. Pel torn surten dolços i, de vegades, lliçons.Hi ha: Sor Caterina.Pots examinar: reixa, torn, retaule.Sortides: oest (Davant La Seu)
+  (imatges: retrat null, retrat null, retrat null, escena santa_clara)
+  = santa_clara · dia 21 · minut 750 · saber 485 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [tauleta] · missions [q1:2 q2:2 q3:2 qj:2 qt:2]
+› parla caterina
+  [npc] Sor Caterina: «Vols aprendre de lletra? Bé. Primer s'aprèn a mirar, després a copiar, i a la fi a escriure.» Per la reixa, t'allarga una tauleta de cera i et dicta, a poc a poc, el començament d'un llibre de mestre Ramon Llull:En tristícia e en llanguiment estava un home en estranya terra.«Copia-ho tal com és, lletra per lletra. Qui copia no corregeix l'autor.» (copia)
+  [quest] ¶ Missió nova: Lletres de Santa Clara. Copia el fragment que et dicta Sor Caterina, al locutori de Santa Clara (copia).
+  [hint] Pots preguntar-li sobre: clara, lletres, llull.
+  (imatges: retrat caterina)
+  = santa_clara · dia 21 · minut 755 · saber 485 · nivell 3 · ànim 14 · diners 3 · paper 0 · duu [tauleta] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:1]
+› copia
+  [sys] Copia exactament (accents inclosos):En tristícia e en llanguiment estava un home en estranya terra.
+› En tristícia e en llanguiment estava un home en estranya terra.
+  [report] Còpia
+    Original: En tristícia e en llanguiment estava un home en estranya terra.
+    La teva: En tristícia e en llanguiment estava un home en estranya terra.
+    Fidelitat: 100% (necessària: 89%, segons la teva Mirada)
+  [npc] Sor Caterina ho mira molt de prop a través de la reixa i assenteix. «Ni una lletra fora de lloc. Tens mans de copista. Té: una ploma, un tinter i dos fulls. A partir d'ara, ja saps de lletra. Fes-ne bon ús.»
+  [gain] Reps: ploma d'oca.
+  [gain] Reps: tinter de banya.
+  [gain] Reps 2 fulls de paper.
+  [quest] ¶ Missió completada: Lletres de Santa Clara.
+  [gain] +140 de saber.
+  [lvl] ❦ Has pujat a nivell IV: Copista. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
+  = santa_clara · dia 21 · minut 785 · saber 625 · nivell 4 · ànim 16 · diners 3 · paper 2 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2]
+› aprèn ron3
+  [lvl] ❧ Aprens Veu del poble (Rondaller): Les rondalles donen un 50% més de saber.
+› vés al moll
+  [sys] Camines: Davant La Seu → Plaça del Mercat → Barri Mercantil → La Llotja → El Moll.
+  [room] El MollFusta mullada, quitrà, peix i crits. Galeres i naus carreguen llana i oli; els llaüts dels pescadors s'amunteguen a la vora. Asseguda damunt un rotlle de cordes, una dona gran, vestida de negre, mira la mar: Madò Joana.Hi ha: Madò Joana.Pots examinar: llauts, galera, torre.Sortides: nord (La Llotja)
+  (imatges: retrat null, retrat null, retrat null, retrat null, retrat null, escena port)
+  = port · dia 21 · minut 835 · saber 625 · nivell 4 · ànim 16 · diners 3 · paper 2 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2]
+› parla joana
+  [npc] Madò Joana: «Ai, que me diuen que ja saps escriure! Me faries una carta per mon fill Pere? Digues-li que sa mare està bé, que enyor, i que torni per Sant Joan. Comença com cal, 'Molt amat fill', i acaba amb es lloc i sa data, que així ho fan es notaris.» (escriu carta — necessites ploma, tinter i paper)
+  [quest] ¶ Missió nova: Carta per a la mar. Escriu una carta de Madò Joana per al seu fill Pere (escriu carta) i dona-li-la, al moll.
+  [hint] Pots preguntar-li sobre: sibil·la, pere, madò.
+  (imatges: retrat joana)
+  = port · dia 21 · minut 840 · saber 625 · nivell 4 · ànim 16 · diners 3 · paper 2 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:1]
+› escriu carta
+  [sys] Compons una carta. Salutació («Molt amat fill»), cos de més de 40 paraules, comiat («Vostra mare», «Déu vos guard») i datació («Escrita a Ciutat de Mallorca, a ... de desembre»).
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  (imatges: escena escriptori)
+› Molt amat fill Pere, vostra mare està bé, gràcies a Déu, i us enyora cada dia que passa.
+› Al moll tothom demana per la galera i per vosaltres, i jo prec a la Mare de Déu que torneu sa i salvo per Sant Joan.
+› Déu vos guard, fill meu. Vostra mare.
+› Escrita a Ciutat de Mallorca, a XXI de desembre.
+› fi
+  [bell] ✠ Toquen a Nona; l'horabaixa comença.
+  [report] Valoració de la carta
+    ✓ Salutació
+    ✓ Destinatari (Pere)
+    ✓ Cos (60/40 paraules)
+    ✓ Comiat
+    ✓ Lloc i data
+    Cortesia ×0.96
+    Qualitat: 96/100 — Excel·lent
+  [gain] Reps: carta per a en Pere.
+  [sys] Plegues la carta i la segelles amb una gota de cera. Ara l'has de donar a Madò Joana.
+  [gain] +48 de saber.
+  (imatges: escena port)
+  = port · dia 21 · minut 900 · saber 673 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter, carta] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:1]
+› dona carta a joana
+  [npc] Madò Joana agafa la carta amb les dues mans, com si fos pa beneit. No la sap llegir, però te la fa llegir dues vegades en veu alta, i plora una mica. «Déu t'ho pac. Ara te'n diré una que no se pot escriure: sa de sa Sibil·la. Sa nit de Nadal, ves a La Seu.»
+  [gain] ❧ Paraula nova al teu quadern: Sibil·la — Cant de les matines de Nadal sobre els senyals del Judici, posat en boca de la sibil·la Eritrea.
+  [quest] ¶ Missió completada: Carta per a la mar.
+  [npc] Han passat uns dies. Sa mare t'avisa: «Aquest vespre és sa nit de Nadal. Anirem a matines a La Seu; diuen que enguany canta la Sibil·la un infant de veu d'àngel.»
+  [hint] (Ets a ca vostra. La Seu és al sud: farga, mercat i La Seu.)
+  [quest] ¶ Missió nova: La nit de la Sibil·la. Ves a La Seu i entra-hi: és la nit de Nadal.
+  [gain] +120 de saber.
+  (imatges: retrat joana)
+  = ca_nostra · dia 24 · minut 1290 · saber 798 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:1]
+› vés a la seu
+  [sys] Camines: Carrer de la Farga → Plaça del Mercat → Davant La Seu.
+  [room] Davant La SeuLa Seu s'aixeca damunt la murada de la mar, tan alta que sembla que estiri el cel. Als peus de la façana encara hi treballen picapedrers: les obres fa més de dos-cents anys que duren. Al costat de la mar s'obre el Portal del Mirador, ple d'escultures. Pots entrar a dins. És de nit; els carrers s'il·luminen amb llànties d'oli.Pots examinar: portal, bastides, mar.Sortides: nord (Plaça del Mercat) · oest (Portal de l'Almudaina) · est (Convent de Santa Clara) · dins (Dins La Seu)
+  (imatges: retrat null, retrat null, retrat null, escena seu)
+  = seu · dia 24 · minut 1320 · saber 798 · nivell 4 · ànim 13 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:1]
+› entra
+  [room] Dins La Seu — Matines de NadalLa nau és plena de gent i de fred. Hi ha la teva família, en Tomeu el fuster, N'Aina, en Miquel amb la cara neta per una vegada, Madò Joana amb un mocador nou. Fins i tot en Guillem, que fa veure que no et veu. Sor Caterina no hi és, perquè les clarisses viuen en clausura, però t'ha promès que resaria per tu. Els ciris fan tremolar les ombres a les columnes.
+  [npc] Llavors, de la foscor, surt un infant vestit amb una túnica i amb una espasa nua a les mans. Puja a la trona. Silenci. I canta, amb una veu que sembla venir de molt lluny:Al jorn del Judici
+    parrà qui haurà fet servici.
+  [sys] Escoltes cada síl·laba. Comptes, sense voler, els accents. Entens que aquelles paraules han passat de boca en boca durant segles, com les rondalles d'en Tomeu, com les gloses de Na Margalida. I que ara també passen per tu.
+  [quest] ¶ Missió completada: La nit de la Sibil·la.
+  [gain] +150 de saber.
+  [lvl] ❦ Has pujat a nivell V: Escrivana. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
+  [lvl] FI DEL PRÒLEG
+    Has fet 4 obres. Ets Escrivana, nivell V.
+    Capítol I (en disseny): L'Estudi General — la Festa de l'Estendard, el lul·lisme i la primera crònica.
+    Pots continuar explorant Ciutat.
+  (imatges: escena null, retrat null)
+  = seu_int · dia 24 · minut 1325 · saber 948 · nivell 5 · ànim 18 · diners 3 · paper 1 · duu [tauleta, ploma, tinter] · missions [q1:2 q2:2 q3:2 qj:2 qt:2 q4:2 q5:2 q6:2]
+› aprèn tro1
+  [lvl] ❧ Aprens Cobla (Trobador): Desbloqueja la «cobla»: vuit versos de vuit síl·labes amb rimes encreuades.
+› missions
+  [sys] Diari
+    ✓ Un encàrrec de ca nostra
+    ✓ La rondalla del fuster
+    ✓ La glosadora dels horts
+    ✓ Lletres de Santa Clara
+    ✓ Carta per a la mar
+    ✓ La nit de la Sibil·la
+    ✓ Una glosa per a la farga
+    ✓ L'endevinalla d'en Guillem
+› fitxa
+  [sys] Aina — Escrivana (nivell V)
+    Filla de paraires
+    Saber: 948 / 1300 · Ànim: 18/18 · Diners: 3 · Paper: 1
+    
+    Memòria 5 ■■■■■□□□□□ recordar rondalles, refranys i fórmules
+    Enginy 4 ■■■■□□□□□□ resoldre, argumentar, endevinar
+    Oïda 6 ■■■■■■□□□□ ritme, rima i so de la llengua
+    Mirada 5 ■■■■■□□□□□ observar detalls i descriure
+    Cortesia 4 ■■■■□□□□□□ tracte amb estaments i oficis
+    
+    Tens 4 punt(s) per millorar una estadística (millora memòria | enginy | oïda | mirada | cortesia).
+› obres
+  [sys] 1. rondalla — 100/100 (Excel·lent), 21 de desembre
+    2. glosa — 100/100 (Excel·lent), 21 de desembre
+    3. glosa — 100/100 (Excel·lent), 21 de desembre
+    4. carta — 96/100 (Excel·lent), 21 de desembre

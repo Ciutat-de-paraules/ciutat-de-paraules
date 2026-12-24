@@ -1,0 +1,127 @@
+› Pere
+  [sys] Ets al·lot o al·lota?
+  = ca_nostra · dia 21 · minut 420 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [] · missions []
+› al·lot
+  [sys] D'on ve la teva família?
+    1. Fill de paraires (+2 Oïda, +1 Mirada)
+    2. Fill de mariners del moll (+2 Cortesia, +1 Memòria)
+    3. Fill d'hortolans del raval (+2 Mirada, +1 Memòria)
+› 2
+  [intro] Ciutat de Mallorca, dia XXI de desembre de l'any de la Nativitat de Nostre Senyor MCCCCXCVIII. Fa dos-cents seixanta-nou anys que el rei en Jaume entrà a Ciutat, diuen que per la Porta Pintada; fa quinze que el rei Ferran donà privilegi a l'Estudi General. Les campanes de La Seu marquen les hores i la vida.
+    
+    Tens onze anys. Et dius Pere i ets fill de mariners. No saps de lletra, però tens orelles per a totes les veus de Ciutat. Aquest hivern començarà la teva història.
+  [hint] Escriu ajuda per veure els comandaments. Comença parlant amb sa mare. Pots clicar les paraules subratllades.
+  [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: xarxes per adobar, un rem esquerdat i una alfàbia de sal. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a la mar, a un llaüt que pesca devers Portopí.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
+  (imatges: escena ca_nostra)
+› parla mare
+  [npc] Sa mare: «Fill meu, vés a dur aquest fardell de llana a N'Aina, la sastressa del mercat. Ho tenia encomanat d'ahir. I no t'aturis a badar amb es mariners, eh?» El mercat és cap al sud, passada la farga.
+  [gain] Reps: fardell de llana.
+  [quest] ¶ Missió nova: Un encàrrec de ca nostra. Du el fardell de llana a N'Aina, al mercat (dona fardell a aina).
+  (imatges: retrat mare)
+  = ca_nostra · dia 21 · minut 425 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
+› s
+  [room] Carrer de la FargaEl carrer ressona de cops de martell. A la farga de mestre Jordi, la fornal crema i la manxa bufa com un bou cansat. En Miquel, l'aprenent, bat una peça damunt l'enclusa, amb el davantal de cuiro cremat de guspires.Hi ha: En Miquel.Pots examinar: enclusa, fornal, ferradures.Sortides: nord (Ca vostra) · sud (Plaça del Mercat)
+  (imatges: retrat null, escena farga)
+  = farga · dia 21 · minut 435 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
+› s
+  [room] Plaça del MercatParades de verdura, peix salat, figues seques, oli i roba. La cridòria és un mar de veus. N'Aina, la sastressa, té la taula davall una vela; la fornera ven coques calentes.Hi ha: N'Aina, La fornera.Pots examinar: parades, gent.Sortides: nord (Carrer de la Farga) · sud (Davant La Seu) · oest (Barri Mercantil)
+  (imatges: retrat null, escena mercat)
+  = mercat · dia 21 · minut 445 · saber 0 · nivell 1 · ànim 10 · diners 1 · paper 0 · duu [fardell] · missions [q1:1]
+› dona fardell a aina
+  [npc] N'Aina: «Llana bona, sí senyor. Té, dos diners per tu, i digues a ta mare que la setmana que ve n'hi vull més.» Et mira de cap a peus: «Tu que tens ulls tan curiosos... En Tomeu, es fuster, conta rondalles ses horabaixes.»
+  [gain] ❧ Paraula nova al teu quadern: paraire — Artesà que prepara i adoba la llana abans i després de teixir-la. Ofici clau de la Ciutat medieval.
+  [quest] ¶ Missió completada: Un encàrrec de ca nostra.
+  [gain] +50 de saber.
+  (imatges: retrat francina)
+  = mercat · dia 21 · minut 445 · saber 55 · nivell 1 · ànim 10 · diners 3 · paper 0 · duu [] · missions [q1:2]
+› vés a ca vostra
+  [sys] Camines: Carrer de la Farga → Ca vostra.
+  [room] Ca vostraUna casa estreta d'un carreró de la parròquia de Sant Miquel. A la planta baixa hi ha l'obrador: xarxes per adobar, un rem esquerdat i una alfàbia de sal. Amunt, la cambra on dormiu tots. Pel portal entren l'olor de fum i les veus del carrer. Ton pare és a la mar, a un llaüt que pesca devers Portopí.Hi ha: Sa mare.Pots examinar: foc, obrador, finestra.Sortides: nord (Porta Pintada) · sud (Carrer de la Farga) · est (Taller d'en Tomeu)
+  (imatges: retrat null, retrat null, escena ca_nostra)
+  = ca_nostra · dia 21 · minut 465 · saber 55 · nivell 1 · ànim 10 · diners 3 · paper 0 · duu [] · missions [q1:2]
+› e
+  [room] Taller d'en TomeuUn obrador fosc que fa olor de pi i d'ullastre. Encenalls pel terra, un banc de fuster ple de marques, una garlopa i serres penjades a la paret. Les horabaixes, els veïns s'hi aturen a escoltar en Tomeu, que conta les rondalles del seu padrí com ningú del barri.Hi ha: En Tomeu.Pots examinar: banc, encenalls, caixa.Sortides: oest (Ca vostra)
+  (imatges: retrat null, escena taller)
+  = taller · dia 21 · minut 475 · saber 55 · nivell 1 · ànim 10 · diners 3 · paper 0 · duu [] · missions [q1:2]
+› parla tomeu
+  [npc] En Tomeu: «Seu, seu, que te'n contaré una.» Deixa la garlopa i comença:Això era i no era, bon viatge faci la cadernera... Hi havia un fuster de Ciutat que mai no tenia prou mans per a la feina. Una nit de Sant Joan, un vell li vengué una botelleta amb fameliars dedins. «Destapa-la i faran tota sa feina que vulguis», li digué. El fuster la destapà i en sortiren dotzenes de dimonions vermells cridant: «Feina o menjar! Feina o menjar!» En una hora li feren les portes, les caixes i les bigues de tot un any. Però no s'aturaven mai: «Feina o menjar!» El fuster, desesperat, ja no sabia què manar-los. Aleshores sa dona, que era més llesta que ell, s'arrabassà un cabell arrissat i els digué: «Posau-me aquest cabell ben dret.» Els fameliars s'hi posaren, l'estiraren, el banyaren, el planxaren... i encara hi són. I conte contat, ja és acabat.«Ara tu. Torna-me-la a contar, amb ses teves paraules, i no te deixis es fameliars. Comença amb una fórmula d'obertura i acaba amb una de tancament.» (escriu rondalla)
+  [quest] ¶ Missió nova: La rondalla del fuster. Torna a contar a en Tomeu la rondalla dels fameliars, al seu taller (escriu rondalla).
+  [gain] ❧ Paraula nova al teu quadern: rondalla — Narració popular de transmissió oral, de meravelles, de por o d'enginy.
+  [gain] ❧ Paraula nova al teu quadern: fameliar — Dimoniet servidor del folklore mallorquí: fa qualsevol feina, però no s'atura mai de demanar-ne més.
+  [hint] Pots preguntar-li sobre: fameliars, rondalles, bellver.
+  (imatges: retrat llorenc)
+  = taller · dia 21 · minut 480 · saber 65 · nivell 1 · ànim 10 · diners 3 · paper 0 · duu [] · missions [q1:2 q2:1]
+› talents
+  [sys] Talents — punts disponibles: 0
+    
+    PROSA (tancada: completa «La rondalla del fuster»)
+      Rondaller: · I · · II · · III · · IV · · V
+      Doctrinal (lul·lià): · I · · II · · III · · IV · · V
+      Cancelleria: · I · · II · · III · · IV · · V
+    
+    VERS (tancada: completa «La glosadora dels horts»)
+      Glosador: · I · · II · · III · · IV · · V
+      Trobador: · I · · II · · III · · IV · · V
+      Devot: · I · · II · · III · · IV · · V
+    
+    Clica un talent, o escriu «talents <nom>», per veure què fa i què cal per aprendre'l.
+› aprèn ron1
+  [err] La branca de prosa encara és tancada.
+› escriu rondalla
+  [sys] Compons una rondalla. Obre amb una fórmula («Això era i no era», «Una vegada», «Diuen que»), conta amb un motiu de meravella, situa-la a l'illa i tanca-la («I conte contat, ja és acabat»). Mínim 60 paraules.
+  [hint] Escriu el text (pots fer-ho en una o diverses línies). Escriu fi quan acabis, o cancel·la.
+  (imatges: escena escriptori)
+› Això era i no era, hi havia un fuster de Ciutat de Mallorca que mai no tenia prou mans per a la feina.
+› Una nit de Sant Joan un vell li vengué una botelleta plena de fameliars, uns dimonions vermells que cridaven feina o menjar.
+› El fuster els manà fer portes, caixes i bigues, però no s'aturaven mai i ja no sabia què manar-los.
+› Llavors sa dona els donà un cabell arrissat perquè el posassin ben dret, i encara hi són. I conte contat, ja és acabat.
+› fi
+  [bell] ✠ Les campanes toquen a Tèrcia.
+  [report] Valoració de la rondalla
+    ✓ Fórmula d'obertura
+    ✓ Fórmula de tancament
+    ✓ Motiu de meravella
+    ✓ Situada a l'illa
+    ✓ Llargària (88/60 paraules)
+    ❧ Paraules del quadern: fameliar (+5)
+    Memòria ×1.00
+    Qualitat: 100/100 — Excel·lent
+  [npc] En Tomeu: «Mira! Me l'has tornada més bona que no te l'he contada. Ara ja és teva també.»
+  [quest] ¶ Missió completada: La rondalla del fuster.
+  [lvl] ❧ S'obre la branca de talents de la Prosa.
+  [gain] +130 de saber.
+  [lvl] ❦ Has pujat a nivell II: Escoltador de rondalles. Tens 1 punt de talent (talents) i 1 punt d'estadística (millora <estadística>).
+  (imatges: escena taller)
+  = taller · dia 21 · minut 540 · saber 195 · nivell 2 · ànim 12 · diners 3 · paper 0 · duu [] · missions [q1:2 q2:2]
+› aprèn ron2
+  [err] Necessites nivell 3.
+› aprèn glo1
+  [err] La branca de vers encara és tancada.
+› aprèn ron1
+  [lvl] ❧ Aprens Això era i no era (Rondaller): +15% de qualitat a les rondalles.
+› talents
+  [sys] Talents — punts disponibles: 0
+    
+    PROSA
+      Rondaller: ● I Això era i no era · · II · · III · · IV · · V
+      Doctrinal (lul·lià): · I · · II · · III · · IV · · V
+      Cancelleria: · I · · II · · III · · IV · · V
+    
+    VERS (tancada: completa «La glosadora dels horts»)
+      Glosador: · I · · II · · III · · IV · · V
+      Trobador: · I · · II · · III · · IV · · V
+      Devot: · I · · II · · III · · IV · · V
+    
+    Clica un talent, o escriu «talents <nom>», per veure què fa i què cal per aprendre'l.
+› fitxa
+  [sys] Pere — Escoltador de rondalles (nivell II)
+    Fill de mariners del moll
+    Saber: 195 / 350 · Ànim: 12/12 · Diners: 3 · Paper: 0
+    
+    Memòria 5 ■■■■■□□□□□ recordar rondalles, refranys i fórmules
+    Enginy 4 ■■■■□□□□□□ resoldre, argumentar, endevinar
+    Oïda 4 ■■■■□□□□□□ ritme, rima i so de la llengua
+    Mirada 4 ■■■■□□□□□□ observar detalls i descriure
+    Cortesia 6 ■■■■■■□□□□ tracte amb estaments i oficis
+    
+    Tens 1 punt(s) per millorar una estadística (millora memòria | enginy | oïda | mirada | cortesia).

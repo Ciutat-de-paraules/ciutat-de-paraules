@@ -1,5 +1,5 @@
 # Exploració: totes les sales, detalls, temes, errors, botigues, portes de nit i ordres de servei.
-# No és una partida automàtica de capítol: la fa servir la prova diferencial contra el prototip.
+# No és una partida automàtica de capítol: la fa servir la prova d'instantània.
 llavor: 11
 ordres:
   - ""
