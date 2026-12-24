@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { Motor, plega } from '../src/motor/motor.ts';
 import { type Linia, textPla } from '../src/motor/sortida.ts';
-import { ordresFixes } from '../src/ui/accions-fixes.ts';
+import { clicable, ordresFixes } from '../src/ui/accions-fixes.ts';
 import { enllacos, jugaClics, jugador, llegeixGuioClics } from './suport/clics.ts';
 import { generadorAleatori } from './suport/aleatori.ts';
 import { contingut, partidaNova } from './suport/partida.ts';
@@ -94,6 +94,21 @@ describe('accions del mode assistit', () => {
     expect(p.motor.estat()!.mode).toBeNull();
     p.ordre('escriu glosa');
     expect(p.motor.accions().map((a) => a.ordre)).toEqual([p.motor.textPla('ordre_cancel')]);
+  });
+
+  it('mentre escrius, «mapa» o «fitxa» no es poden clicar (serien un vers), i el que ofereix el foli sí', () => {
+    const p = partidaNova(1);
+    const pot = (o: string) => clicable(o, p.motor.vista(), p.motor.accions());
+    expect(pot('mapa')).toBe(false);                 // encara es demana el nom
+    p.ordre('Aina'); p.ordre('al·lota'); p.ordre('1');
+    expect(pot('mapa')).toBe(true);
+    p.ordre('escriu glosa');
+    expect(pot('mapa')).toBe(false);
+    expect(pot(p.motor.textPla('ordre_cancel'))).toBe(true);
+    // Cap enllaç de la darrera resposta no queda desactivat mentre el motor demana text.
+    recorre((m, darrera) => {
+      if (m.vista()?.mode) for (const o of enllacos(darrera)) expect([o, clicable(o, m.vista(), m.accions())]).toEqual([o, true]);
+    });
   });
 
   it('les sortides, la gent i els detalls de la sala hi són', () => {

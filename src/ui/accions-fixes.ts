@@ -18,6 +18,12 @@ export function llocsMapa(v: Vista): Vista['sales'] {
   return v.sales.filter((s) => !s.interior_de);
 }
 
+/** Mentre el jugador escriu (nom, vers, prosa o còpia), el motor llegeix qualsevol text com a escriptura:
+    un clic a «mapa» seria un vers. Aleshores només valen les ordres que el motor ofereix. */
+export function clicable(ordre: string, v: Vista | null, accions: { ordre: string }[]): boolean {
+  return !v?.mode || accions.some((a) => a.ordre === ordre);
+}
+
 /** Totes les ordres que la interfície ofereix sempre, fora de les accions del motor. */
 export function ordresFixes(C: Contingut, v: Vista | null): string[] {
   return [...C.ordres.quick, ...ordresPartida(C), ...(v ? llocsMapa(v).map((s) => ordreAnar(C, s.nom)) : [])];

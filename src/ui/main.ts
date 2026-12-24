@@ -9,7 +9,7 @@ import { validaReferencies } from '../contingut/validar.ts';
 import { analitzaVers, encaixa } from '../metrica/metrica.ts';
 import { GRUPS_ACCIO, Motor, romana, type ArbreTalents, type Vista } from '../motor/motor.ts';
 import { el, type Linia } from '../motor/sortida.ts';
-import { llocsMapa, ordreAnar, ordresPartida } from './accions-fixes.ts';
+import { clicable, llocsMapa, ordreAnar, ordresPartida } from './accions-fixes.ts';
 import type { ClauInterficie } from './claus.ts';
 import { escapa, html } from './html.ts';
 
@@ -22,7 +22,7 @@ type ModeJoc = 'assistit' | 'ordres';
 type Tema = 'light' | 'dark' | 'auto';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const out = $('out'), inp = $<HTMLInputElement>('cmd'), form = $<HTMLFormElement>('f');
+const foli = $('foli'), out = $('out'), accionsFoli = $('accions'), definicio = $('definicio'), inp = $<HTMLInputElement>('cmd'), form = $<HTMLFormElement>('f');
 const pimg = $<HTMLImageElement>('pimg'), pnm = $('pnm'), pcap = $('pcap'), por = $('por'), dlg = $('mapdlg'), taldlg = $('taldlg');
 
 const llegeix = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -74,8 +74,7 @@ function comenca(C: Contingut): void {
   for (const e of document.querySelectorAll<HTMLElement>('[data-t-title]')) e.title = R(e.dataset.tTitle as ClauInterficie);
   const boto = (c: string, text = c) => `<button type="button" data-c="${escapa(c)}">${escapa(text)}</button>`;
   $('quick').innerHTML = C.ordres.quick.map((c) => boto(c)).join('');
-  const [ordreDesa, ordreCarrega, ordreReinicia] = ordresPartida(C);
-  $('menu-partida').innerHTML = [ordreDesa, ordreCarrega, ordreReinicia].map((c) => boto(c)).join('');
+  $('menu-partida').innerHTML = ordresPartida(C).map((c) => boto(c)).join('');
   aplicaTema();
 
   // Imatges: escena de la sala o retall del mapa; retrat del personatge (imatge o miniatura amb caplletra).
@@ -157,7 +156,7 @@ function comenca(C: Contingut): void {
 
   /** Bloc d'accions al final del foli (només en mode assistit). Substitueix l'anterior. */
   function pintaAccions(): void {
-    document.getElementById('accions-viu')?.remove();
+    accionsFoli.replaceChildren();
     if (mode !== 'assistit') return;
     const v = motor.vista();
     const ac = motor.accions();
@@ -178,24 +177,48 @@ function comenca(C: Contingut): void {
         '</div></div>';
     }
     d.innerHTML = h;
-    out.appendChild(d);
-    out.scrollTop = out.scrollHeight;
+    accionsFoli.appendChild(d);
+  }
+
+  /** Mentre es compon, es copia o es tria personatge, desactiva els clics que el motor llegiria com a text. */
+  function habilita(): void {
+    const v = motor.vista(), ac = motor.accions();
+    for (const b of document.querySelectorAll<HTMLElement>('.term [data-c], .side [data-c]')) {
+      const actiu = clicable(b.dataset.c!, v, ac);
+      if (b instanceof HTMLButtonElement) b.disabled = !actiu;
+      else { b.setAttribute('aria-disabled', String(!actiu)); b.tabIndex = actiu ? 0 : -1; }
+    }
   }
 
   /* ---------- foli ---------- */
 
+  /** Primera línia de la darrera resposta: el foli s'hi desplaça perquè es llegeixi des del començament (E15). */
+  let darrera: HTMLElement | null = null;
   function escriu(ll: Linia[]): void {
-    document.getElementById('accions-viu')?.remove();
+    darrera = null;
+    definicio.replaceChildren();
     for (const l of ll) {
       const d = document.createElement('div');
       d.className = l.classe;
       d.innerHTML = html(l.f);
       out.appendChild(d);
+      darrera ??= d;
     }
     while (out.children.length > 400) out.removeChild(out.firstChild!);
     actualitza();
     pintaAccions();
-    out.scrollTop = out.scrollHeight;
+    habilita();
+    // Si la resposta i les accions hi caben, el navegador s'atura al final i es veu tot.
+    foli.scrollTop = darrera ? darrera.offsetTop - 8 : foli.scrollHeight;
+  }
+
+  /** Focus després d'un clic: la primera acció si es veu sencera; si no, el començament de la resposta, perquè
+      l'espai o les fletxes desplacin el foli i no premin un botó que el jugador encara no ha vist. */
+  function enfocaResposta(): void {
+    const b = accionsFoli.querySelector<HTMLElement>('button');
+    const desti = darrera ? darrera.offsetTop - 8 : foli.scrollHeight;
+    if (b && b.offsetTop + b.offsetHeight <= desti + foli.clientHeight) { b.focus({ preventScroll: true }); return; }
+    if (darrera) { darrera.tabIndex = -1; darrera.focus({ preventScroll: true }); }
   }
 
   /** Comptador de síl·labes en directe mentre s'escriu un vers (F3). Guia, però no escriu res (D09). */
@@ -347,7 +370,7 @@ function comenca(C: Contingut): void {
     }
     if (!dlg.hidden) return;
     if (!clic || calEscriure(motor.vista())) inp.focus();
-    else document.querySelector<HTMLElement>('#accions-viu button')?.focus({ preventScroll: true });
+    else enfocaResposta();
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -363,10 +386,22 @@ function comenca(C: Contingut): void {
     if (e.key === 'ArrowUp' && hi > 0) { hi--; inp.value = historial[hi]; e.preventDefault(); }
     else if (e.key === 'ArrowDown') { hi = Math.min(historial.length, hi + 1); inp.value = historial[hi] ?? ''; e.preventDefault(); }
   });
+  /** Definició d'una paraula del foli, sota el foli: el «title» només surt amb el ratolí. */
+  function mostraDefinicio(t: HTMLElement): void {
+    const nom = document.createElement('b');
+    nom.textContent = t.textContent;
+    definicio.replaceChildren(nom, ` ${t.title}`);
+  }
+  // Els enllaços i les paraules (foli i fitxa de talent) es premen també amb Retorn o espai.
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if ((e.key === 'Enter' || e.key === ' ') && t.matches('span[role=button]')) { e.preventDefault(); t.click(); }
+  });
   // Botons i enllaços amb data-c executen l'ordre; amb data-p (o «...») la deixen al camp perquè el jugador la completi.
   document.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-c],[data-p]');
-    if (!t) return;
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-c],[data-p],[data-def]');
+    if (!t || t.getAttribute('aria-disabled') === 'true') return;
+    if (t.dataset.def !== undefined) { mostraDefinicio(t); return; }
     if (t.dataset.p !== undefined) {
       preparada = t.dataset.p + ' ';
       inp.value = preparada; actualitza(); pintaAccions(); inp.focus();
@@ -375,16 +410,13 @@ function comenca(C: Contingut): void {
     const c = t.dataset.c!;
     if (!dlg.hidden && dlg.contains(t)) dlg.hidden = true;
     const menu = $<HTMLDetailsElement>('menu');
-    if (menu.contains(t)) {
-      menu.open = false;
-      if (c === ordreReinicia && !window.confirm(R('reinicia_confirma'))) return;
-    }
+    if (menu.contains(t)) menu.open = false;
     if (c.includes('...')) { inp.value = c.replace('...', ''); inp.focus(); return; }
     preparada = null;
     executa(c, true);
   });
 
-  escriu(motor.inicia());
   aplicaMode();
+  escriu(motor.inicia());
   inp.focus();
 }

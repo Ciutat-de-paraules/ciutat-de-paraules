@@ -77,7 +77,7 @@ describe('escriptura assistida', () => {
     expect(r).toContain('Comptes les síl·labes amb els dits');
   });
 
-  it('sense escriptura assistida (prova diferencial), el vers coix es compta directament', () => {
+  it('sense escriptura assistida, el vers coix es compta directament', () => {
     const p = partidaNova(7, undefined, { assistida: false });
     for (const o of ['Aina', 'al·lota', '1', 'escriu glosa', 'Infant que véns de la Ciutat de Mallorca']) p.motor.ordre(o);
     expect((p.motor.estat()!.mode as { linies: string[] }).linies).toHaveLength(1);

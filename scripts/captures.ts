@@ -79,12 +79,15 @@ const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM ?
 const problemes: string[] = [];
 
 try {
-  for (const [nomMida, viewport] of Object.entries(MIDES)) for (const [tema, colorScheme] of Object.entries(TEMES)) {
+  // Una mida per fil: cada una té el seu context i no comparteix res amb les altres.
+  await Promise.all(Object.entries(MIDES).map(async ([nomMida, viewport]) => { for (const [tema, colorScheme] of Object.entries(TEMES)) {
     const mida = `${nomMida}-${tema}`;
     const ctx = await navegador.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme });
     const p = await ctx.newPage();
     p.on('console', (m) => { if (m.type() === 'error') problemes.push(`${mida}: consola: ${m.text()} ${m.location().url}`); });
     p.on('pageerror', (e) => problemes.push(`${mida}: ${e.message}`));
+    // El joc no demana res a fora: les tipografies són al paquet.
+    p.on('request', (r) => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) problemes.push(`${mida}: petició externa ${r.url()}`); });
     p.on('response', (r) => { if (r.status() >= 400) problemes.push(`${mida}: ${r.status()} ${r.url()}`); });
     await p.goto(url, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
@@ -100,12 +103,20 @@ try {
       const petits = await p.evaluate(() => [...document.querySelectorAll<HTMLElement>('#accions-viu button, .barra button, .barra summary, #taldlg button')]
         .filter((b) => { const h = b.getBoundingClientRect().height; return b.offsetParent !== null && h > 0 && h < 44; }).map((b) => b.textContent));
       for (const b of petits) problemes.push(`${mida} ${pas.nom}: botó de menys de 44 px «${b}»`);
+      // E15: en arribar a un lloc, el nom i la descripció es veuen sense desplaçar el foli.
+      if (pas.nom === '04-mercat') {
+        const vist = await p.evaluate(() => {
+          const f = document.getElementById('foli')!.getBoundingClientRect(), d = [...document.querySelectorAll('#out .rdesc')].at(-1)?.getBoundingClientRect();
+          return !!d && d.top >= f.top && d.bottom <= f.bottom;
+        });
+        if (!vist) problemes.push(`${mida} ${pas.nom}: la descripció del lloc queda fora de vista`);
+      }
       const fitxer = join(DIR, `${mida}-${pas.nom}.png`);
       await p.screenshot({ path: fitxer, fullPage: !!pas.pagina || nomMida.startsWith('mobil') });
       console.log(`  ✓ ${relative(ARREL, fitxer)}`);
     }
     await ctx.close();
-  }
+  } }));
 } finally {
   await navegador.close();
   await servidor.close();

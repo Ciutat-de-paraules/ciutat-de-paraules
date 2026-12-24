@@ -1,6 +1,5 @@
 /* Valorador del prototip: la mètrica i la valoració de prosa d'abans de la F3.
-   El fa servir la prova diferencial (amb l'escriptura assistida desactivada) perquè el motor nou continuï
-   comparant-se amb el prototip en tot el que no és la valoració nova. */
+   El fa servir proves/prosa.test.ts per comprovar que la valoració nova millora la vella. */
 import type { AnalisiVers } from '../../src/metrica/metrica.ts';
 import { valoradorF3, type Valorador } from '../../src/metrica/valoracio.ts';
 import * as antiga from './metrica-prototip.ts';

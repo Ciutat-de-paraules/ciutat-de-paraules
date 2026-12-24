@@ -19,7 +19,7 @@ export function contingut(): Contingut {
 
 export interface Esdeveniment { tipus: 'escena' | 'retrat'; valor: string | null; nom?: string | null }
 
-/** Opcions per a la prova diferencial: el valorador del prototip i sense escriptura assistida. */
+/** Opcions per provar parts del motor per separat: un altre valorador, o sense escriptura assistida. */
 export interface OpcionsPartida { valorador?: Valorador; assistida?: boolean }
 
 export function partidaNova(llavor: number, C: Contingut = contingut(), opcions: OpcionsPartida = {}) {

@@ -24,11 +24,11 @@ describe('plantilles de text', () => {
     expect(() => H('{res}')).toThrow(/variable desconeguda/);
   });
   it('enllaços d\'ordre, amb etiqueta o sense', () => {
-    expect(H('[[mapa]]')).toBe('<span class="cm" data-c="mapa">mapa</span>');
-    expect(H('[[parla mare|sa mare]]')).toBe('<span class="cm" data-c="parla mare">sa mare</span>');
+    expect(H('[[mapa]]')).toBe('<span class="cm" role="button" tabindex="0" data-c="mapa">mapa</span>');
+    expect(H('[[parla mare|sa mare]]')).toBe('<span class="cm" role="button" tabindex="0" data-c="parla mare">sa mare</span>');
   });
   it('l\'ordre d\'un enllaç pot dur variables', () => {
-    expect(H('[[saluda {nom}|{nom}]]')).toBe('<span class="cm" data-c="saluda Aina">Aina</span>');
+    expect(H('[[saluda {nom}|{nom}]]')).toBe('<span class="cm" role="button" tabindex="0" data-c="saluda Aina">Aina</span>');
   });
   it('negreta, cursiva, tènue i salts de línia', () => {
     expect(H('**a** *b* ~c~')).toBe('<b>a</b> <i>b</i> <span class="dim">c</span>');

@@ -1,5 +1,5 @@
 /* Mètrica del prototip (còpia literal de la versió anterior a la F3). Només la fa servir el valorador del
-   prototip de proves/suport/valorador-prototip.ts, perquè la prova diferencial compari amb el prototip. */
+   prototip de proves/suport/valorador-prototip.ts, que proves/prosa.test.ts compara amb el nou. */
 
 const VOCALS = 'aeiouàèéíòóúïü';
 const ACCENTUADES = 'àèéíòóú';
