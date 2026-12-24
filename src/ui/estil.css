@@ -231,3 +231,75 @@ button:disabled:hover{border-color:var(--dim);color:var(--ink)}
 .definicio b{color:var(--atz)}
 .definicio b::before{content:"❧ ";color:var(--or)}
 @media(max-width:600px){.definicio{padding:6px 12px 6px 26px}}
+
+/* ---------- escriptori (F4.2): full de versos amb marge, glossa del mestre i quadern de rimes ---------- */
+.nomes-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.escriptori{flex:1;overflow-y:auto;padding:16px 22px 0;display:flex;flex-direction:column;gap:10px}
+.escriptori[hidden],.escriptori [hidden]{display:none!important}
+.term.escrivint #foli,.term.escrivint #f,.term.escrivint #quick,.term.escrivint .comptador,.term.escrivint .definicio,
+.term.mirant #f,.term.mirant #quick,.term.mirant .comptador{display:none}
+.esc-cap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.esc-cap h2{margin:0;font:700 26px/1.15 Texturina,serif;color:var(--verm)}
+.esc-cap h2::first-letter{color:var(--atz)}
+.escriptori button{min-height:44px}
+#esc-foli{flex:none;white-space:nowrap}
+.escriptori .norma{margin:0;font-size:17px;font-style:italic;color:var(--dim)}
+.esc-cos{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;flex:1;align-items:start}
+.esc-full{border-left:1px solid color-mix(in srgb,var(--verm) 45%,transparent);padding-left:12px}
+.versos{list-style:none;margin:0;padding:0}
+/* Cada vers: número, camp, marge (síl·labes i rima) i, a sota, l'escansió. */
+.vers{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;column-gap:8px;align-items:center}
+.vers .num{font:700 18px/1 Texturina,serif;color:var(--verm);text-align:right}
+.vers input,#esc-cerca,#esc-prosa{font:19px/1.4 Cardo,serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--dim);border-radius:0;width:100%;min-height:44px;padding:4px 6px}
+.vers input:focus,#esc-cerca:focus,#esc-prosa:focus{outline:2px solid var(--atz);outline-offset:1px}
+.vers .marge{display:flex;gap:8px;align-items:center;min-width:5.6em;justify-content:flex-end}
+.vers .sil{font-size:17px;font-weight:400;color:var(--dim);font-variant-numeric:tabular-nums}
+.vers.ok .sil{color:var(--atz)}.vers.ok .sil::before{content:"✓ "}
+.vers.ko .sil{color:var(--verm)}.vers.ko .sil::before{content:"✗ "}
+.vers .rima{display:inline-block;min-width:26px;text-align:center;font:700 17px/24px Texturina,serif;border:1px dashed var(--dim);color:var(--dim)}
+.vers .rima.be{border:1px solid var(--atz);color:var(--atz)}
+.vers .rima.mal{border:1px solid var(--verm);color:var(--verm)}
+.vers .esc{grid-column:2/-1;min-height:1.5em;padding:0 6px;font-size:17px;line-height:1.4;font-style:italic;color:var(--dim);overflow-wrap:anywhere}
+.vers.actiu .num{color:var(--atz)}
+#esc-prosa{border:1px solid var(--dim);line-height:1.6;resize:vertical;padding:10px 12px;min-height:260px}
+.esc-notes{display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.45}
+.esc-notes p{margin:0 0 6px}
+.esc-glossa{border-left:3px double var(--verm);padding:2px 0 2px 12px;min-height:5.5em}
+.esc-glossa:empty{display:none}
+.esc-glossa .rub{font:700 18px/1.2 Texturina,serif;color:var(--verm)}
+.esc-glossa .be{color:var(--atz)}.esc-glossa .be::before{content:"✓ "}
+.esc-criteris{list-style:none;margin:0;padding:0 0 0 12px;border-left:3px double var(--verm)}
+.esc-criteris li{padding-left:1.3em;text-indent:-1.3em;color:var(--dim)}
+.esc-criteris li::before{content:"○ ";display:inline-block;width:1.3em;text-indent:0}
+.esc-criteris li.ok{color:var(--atz)}.esc-criteris li.ok::before{content:"✓ "}
+.esc-quadern{border:1px solid var(--rule);padding:0 12px 8px;background:color-mix(in srgb,var(--vel2) 45%,transparent)}
+.esc-quadern summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font:700 17px/1.2 Texturina,serif;color:var(--verm);list-style:none}
+.esc-quadern summary::-webkit-details-marker{display:none}
+.esc-quadern summary::before{content:"❧ ";color:var(--or);white-space:pre}
+.esc-quadern summary::after{content:"▾";margin-left:auto}
+.esc-quadern summary:focus-visible{outline:2px solid var(--atz);outline-offset:2px}
+.esc-quadern:not([open]){padding-bottom:0}
+.esc-quadern label{color:var(--dim)}
+#esc-cerca{margin-bottom:8px}
+#esc-rimes{max-height:11em;overflow-y:auto;overflow-wrap:anywhere}
+#esc-rimes ul{list-style:none;margin:0;padding:0}
+#esc-rimes b{font-weight:400;color:var(--verm)}
+#esc-rimes .rima-de{font-style:italic;color:var(--dim)}
+/* Sempre a la vista, encara que el full sigui llarg. */
+.esc-peu{position:sticky;bottom:0;background:var(--vel);display:flex;flex-wrap:wrap;gap:8px;border-top:3px double var(--rule);padding:12px 0 14px}
+.escriptori button{font-size:17px}
+.esc-peu .lliura:not(:disabled){background:var(--verm);border-color:var(--verm);color:var(--vel);box-shadow:none}
+.report .eix{font-variant:small-caps;letter-spacing:.03em}
+@media(max-width:900px){.term.escrivint{height:auto}}
+@media(max-width:700px){
+  .escriptori{padding:12px 12px 0}
+  .esc-cos{grid-template-columns:minmax(0,1fr);gap:14px}
+  .esc-full{padding-left:4px}
+  .esc-cap h2{font-size:23px}
+  .vers{grid-template-columns:1.2em minmax(0,1fr);column-gap:6px;margin-bottom:6px}
+  .vers input{font-size:18px}
+  /* El marge baixa sota el vers: a 360 px no hi ha amplada per a tot. */
+  .vers .marge{grid-column:2;grid-row:2;justify-content:flex-start;min-width:0;padding-left:6px}
+  .vers .esc{grid-column:2;min-height:0}
+  .esc-peu button{flex:1 1 100%}
+}

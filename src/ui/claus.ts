@@ -10,7 +10,13 @@ export const CLAUS_INTERFICIE = [
   'accions', 'grup_crea', 'grup_composicio', 'grup_camins', 'grup_parla', 'grup_examina', 'grup_coses', 'grup_escriptura', 'grup_tu',
   'escriu_tu', 'duus', 'duus_res', 'comptador_buit', 'comptador',
   'talents_dialeg', 'talents_tanca', 'talents_punts', 'talents_ajuda', 'talents_branques', 'talent_aria',
-  'talent_estat_apres', 'talent_estat_disponible', 'talent_estat_bloquejat', 'talents_aprendre'
+  'talent_estat_apres', 'talent_estat_disponible', 'talent_estat_bloquejat', 'talents_aprendre',
+  'escriptori', 'escriptori_vers', 'escriptori_sillabes', 'escriptori_rima', 'escriptori_buit',
+  'escriptori_be', 'escriptori_rima_falta', 'escriptori_rima_consonant', 'escriptori_rima_assonant', 'escriptori_rima_repetida',
+  'escriptori_rima_cap', 'escriptori_obligada', 'escriptori_text', 'escriptori_criteris', 'escriptori_hi_es',
+  'escriptori_no_hi_es', 'escriptori_lliura', 'escriptori_deixa', 'escriptori_esborra', 'escriptori_esborra_segur',
+  'escriptori_foli', 'escriptori_torna', 'rimes_titol', 'rimes_cerca', 'rimes_de',
+  'rimes_consonants', 'rimes_assonants', 'rimes_cap', 'rimes_buit'
 ] as const;
 
 export type ClauInterficie = (typeof CLAUS_INTERFICIE)[number];

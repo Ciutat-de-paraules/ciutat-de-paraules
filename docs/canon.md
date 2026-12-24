@@ -121,6 +121,8 @@ Valoració (F3b): el verset és l'únic gènere amb un màxim de paraules (80); 
 
 Valoració (F3): la fórmula de tancament de la rondalla, el lloc i la data de la carta i la moralitat de l'exemple han de ser al final del text (darreres 25 paraules). Un text que és una llista de paraules, repeteix sempre el mateix o conté algaravia rep un factor de coherència (regles.yaml, `prosa`), i aleshores les paraules del quadern no sumen; un text sense pauses rep una penalització petita, però les paraules del quadern hi sumen. Un vers deixat amb una síl·laba de més o de menys compta la meitat.
 
+Valoració (F4.2): quatre eixos visibles, de 0 a 100: mesura (en prosa, llargària), rima (en prosa, forma), originalitat i ofici. La mesura i la rima o la forma fan la nota base; els recursos (anàfora, al·literació, paral·lelisme, comparació i leixa-pren) hi sumen 4 punts cada un, amb un màxim de 8; les paraules del quadern, 5 cada una, amb un màxim de 15. Una obra feta en un 70% o més amb paraules seguides d'un personatge, d'un altre text del joc o d'una obra pròpia que ja ha donat saber és una còpia: la nota es multiplica per 0,3, no dona saber i no completa cap missió. Entre el 35% i el 70% la nota baixa a poc a poc. A la rondalla i la llegenda, que es tornen a contar, els marges són el 65% i el 80%. Les fórmules no compten. El joc no entén el sentit del text, i ho diu a cada valoració.
+
 ## 6. Orígens i estadístiques
 
 Estadístiques: `mem` (Memòria), `eng` (Enginy), `oid` (Oïda), `mir` (Mirada), `cor` (Cortesia). Base 4, màxim 10.

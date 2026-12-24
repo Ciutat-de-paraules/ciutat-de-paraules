@@ -1,7 +1,7 @@
 # Proposta F4 · Full de ruta i decisions D21–D27
 
-> **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5).
-> De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
+> **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5); l'autor les va donar per bones el 24 de desembre. La F4.2 (escriptori) és feta a la branca
+> `f4.2-escriptori` i espera aprovació (§6). De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
 
 ## 1. Què es proposa, en curt
 
@@ -28,8 +28,7 @@ Redactades per copiar-les tal qual a `docs/decisions.md`, si les aproves. «Quan
 **D26 ja s'aplica**, perquè aprovar el pla de F4.1 l'autoritzava: la prova que comparava el joc amb el prototip n'exigia
 també els errors. Falta que consti al registre.
 
-**D24 és aplicada a mitges:** repetir una obra pròpia ja no dona saber. Copiar la rondalla d'en Tomeu encara aprova:
-detectar-ho demana el control d'originalitat de F4.2.
+**D23, D24 i D27 ja s'apliquen:** l'autor va demanar la F4.2 sencera el 24 de desembre. Falta que constin al registre.
 
 ## 3. Full de ruta
 
@@ -132,3 +131,30 @@ que reprodueix Campaner, Rosselló Vaquer i altres. Encara no són al joc.
 4. Preus de la coca i del full de paper el 1498.
 5. Residència del lloctinent general a l'Almudaina abans del 1520.
 6. Les quartetes de Na Margalida i la forma «Respòs».
+
+## 6. F4.2 · Escriptori: què hi ha per aprovar
+
+Tot el text nou és marcat `# PROPOSTA (F4.2)` a `textos.yaml`, `interficie.yaml`, `ordres.yaml`, `regles.yaml` i `missions.yaml`.
+
+### 6.1 Frases de personatges, quan els copien
+
+| Qui | Text |
+|---|---|
+| En Tomeu (q2) | «Això és el que t'he contat jo, paraula per paraula. Una rondalla no se copia: se torna a contar. Fes-la amb ses teves.» |
+| Na Margalida (q3) | «Aquesta glosa ja la sabia! Jo te n'he feta una perquè me'n tornis una altra, no perquè me la tornis a dir.» |
+| Na Margalida (qd1) | «En un desafiament no val glosar amb versos d'un altre. Torna-hi amb es teus.» |
+| En Miquel (qj) | «Aquesta ja l'he sentida, i no era teva. En vull una de nova, feta aquí, devora es foc.» |
+
+### 6.2 Valors que convé que miris com a professor
+
+| Què | Valor | Per què |
+|---|---|---|
+| Còpia | 70% de paraules preses (rondalla i llegenda, 80%) | la rondalla dels fameliars dels guions, que és una bona recontada, repeteix en un 60% la d'en Tomeu |
+| Recursos | +4 punts cada un, màxim +8 | un text sense cap recurs també pot ser bo: per això l'eix d'ofici pot ser 0 i la nota, 100 |
+| Rúbrica de l'ordre «exporta» | sentit, adequació, llengua i veu, d'1 a 4 | és el que el joc no pot valorar |
+
+### 6.3 Límits coneguts
+
+- Qui canvia una paraula de cada quatre s'escapa del control de còpia; de cada cinc, no.
+- Els recursos es troben amb regles: alguna comparació o al·literació serà casual, i d'altres de bones no es veuran.
+- El quadern de rimes fa servir la rima del joc, que no distingeix les vocals obertes de les tancades: hi posa junts «cançó» i un mot amb o oberta.

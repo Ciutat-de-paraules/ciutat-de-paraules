@@ -17,6 +17,20 @@
 <div class="tria" role="group" data-t-aria="tema_titol"><button type="button" data-tema="light" data-t="tema_clar"></button><button type="button" data-tema="dark" data-t="tema_fosc"></button><button type="button" data-tema="auto" data-t="tema_auto"></button></div>
 <details class="menu" id="menu"><summary data-t="partida_menu"></summary><div class="menu-cos" id="menu-partida"></div></details>
 </div>
+<!-- Escriptori (F4.2): substitueix el foli mentre es compon en mode assistit. El pinta src/ui/escriptori.ts. -->
+<section class="escriptori" id="escriptori" hidden aria-labelledby="esc-titol">
+<div class="esc-cap"><h2 id="esc-titol"></h2><button type="button" id="esc-foli" data-t="escriptori_foli"></button></div>
+<p class="norma" id="esc-norma"></p>
+<div class="esc-cos">
+<div class="esc-full"><ol class="versos" id="esc-versos"></ol><textarea id="esc-prosa" rows="9" maxlength="6000" spellcheck="false" data-t-aria="escriptori_text" aria-describedby="esc-norma" hidden></textarea></div>
+<div class="esc-notes">
+<div class="esc-glossa" id="esc-glossa" aria-live="polite"></div>
+<ul class="esc-criteris" id="esc-criteris" data-t-aria="escriptori_criteris"></ul>
+<details class="esc-quadern" open><summary data-t="rimes_titol"></summary><label for="esc-cerca" data-t="rimes_cerca"></label><input id="esc-cerca" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="esc-rimes"></div></details>
+</div>
+</div>
+<div class="esc-peu"><button type="button" class="lliura" id="esc-lliura" data-t="escriptori_lliura"></button><button type="button" id="esc-deixa" data-t="escriptori_deixa"></button><button type="button" id="esc-esborra" data-t="escriptori_esborra"></button></div>
+</section>
 <!-- El foli es desplaça sencer; els botons d'acció són fora de la zona viva perquè el lector de pantalla no els llegeixi a cada resposta. -->
 <div class="foli" id="foli"><div id="out" role="log" aria-live="polite"></div><div id="accions"></div></div>
 <div class="definicio" id="definicio" role="status"></div>

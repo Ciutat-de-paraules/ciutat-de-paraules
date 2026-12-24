@@ -50,9 +50,24 @@ const PASSOS: { nom: string; fes?: (p: Page) => Promise<void>; pagina?: boolean 
   { nom: '05-mapa', fes: async (p) => { await p.click('#mini'); await p.waitForSelector('#mapdlg:not([hidden])'); } },
   { nom: '06-moll', fes: async (p) => { await p.click('#pins .pin[aria-label="El Moll"]'); await p.waitForSelector('#mapdlg[hidden]', { state: 'attached' }); } },
   { nom: '07-horts-glosa', fes: async (p) => { await anarAmbMapa(p, 'Horts i possessions'); await accio(p, 'parla margalida'); await accio(p, 'escriu glosa'); } },
-  // Escriptura assistida (F3): el vers coix l'explica Na Margalida, i el comptador segueix el vers que s'escriu.
-  { nom: '07b-vers-coix', fes: async (p) => { await p.fill('#cmd', 'Infant que véns de la Ciutat de Mallorca'); await p.press('#cmd', 'Enter'); await p.type('#cmd', 'Infant que véns de Ciutat'); } },
-  { nom: '08-fitxa', fes: async (p) => { await accio(p, 'cancel·la'); await p.click('#quick [data-c="fitxa"]'); } },
+  // Escriptori (F4.2): el vers coix l'explica Na Margalida; els versos es refan en qualsevol ordre i l'obra es lliura.
+  { nom: '07b-vers-coix', fes: async (p) => {
+    await p.fill('#esc-v1', 'Jo no sé glosar com tu'); await p.fill('#esc-v2', 'però tenc moltes ganes de riure amb tu');
+    await p.focus('#esc-v2'); await p.waitForSelector('#esc-glossa .np');
+  } },
+  { nom: '07c-escriptori', fes: async (p) => {
+    await p.fill('#esc-v2', 'però tenc ganes de riure,'); await p.fill('#esc-v3', "i si tu m'ensenyes bé");
+    await p.fill('#esc-v4', 'faré gloses per a viure.'); await p.focus('#esc-v4');
+    await p.waitForFunction(() => /consonant/.test(document.getElementById('esc-glossa')!.textContent!));
+    if (await p.isVisible('#esc-prosa')) throw new Error('el requadre de prosa surt en un vers');
+  } },
+  { nom: '07d-foli', fes: async (p) => { await p.click('#esc-foli'); await p.waitForSelector('#foli', { state: 'visible' }); } },
+  { nom: '07e-valoracio', fes: async (p) => { await p.click('#accions-viu button'); await p.click('#esc-lliura'); await p.waitForSelector('#out .report'); } },
+  { nom: '07f-rondalla', fes: async (p) => {
+    await accio(p, 'escriu rondalla'); await p.fill('#esc-prosa', 'Això era i no era un gegant que vivia dins una cova de Mallorca.\nCada nit baixava a la mar a escoltar com cantaven els pescadors.');
+    await p.waitForSelector('#esc-criteris .ok');
+  } },
+  { nom: '08-fitxa', fes: async (p) => { await p.click('#esc-deixa'); await p.click('#quick [data-c="fitxa"]'); } },
   { nom: '09-mode-ordres', fes: async (p) => { await p.click('[data-mode="ordres"]'); await p.fill('#cmd', 'mira'); await p.press('#cmd', 'Enter'); } },
   // Arbre de talents (F3b): en mode assistit, «talents» obre el diàleg; un node en mostra la fitxa i «Aprèn-lo» l'aprèn.
   { nom: '10-arbre', fes: async (p) => {
@@ -100,7 +115,7 @@ try {
       for (const s of trencades) problemes.push(`${mida} ${pas.nom}: imatge trencada ${s}`);
       const desborda = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       if (desborda) problemes.push(`${mida} ${pas.nom}: desbordament horitzontal`);
-      const petits = await p.evaluate(() => [...document.querySelectorAll<HTMLElement>('#accions-viu button, .barra button, .barra summary, #taldlg button')]
+      const petits = await p.evaluate(() => [...document.querySelectorAll<HTMLElement>('#accions-viu button, #escriptori button, #escriptori input, #escriptori summary, .barra button, .barra summary, #taldlg button')]
         .filter((b) => { const h = b.getBoundingClientRect().height; return b.offsetParent !== null && h > 0 && h < 44; }).map((b) => b.textContent));
       for (const b of petits) problemes.push(`${mida} ${pas.nom}: botó de menys de 44 px «${b}»`);
       // E15: en arribar a un lloc, el nom i la descripció es veuen sense desplaçar el foli.

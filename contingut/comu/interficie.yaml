@@ -116,3 +116,63 @@ talent_estat_disponible: el pots aprendre
 talent_estat_bloquejat: encara no
 # PROPOSTA
 talents_aprendre: Aprèn-lo
+
+# Escriptori (F4.2): editor de diverses línies del mode assistit.
+# PROPOSTA (F4.2)
+escriptori: Escriptori
+# PROPOSTA (F4.2)
+escriptori_vers: "Vers {n}"
+# PROPOSTA (F4.2): al marge de cada vers
+escriptori_sillabes: "{sillabes}/{objectiu}"
+# PROPOSTA (F4.2)
+escriptori_rima: rima
+# PROPOSTA (F4.2)
+escriptori_buit: "Hi van {objectiu} síl·labes, comptant fins a la darrera forta."
+# PROPOSTA (F4.2)
+escriptori_be: "{sillabes} síl·labes: ben comptat."
+# PROPOSTA (F4.2)
+escriptori_rima_falta: "Ha de rimar amb el vers {n}."
+# PROPOSTA (F4.2)
+escriptori_rima_consonant: "Rima amb el vers {n}: consonant."
+# PROPOSTA (F4.2)
+escriptori_rima_assonant: "Rima amb el vers {n}, però només les vocals (-{final}, -{altre}): assonant."
+# PROPOSTA (F4.2)
+escriptori_rima_repetida: "Acaba amb el mateix mot que el vers {n}: val menys que una rima."
+# PROPOSTA (F4.2)
+escriptori_rima_cap: "Encara no rima amb el vers {n}: un fa «-{final}» i l'altre «-{altre}»."
+# PROPOSTA (F4.2)
+escriptori_obligada: "Ha de rimar amb «-{rima}», la rima que t'han donada."
+# PROPOSTA (F4.2)
+escriptori_text: El teu text
+# PROPOSTA (F4.2)
+escriptori_criteris: Què demana
+# PROPOSTA (F4.2)
+escriptori_hi_es: "(hi és)"
+# PROPOSTA (F4.2)
+escriptori_no_hi_es: "(encara no hi és)"
+# PROPOSTA (F4.2)
+escriptori_lliura: Lliura l'obra
+# PROPOSTA (F4.2)
+escriptori_deixa: Deixa-ho per a més tard
+# PROPOSTA (F4.2)
+escriptori_esborra: Torna a començar
+# PROPOSTA (F4.2)
+escriptori_esborra_segur: "Segur? Es perdrà tot"
+# PROPOSTA (F4.2)
+escriptori_foli: Mira el foli
+# PROPOSTA (F4.2)
+escriptori_torna: Torna a l'escriptori
+# PROPOSTA (F4.2)
+rimes_titol: Quadern de rimes
+# PROPOSTA (F4.2)
+rimes_cerca: Rimes amb…
+# PROPOSTA (F4.2)
+rimes_de: "Rimes en «-{rima}»"
+# PROPOSTA (F4.2)
+rimes_consonants: "Consonants:"
+# PROPOSTA (F4.2)
+rimes_assonants: "Assonants:"
+# PROPOSTA (F4.2)
+rimes_cap: encara no en tens cap
+# PROPOSTA (F4.2)
+rimes_buit: S'omple amb les paraules que aprens i amb les que escrius.

@@ -325,7 +325,7 @@ exporta_no: Aquí no es poden treure a un fitxer.
 # PROPOSTA (F4.2)
 exporta_fitxer: "obres-{nom}.txt"
 # PROPOSTA (F4.2)
-exporta_cap: "{titol}\nObres de {nom} · {nivell}\n\nEl joc valora la mesura, la rima o la forma, l'originalitat i l'ofici amb regles automàtiques. No entén el sentit del text: la rúbrica de cada obra és per a qui la llegeixi."
+exporta_cap: "{titol}\nObres. Autoria: {nom} · {nivell}\n\nEl joc valora la mesura, la rima o la forma, l'originalitat i l'ofici amb regles automàtiques. No entén el sentit del text: la rúbrica de cada obra és per a qui la llegeixi."
 # PROPOSTA (F4.2)
 exporta_obra: "=== {n}. {genere} · {data} ==="
 # PROPOSTA (F4.2)
@@ -358,6 +358,7 @@ sense_desat: No hi ha cap partida desada.
 reinicia_avis: "Vols començar una partida nova? Es perdrà la que tens desada. Si n'estàs {g:segur|segura}, escriu {ordre}."
 
 # --- Ajuda ---
+# PROPOSTA (F4.2): les línies de «corregeix», «rimes» i «exporta».
 ajuda: "**Comandaments**\n\
   **mira (m)** ~descriu on ets~\n\
   **n / s / e / o / amunt / avall / dins / fora** ~moure's (també «vés nord»)~\n\

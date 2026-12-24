@@ -74,6 +74,9 @@ o feu servir un bloc `|-`.
 | `capitol.yaml` | `limit_dia: { dia, fins_missio }` | la data no passa d'aquest dia fins que comença la missió |
 | `regles.yaml` | `calendari` | mesos, anys i dia en què comença l'any |
 | `regles.yaml` | `vers` | llindars contra els versos fets només per comptar síl·labes |
+| `missions.yaml` | `escriptura.copiada` | què diu el personatge, en lloc de `fracas`, si l'obra és una còpia (F4.2) |
+| `regles.yaml` | `originalitat` | quantes paraules seguides fan una còpia, marge per gènere i fórmules de tothom (F4.2) |
+| `regles.yaml` | `ofici` | punts dels recursos i expressions amb «com» que no comparen (F4.2) |
 
 Una missió ja acabada no es torna a completar, i els efectes que segueixen el `completa` tampoc no es repeteixen.
 El validador avisa si una paraula del vocabulari no es pot aprendre enlloc.
@@ -146,7 +149,7 @@ a `comu/ordres.yaml`.
 Cada capítol té dues partides automàtiques, que `npm run partida` juga de principi a fi:
 - `proves/partides/<capítol>.yaml`: només ordres (`ordres:`).
 - `proves/partides-clics/<capítol>.yaml`: només clics (`passos:`). Cada pas és `clic: <ordre>`, que la
-  interfície ha d'oferir en aquell moment, o `text: <línia>`, que només s'accepta quan el jugador ha
+  interfície ha d'oferir en aquell moment, `taula: [línies]`, el que s'escriu a l'escriptori, o `text: <línia>`, que només s'accepta quan el jugador ha
   d'escriure (el nom, els versos o la prosa, la còpia, o per completar un botó com «respon»).
 
 ## Escriptura assistida i valoració (F3)
@@ -161,3 +164,17 @@ Cada capítol té dues partides automàtiques, que `npm run partida` juga de pri
 - Prosa: el criteri `acaba` (generes.yaml) busca la fórmula a les darreres paraules del text. La secció
   `prosa` de `comu/regles.yaml` fixa els mots funcionals i els llindars del factor de coherència
   (llista de paraules, repetició, algaravia, text sense pauses). Les proves són a `proves/corpus-prosa.yaml`.
+
+## Escriptori, eixos i originalitat (F4.2)
+
+- En mode assistit, compondre obre l'**escriptori** (`src/ui/escriptori.ts`): tots els versos a la vista, amb les síl·labes,
+  l'escansió i la lletra de la rima al marge. En mode d'ordres se segueix escrivint línia a línia, amb les ordres
+  equivalents: `relleg`, `corregeix <núm>`, `rimes [paraula]`, `lliura` i `esborra`. Han de ser la línia sencera.
+- La valoració té quatre **eixos** de 0 a 100: *mesura* (síl·labes; en prosa, llargària), *rima* (en prosa, *forma*),
+  *originalitat* i *ofici*. La nota no n'és la mitjana: la mesura i la rima (o la forma) en fan la base, l'ofici i les paraules
+  del quadern hi sumen, i l'originalitat la multiplica quan l'obra passa del marge.
+- L'originalitat compara seqüències de paraules amb **tot** el text de `pnj.yaml`, `sales.yaml`, `missions.yaml`,
+  `vocabulari.yaml` i `capitol.yaml`. No cal apuntar enlloc els textos nous: si hi afegiu una rondalla, copiar-la tampoc no valdrà.
+  Si una fórmula de tothom hi compta com a còpia, afegiu-la a `originalitat.formules`.
+- Els recursos que es reconeixen són a `src/metrica/recursos.ts` i els seus noms, a `textos.yaml` (`recurs_*`).
+- Les proves són a `proves/originalitat.test.ts` i `proves/escriptori.test.ts`.

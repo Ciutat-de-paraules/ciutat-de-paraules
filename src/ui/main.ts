@@ -11,6 +11,7 @@ import { GRUPS_ACCIO, Motor, romana, type ArbreTalents, type Vista } from '../mo
 import { el, type Linia } from '../motor/sortida.ts';
 import { clicable, llocsMapa, ordreAnar, ordresPartida } from './accions-fixes.ts';
 import type { ClauInterficie } from './claus.ts';
+import { creaEscriptori } from './escriptori.ts';
 import { escapa, html } from './html.ts';
 
 const CLAU_DESAT = 'ciutat-de-paraules/partida-v1';
@@ -87,12 +88,22 @@ function comenca(C: Contingut): void {
     obreMapa: () => obreMapa(),
     // L'arbre s'obre sol només en mode assistit; en mode d'ordres, «talents» només escriu al foli.
     obreTalents: () => { if (mode === 'assistit') obreArbre(); },
+    exporta: baixa,
     magatzem: {
       llegeix: () => llegeix(CLAU_DESAT),
       escriu: (d) => escriuLocal(CLAU_DESAT, d),
       esborra: () => { try { localStorage.removeItem(CLAU_DESAT); } catch { /* sense desat */ } }
     }
   });
+
+  /** Desa un fitxer de text a l'ordinador del jugador (ordre «exporta»). No surt del navegador. */
+  function baixa(nom: string, text: string): void {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = nom.replace(/[\\/:*?"<>|]/g, '-');
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
 
   function posaImatge(src: string): void {
     pimg.hidden = false;
@@ -134,7 +145,9 @@ function comenca(C: Contingut): void {
   function aplicaMode(): void {
     document.body.classList.toggle('mode-ordres', mode === 'ordres');
     for (const b of document.querySelectorAll<HTMLElement>('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    mostraEscriptori();
     pintaAccions();
+    habilita();
   }
   for (const b of document.querySelectorAll<HTMLElement>('[data-mode]')) b.addEventListener('click', () => {
     mode = b.dataset.mode === 'ordres' ? 'ordres' : 'assistit';
@@ -147,6 +160,29 @@ function comenca(C: Contingut): void {
     aplicaTema();
   });
 
+  /* ---------- escriptori (F4.2) ---------- */
+
+  const escriptori = creaEscriptori({ motor, C, R, executa: (c) => executa(c, true) });
+  const terme = document.querySelector<HTMLElement>('.term')!;
+  /** El jugador compon, però ara mira el foli (la conversa, l'exemple del mestre). */
+  let miraFoli = false;
+  const alEscriptori = () => mode === 'assistit' && motor.vista()?.mode === 'escriu';
+  function mostraEscriptori(): void {
+    const compon = alEscriptori();
+    if (!compon) miraFoli = false;
+    $('escriptori').hidden = !compon || miraFoli;
+    terme.classList.toggle('escrivint', compon && !miraFoli);
+    terme.classList.toggle('mirant', compon && miraFoli);
+    if (compon && !miraFoli) escriptori.obre();
+  }
+  function canviaVista(foliALaVista: boolean): void {
+    miraFoli = foliALaVista;
+    mostraEscriptori(); pintaAccions();
+    if (miraFoli) { foli.scrollTop = foli.scrollHeight; accionsFoli.querySelector('button')?.focus({ preventScroll: true }); }
+    else escriptori.enfoca();
+  }
+  $('esc-foli').addEventListener('click', () => canviaVista(true));
+
   /** Cal que el jugador escrigui: nom, composició, còpia o una ordre preparada. */
   function calEscriure(v: Vista | null): boolean {
     if (!v) return false;
@@ -158,6 +194,16 @@ function comenca(C: Contingut): void {
   function pintaAccions(): void {
     accionsFoli.replaceChildren();
     if (mode !== 'assistit') return;
+    if (alEscriptori()) {
+      // Mentre es compon, els botons són a l'escriptori; al foli només hi ha el de tornar-hi.
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = R('escriptori_torna');
+      b.addEventListener('click', () => canviaVista(false));
+      const d = document.createElement('div');
+      d.id = 'accions-viu'; d.className = 'accions';
+      d.appendChild(b); accionsFoli.appendChild(d);
+      return;
+    }
     const v = motor.vista();
     const ac = motor.accions();
     const escriure = calEscriure(v);
@@ -206,6 +252,7 @@ function comenca(C: Contingut): void {
     }
     while (out.children.length > 400) out.removeChild(out.firstChild!);
     actualitza();
+    mostraEscriptori();
     pintaAccions();
     habilita();
     // Si la resposta i les accions hi caben, el navegador s'atura al final i es veu tot.
@@ -369,6 +416,12 @@ function comenca(C: Contingut): void {
       return;
     }
     if (!dlg.hidden) return;
+    if (alEscriptori()) {
+      // En pantalla estreta, l'escriptori ha de quedar a la vista sencer.
+      if (terme.getBoundingClientRect().top < 0 || matchMedia('(max-width:900px)').matches) terme.scrollIntoView({ block: 'start' });
+      escriptori.enfoca();
+      return;
+    }
     if (!clic || calEscriure(motor.vista())) inp.focus();
     else enfocaResposta();
   }
@@ -418,5 +471,5 @@ function comenca(C: Contingut): void {
 
   aplicaMode();
   escriu(motor.inicia());
-  inp.focus();
+  if (alEscriptori()) escriptori.enfoca(); else inp.focus();
 }
