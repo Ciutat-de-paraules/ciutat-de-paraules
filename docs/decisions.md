@@ -27,9 +27,9 @@ Si trobes una contradicció, no la resolguis pel teu compte: atura't, digues-la 
 | D07 | 13-12-2026 | Revisió humana final: dos filòlegs. Claude Code prepara llistes de dubtes per a ells; no pren decisions lingüístiques definitives. |
 | D08 | 13-12-2026 | Mode assistit obligatori: tot el que es pot fer amb ordres s'ha de poder fer amb clics. En clicar, l'ordre equivalent apareix escrita al foli. |
 | D09 | 13-12-2026 | Escriure (versos i prosa) ho fa sempre el jugador, també en mode assistit. El mode assistit guia, però no escriu per ell. |
-| D10 | 13-12-2026 | Direcció d'art: píxel art detallat i petit, vista de tres quarts, paleta càlida mediterrània. Substitueix l'aquarel·la. Els retrats d'aquarel·la són provisionals. |
+| D10 | 13-12-2026 | *Substituïda per D21.* Direcció d'art: píxel art detallat i petit, vista de tres quarts, paleta càlida mediterrània. Substitueix l'aquarel·la. Els retrats d'aquarel·la són provisionals. |
 | D11 | 13-12-2026 | Les imatges no porten text. Els noms dels llocs i dels personatges els posa el joc en HTML. |
-| D12 | 13-12-2026 | Mapa base: `mapa-ciutat.jpg` (1344 × 756), amb noms i punts clicables posats pel joc i ordre «vés a <lloc>». |
+| D12 | 13-12-2026 | *Substituïda per D22.* Mapa base: `mapa-ciutat.jpg` (1344 × 756), amb noms i punts clicables posats pel joc i ordre «vés a <lloc>». |
 | D13 | 13-12-2026 | Interfície: còdex medieval (pergamí pautat, rúbriques en vermelló, caplletres, Texturina + Cardo, segell de cera), tema clar i tema fosc. |
 | D14 | 09-12-2026 | Repartiment de personatges segons `docs/canon.md`: En Miquel (ferrer), N'Aina (sastressa), En Tomeu (fuster jove), Na Margalida (pagesa), En Bernat Sureda (mercader), Sor Caterina (monja), Madò Joana (vídua), En Guillem (aprenent de notari), Fra Antoni (monjo). Substitueix els noms del document de disseny v0.1. |
 | D15 | 09-12-2026 | La Real és un monestir masculí cistercenc. L'ensenyament de lletra (missió q4) passa al convent de clarisses de Santa Clara, amb Sor Caterina a la reixa del locutori. |
@@ -38,6 +38,13 @@ Si trobes una contradicció, no la resolguis pel teu compte: atura't, digues-la 
 | D18 | 09-12-2026 | Talents: dues branques (Prosa, Vers) × tres camins × tres rangs, segons `docs/talents.md`. Rangs 4–5 i crònica es dissenyen a la fase F3b. |
 | D19 | 14-12-2026 | Ordre de fases: F0, F1, F2, F3, F3b (talents), F4, F5, F6. Detall a `docs/fases.md`. |
 | D20 | 14-12-2026 | Els `id` interns dels personatges rebatejats (`llorenc`, `francina`, `sureda`) es mantenen fins que una decisió diga el contrari. |
+| D21 | 24-12-2026 | Direcció d'art en tres registres: taula gòtica (la ciutat i la gent), carta portolana (mapa i viatges) i gravat de fusta (folklore, rondalles i somnis). Substitueix D10. |
+| D22 | 24-12-2026 | Mapa base dibuixat en SVG a la manera de les cartes portolanes, amb noms i punts clicables posats pel joc i ordre «vés a <lloc>». Substitueix D12. |
+| D23 | 24-12-2026 | L'escriptura es fa en un escriptori amb editor de diverses línies, i es valora en quatre eixos visibles: mesura, rima o forma, originalitat i ofici. En mode d'ordres es conserva l'escriptura línia a línia. Amplia D08 i D09. |
+| D24 | 24-12-2026 | Les obres copiades dels personatges o repetides no donen saber ni completen missions. |
+| D25 | 24-12-2026 | El joc té calendari real. L'any canvia el 25 de desembre (estil de la Nativitat). Precisa D16. |
+| D26 | 24-12-2026 | El prototip deixa de ser la referència de comportament del motor. Ho són les proves i les instantànies dels guions. `referencia/prototip/` es conserva com a document. Precisa el punt 7 de l'ordre de prioritat. |
+| D27 | 24-12-2026 | La fase F4 es divideix en F4.1–F4.5, segons `docs/propostes/f4-full-de-ruta.md` §3. Precisa D19. |
 
 ## Decisions pendents
 - Descripció i font folklòrica de les mòpies abans d'usar-les.

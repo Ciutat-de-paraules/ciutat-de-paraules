@@ -1,8 +1,8 @@
 # Proposta F4 · Full de ruta i decisions D21–D27
 
-> **Estat: PENDENT de l'autor.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5); l'autor les va donar per bones el 24 de desembre. La F4.2 (escriptori) és feta a la branca
+> **Estat: en curs.** La fase F4.1 (correccions) és feta a la branca `f4.1-correccions`, i les fonts, a `f4.1b-fonts` (§5); l'autor les va donar per bones el 24 de desembre. La F4.2 (escriptori) és feta a la branca
 > `f4.2-escriptori` i l'autor la va donar per bona el 24 de desembre (§6). La F4.3 és en curs a la branca `f4.3-art`:
-> hi ha el pilot i les primeres imatges noves ja són al joc (`f4.3-pilot-art.md`). De la resta no s'ha començat res. Les decisions de §2 són propostes: `docs/decisions.md` no s'ha tocat.
+> hi ha el pilot i les primeres imatges noves ja són al joc (`f4.3-pilot-art.md`). De la resta no s'ha començat res. L'autor va registrar D21–D27 a `docs/decisions.md` el 24 de desembre: les de §2 ja són vigents.
 
 ## 1. Què es proposa, en curt
 
@@ -27,9 +27,9 @@ Redactades per copiar-les tal qual a `docs/decisions.md`, si les aproves. «Quan
 | D27 | La fase F4 es divideix en F4.1–F4.5, segons §3. | precisa D19 | F4.2 |
 
 **D26 ja s'aplica**, perquè aprovar el pla de F4.1 l'autoritzava: la prova que comparava el joc amb el prototip n'exigia
-també els errors. Falta que consti al registre.
+també els errors. Ja consta al registre.
 
-**D23, D24 i D27 ja s'apliquen:** l'autor va demanar la F4.2 sencera el 24 de desembre. Falta que constin al registre.
+**D23, D24 i D27 ja s'apliquen:** l'autor va demanar la F4.2 sencera el 24 de desembre. Ja consten al registre.
 
 ## 3. Full de ruta
 
